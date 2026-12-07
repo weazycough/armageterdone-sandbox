@@ -5637,7 +5637,7 @@ h2 {
 .home-sms__number-wrap {
   display: inline-flex;
   align-items: center;
-  /* Unstretched painted height (with 0.07em stroke) matches CANARY. */
+  /* Unstretched painted height (with 0.06em stroke) matches CANARY. */
   font-size: 1.52em;
   line-height: 1cap;
   letter-spacing: 0.06em;
@@ -5652,16 +5652,16 @@ h2 {
   /* Optical: drop Bebas ink onto the shared centerline. */
   transform: translateY(0.055em);
   /* Bebas Neue ships only 400; fake-bold this number. */
-  -webkit-text-stroke: 0.07em currentColor;
+  -webkit-text-stroke: 0.06em currentColor;
   paint-order: stroke fill;
 }
-@supports not (-webkit-text-stroke: 0.07em currentColor) {
+@supports not (-webkit-text-stroke: 0.06em currentColor) {
   .home-sms__number {
     text-shadow:
-      0.044em 0 0 currentColor,
-      -0.044em 0 0 currentColor,
-      0 0.044em 0 currentColor,
-      0 -0.044em 0 currentColor;
+      0.038em 0 0 currentColor,
+      -0.038em 0 0 currentColor,
+      0 0.038em 0 currentColor,
+      0 -0.038em 0 currentColor;
   }
 }
 .home-sms__canary {
@@ -5682,7 +5682,7 @@ h2 {
     font-size: clamp(1.05rem, 4.6vw, 1.4rem);
   }
   .home-sms__number {
-    -webkit-text-stroke-width: 0.052em;
+    -webkit-text-stroke-width: 0.045em;
   }
 }
 
