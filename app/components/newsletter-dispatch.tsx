@@ -48,6 +48,7 @@ export function NewsletterDispatch({ variant }: NewsletterDispatchProps = {}): R
   return (
     <section
       className={isSearch ? "dispatch dispatch--search" : "dispatch"}
+      {...(isSearch ? {} : { id: "newsletter" })}
       aria-label="Canary Cry newsletter"
     >
       <div className="dispatch__strip" aria-hidden="true" />

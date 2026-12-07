@@ -54,21 +54,28 @@ export function MissionHeroBody({
           <span className="mission-hero__bar" aria-hidden="true" />
           <p className="mission-hero__about">{ABOUT}</p>
           <span className="mission-hero__bar" aria-hidden="true" />
-          {showLatest ? (
-            <div className="mission-hero__latest-row">
-              <span className="mission-hero__latest-bar" aria-hidden="true" />
-              {blank || !latestSlug ? (
-                <a className="mission-hero__latest" aria-hidden="true" tabIndex={-1}>
-                  Latest Episode
-                </a>
-              ) : (
-                <Link className="mission-hero__latest" to={episodePath(latestSlug)}>
-                  Latest Episode
-                </Link>
-              )}
-              <span className="mission-hero__latest-bar" aria-hidden="true" />
-            </div>
-          ) : null}
+          <div className="mission-hero__ctas">
+            {showLatest ? (
+              <div className="mission-hero__latest-row">
+                <span className="mission-hero__latest-bar" aria-hidden="true" />
+                {blank || !latestSlug ? (
+                  <a className="mission-hero__latest" aria-hidden="true" tabIndex={-1}>
+                    Latest Episode
+                  </a>
+                ) : (
+                  <Link className="mission-hero__latest" to={episodePath(latestSlug)}>
+                    Latest Episode
+                  </Link>
+                )}
+                <span className="mission-hero__latest-bar" aria-hidden="true" />
+              </div>
+            ) : null}
+            {blank ? null : (
+              <a className="mission-hero__newsletter" href="#newsletter">
+                Newsletter
+              </a>
+            )}
+          </div>
         </div>
 
         <figure className="mission-hero__art">
