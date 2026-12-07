@@ -15,7 +15,9 @@ export function HomeSmsLine(): React.ReactNode {
           <span className="home-sms__plain">Text the word</span>
           <CcCanaryMark className="home-sms__canary" />
           <span className="home-sms__plain">to</span>
-          <span className="home-sms__number">877-740-3226</span>
+          <span className="home-sms__number-wrap">
+            <span className="home-sms__number">877-740-3226</span>
+          </span>
         </span>
       </a>
       <span className="home-sms__rule" aria-hidden="true" />

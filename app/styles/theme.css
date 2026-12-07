@@ -5632,12 +5632,24 @@ h2 {
   color: #fff;
   white-space: nowrap;
 }
-.home-sms__number {
-  color: var(--accent);
-  white-space: nowrap;
+.home-sms__number-wrap {
+  display: inline-flex;
+  align-items: flex-end;
   font-size: 1.7em;
   line-height: 1cap;
   letter-spacing: 0.06em;
+  /* Reserve the scaleY(1.35) growth so the stretch stays in the border gap. */
+  height: 1.35cap;
+}
+.home-sms__number {
+  display: inline-block;
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 1em;
+  line-height: 1cap;
+  letter-spacing: 0.06em;
+  transform: scaleY(1.35);
+  transform-origin: bottom;
 }
 .home-sms__canary {
   display: block;
