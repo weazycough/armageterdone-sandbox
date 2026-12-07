@@ -5637,6 +5637,8 @@ h2 {
 .home-sms__number-wrap {
   display: inline-flex;
   align-items: center;
+  /* 40/35: scale font so painted height (after scaleY 1.35 + stroke) matches CANARY. */
+  font-size: calc(8em / 7);
   line-height: 1cap;
   letter-spacing: 0.06em;
   /* Reserve the scaleY(1.35) growth so the stretch stays in the gap. */
