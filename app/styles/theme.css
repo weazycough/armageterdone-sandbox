@@ -5618,7 +5618,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: baseline;
+  align-items: center;
   column-gap: 0.32em;
   row-gap: 0.2em;
   font-family: "Bebas Neue", var(--font-display);
@@ -5631,14 +5631,15 @@ h2 {
 .home-sms__plain {
   color: #fff;
   white-space: nowrap;
+  /* Optical: Bebas ink sits slightly high in the 1cap box. */
+  transform: translateY(0.073em);
 }
 .home-sms__number-wrap {
   display: inline-flex;
-  align-items: flex-end;
-  font-size: 1.7em;
+  align-items: center;
   line-height: 1cap;
   letter-spacing: 0.06em;
-  /* Reserve the scaleY(1.35) growth so the stretch stays in the border gap. */
+  /* Reserve the scaleY(1.35) growth so the stretch stays in the gap. */
   height: 1.35cap;
 }
 .home-sms__number {
@@ -5648,8 +5649,9 @@ h2 {
   font-size: 1em;
   line-height: 1cap;
   letter-spacing: 0.06em;
-  transform: scaleY(1.35);
-  transform-origin: bottom;
+  /* scale first, then shift the stretched ink down onto the shared centerline. */
+  transform: translateY(0.095em) scaleY(1.35);
+  transform-origin: center;
 }
 .home-sms__canary {
   display: block;
