@@ -5652,6 +5652,18 @@ h2 {
   /* scale first, then shift the stretched ink down onto the shared centerline. */
   transform: translateY(0.095em) scaleY(1.35);
   transform-origin: center;
+  /* Bebas Neue ships only 400; fake-bold this number. */
+  -webkit-text-stroke: 0.04em currentColor;
+  paint-order: stroke fill;
+}
+@supports not (-webkit-text-stroke: 0.04em currentColor) {
+  .home-sms__number {
+    text-shadow:
+      0.025em 0 0 currentColor,
+      -0.025em 0 0 currentColor,
+      0 0.025em 0 currentColor,
+      0 -0.025em 0 currentColor;
+  }
 }
 .home-sms__canary {
   display: block;
@@ -5669,6 +5681,9 @@ h2 {
   }
   .home-sms__text {
     font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+  }
+  .home-sms__number {
+    -webkit-text-stroke-width: 0.03em;
   }
 }
 
