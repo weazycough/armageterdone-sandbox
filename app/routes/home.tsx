@@ -8,6 +8,7 @@ import type { Route } from "./+types/home";
 import { EpisodeWall, WallHead } from "../components/episode-wall";
 import { MissionHeroBody } from "../components/mission-hero-body";
 import { MissionHeroFloor } from "../components/mission-hero-floor";
+import { HomeSmsLine } from "../components/home-sms-line";
 import { NewsletterDispatch } from "../components/newsletter-dispatch";
 import { V4vBand } from "../components/v4v-band";
 import { asset } from "../lib/asset";
@@ -35,9 +36,10 @@ export default function Home({ loaderData }: Route.ComponentProps): React.ReactN
   const { recent } = loaderData;
   return (
     <>
-      <section className="mission-hero" aria-label="Canary Cry mission">
+      <section className="mission-hero mission-hero--home" aria-label="Canary Cry mission">
         <MissionHeroFloor />
         <MissionHeroBody latestSlug={recent[0]?.slug ?? null} />
+        <HomeSmsLine />
       </section>
 
       <section className="section home-recent">

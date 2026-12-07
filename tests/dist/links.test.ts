@@ -18,7 +18,7 @@ function sitePath(url: string, file: string): string | null {
     u === "" ||
     u.startsWith("#") ||
     externalHost(u) !== null ||
-    /^(?:data|blob|mailto|tel|javascript):/i.test(u)
+    /^(?:data|blob|mailto|tel|sms|javascript):/i.test(u)
   )
     return null;
   return decodeURIComponent(new URL(u, `${ORIGIN}${BASE}${file}`).pathname);
