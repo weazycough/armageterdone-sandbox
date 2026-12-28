@@ -5539,10 +5539,6 @@ h2 {
   height: auto;
   margin: 0 auto;
 }
-.mission-hero__give,
-.mission-hero__patreon {
-  font-size: 1.1rem !important;
-}
 @media (min-width: 900px) {
   .mission-hero--v4v .mission-hero__v4v {
     grid-template-columns: 15rem minmax(11rem, 14rem) minmax(0, 1fr);
@@ -6809,13 +6805,7 @@ h2 {
   box-sizing: border-box;
   white-space: nowrap;
   text-align: center;
-  /* A touch under the home Latest Episode button (1.3rem / 0.7rem 1.6rem). */
   padding: 0.45rem 1.05rem !important;
-  font-size: 1.1rem !important;
-  /* Tailwind button utilities otherwise override the home CTA type. */
-  font-family: var(--font-title) !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.06em !important;
 }
 @media (max-width: 389px) {
   .support-mission__actions {
@@ -7126,4 +7116,22 @@ h2 {
 #skills.dispatch .page-buttons a[class*="bg-transparent"]:hover {
   color: #1e4aad !important;
   border-color: #1e4aad !important;
+}
+
+/* One button type site-wide: V4V (Give / Patreon), every page hero's CTA
+   buttons, and the newsletter buttons all match the home V4V buttons.
+   !important beats the Tailwind button utilities and per-section overrides. */
+.mission-hero__give,
+.mission-hero__patreon,
+.mission-hero__latest,
+.mission-hero__newsletter,
+.page-intro .page-buttons a,
+.roundtable-hero .page-buttons a,
+.product-hero .page-buttons a,
+.dispatch__btn {
+  font-family: "Bebas Neue", var(--font-display) !important;
+  font-weight: 400 !important;
+  font-size: 1.3rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
 }
