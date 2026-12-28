@@ -7065,6 +7065,13 @@ h2 {
 @media (min-width: 960px) {
   .support-mission__lockup { margin-left: 3.5rem; }
 }
+/* Desktop: lift the Community Produced tagline, rules, and description a
+   little (1.75rem = 28px). Transform keeps the mascot art in place. */
+@media (min-width: 900px) {
+  .support-mission__copy {
+    transform: translateY(-1.75rem);
+  }
+}
 @media (min-width: 1024px) {
   .support-mission__art-wrap {
     left: calc(var(--space-7) + (100% - 2 * var(--space-7) - 3.5rem) * 0.9 / 2.9 / 2 - var(--support-art-width) / 2);
