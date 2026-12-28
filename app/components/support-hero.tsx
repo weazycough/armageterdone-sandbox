@@ -36,29 +36,27 @@ export function SupportHero(): React.ReactNode {
               />
             </div>
           </div>
-          <div className="support-mission__center">
-            <div className="support-mission__stack">
-              <div className="support-mission__mark-wrap">
-                <span className="sr-only">Value for Value</span>
-                <V4vMark className="support-mission__mark" decorative />
-              </div>
-              <div className="support-mission__actions">
-                <ButtonLink href="#one-time" variant="ghost" className="mission-hero__patreon">
-                  One-Time Gift
-                </ButtonLink>
-                <ButtonLink href="#monthly" className="mission-hero__give">
-                  Monthly Producer
-                </ButtonLink>
-              </div>
+          <div className="support-mission__lockup">
+            <div className="support-mission__mark-wrap">
+              <span className="sr-only">Value for Value</span>
+              <V4vMark className="support-mission__mark" decorative />
             </div>
-          </div>
-          <div className="support-mission__title-col">
-            <h1 className="mission-hero__tag support-mission__tag">
-              <span className="sr-only">Time, Talent, Treasure</span>
-              <span>Time</span>
-              <span>Talent</span>
-              <span>Treasure</span>
-            </h1>
+            <div className="support-mission__title-col">
+              <h1 className="mission-hero__tag support-mission__tag">
+                <span className="sr-only">Time, Talent, Treasure</span>
+                <span>Time</span>
+                <span>Talent</span>
+                <span>Treasure</span>
+              </h1>
+            </div>
+            <div className="support-mission__actions">
+              <ButtonLink href="#one-time" variant="ghost" className="mission-hero__patreon">
+                One-Time Gift
+              </ButtonLink>
+              <ButtonLink href="#monthly" className="mission-hero__give">
+                Monthly Producer
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>

@@ -6789,22 +6789,8 @@ h2 {
     margin-right: 0;
   }
 }
-.support-mission__center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
+.support-mission__lockup {
   order: 2;
-}
-.support-mission__stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.875rem;
-  width: min(22rem, 82vw);
-  max-width: 100%;
 }
 .support-mission__mark-wrap {
   color: var(--accent);
@@ -6897,19 +6883,11 @@ h2 {
     align-items: stretch;
   }
   .support-mission__intro,
-  .support-mission__center,
-  .support-mission__title-col {
+  .support-mission__lockup {
     grid-row: 1 / -1;
   }
-  .support-mission__center {
-    display: grid;
-    grid-template-rows: subgrid;
-    justify-content: stretch;
+  .support-mission__lockup {
     order: 0;
-  }
-  .support-mission__stack {
-    grid-row: 2;
-    width: min(28rem, 100%);
   }
   .support-mission__intro {
     position: relative;
@@ -6959,45 +6937,95 @@ h2 {
   }
 }
 
-/* Support hero buttons, desktop: side by side under the V4V mark at the home-hero
-   button size. The stack keeps its 28rem width so the V4V mark stays the same
-   size. TIME / TALENT / TREASURE are centered on a common centerline in the
-   right column. From 1280px the button pair shifts left so MONTHLY PRODUCER
-   clears TREASURE. From 1000px to 1279px the pair sits lower, below TREASURE,
-   still side by side, so the two never meet. */
+/* Support hero, desktop: V4V (left) beside TIME / TALENT / TREASURE (right),
+   with One-Time Gift / Monthly Producer on one row directly underneath, so the
+   mark, the three words, and the buttons form one rectangle:
+   - the three-line stack matches the V4V mark's rendered height (top of TIME
+     with top of V4V, bottom of TREASURE with bottom of V4V);
+   - One-Time Gift starts at the left edge of V4V, Monthly Producer ends at the
+     right edge of the stack.
+   The stack is pulled left over the second V's slant (negative margin) so it
+   tucks beside it; the pull also narrows the lockup to about the natural width
+   of the button pair, so space-between keeps the normal 1rem button gap.
+   Narrow desktop (768-899px): the lockup takes the full row and the intro copy
+   moves below it, since the copy beside a 28rem mark would collide. */
 @media (min-width: 768px) {
-  .support-mission__stack {
+  .support-mission__lockup {
+    grid-column: 2 / 4;
+    align-self: center;
+    justify-self: end;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    align-items: start;
+    row-gap: 1.875rem;
+    width: max-content;
+  }
+  .support-mission__mark-wrap {
+    grid-column: 1;
+    grid-row: 1;
     width: 28rem;
+  }
+  .support-mission__title-col {
+    grid-column: 2;
+    grid-row: 1;
+    container-type: normal;
+    justify-self: start;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: none;
+    margin-left: -5.15rem;
+  }
+  .support-mission__tag {
+    /* Sized so the rendered stack height equals the 28rem mark height. */
+    font-size: 4.1rem;
+    margin-bottom: 0;
     max-width: none;
   }
   .support-mission__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
     flex-direction: row;
     flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 1rem;
   }
-  .support-mission__title-col {
-    align-items: center;
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .support-mission .mission-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
   }
-  .support-mission__tag {
+  .support-mission__lockup {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .support-mission__intro {
+    grid-column: 1;
+    grid-row: 2;
+    display: block;
     text-align: center;
-    transform-origin: top center;
   }
-}
-@media (min-width: 1000px) and (max-width: 1099px) {
-  .support-mission__actions {
-    transform: translateY(10px);
+  .support-mission__intro .mission-hero__bar {
+    margin-inline: auto;
   }
-}
-@media (min-width: 1100px) and (max-width: 1279px) {
-  .support-mission__actions {
-    transform: translateY(26px);
+  .support-mission__copy {
+    max-width: 30rem;
+    margin-inline: auto;
   }
-}
-@media (min-width: 1280px) {
-  .support-mission__actions {
-    transform: translateX(-30px);
+  /* Mascots stay at the left, as on wider desktops, clear of the centered
+     wordmark below; the centered copy keeps clear of them on the right. */
+  .support-mission__art-wrap {
+    right: auto;
+    margin: 0;
+  }
+  .support-mission__copy {
+    max-width: 26rem;
+    margin-right: 0;
+    margin-left: auto;
   }
 }
 
@@ -7014,8 +7042,7 @@ h2 {
     column-gap: 0.5rem;
     row-gap: 1.5rem;
   }
-  .support-mission__center,
-  .support-mission__stack {
+  .support-mission__lockup {
     display: contents;
   }
   .support-mission__mark-wrap {
@@ -7026,6 +7053,8 @@ h2 {
     width: 58vw;
     position: relative;
     top: -2px;
+    /* Close the gap along the slant without shifting the pair off center. */
+    transform: translateX(5.6vw);
   }
   .support-mission__title-col {
     grid-column: 2;
@@ -7034,6 +7063,7 @@ h2 {
     align-self: center;
     container-type: normal;
     width: max-content;
+    transform: translateX(-5.6vw);
   }
   .support-mission__tag {
     font-size: 8.5vw;
@@ -7053,77 +7083,17 @@ h2 {
   }
 }
 
-/* Support hero: left-align TIME / TALENT / TREASURE and step each line left
-   so the rendered left edges follow a diagonal parallel to the second V's
-   right slant (dx/dy = 38.04/54.01 = 0.7043). Rendered line pitch is
-   0.82em * scaleY(1.4) = 1.148em, so the step is 1.148 * 0.7043 ≈ 0.808em.
-   TIME is indented by two steps, TALENT by one, TREASURE stays at the left.
-   The stack is then tucked toward that slant so the diagonal gap stays even. */
+/* Support hero: right-align TIME / TALENT / TREASURE so the three words share
+   one vertical right edge. Because the words grow wider down the stack, their
+   left edges step back along a diagonal that follows the second V's right
+   slant, and the stack tucks in beside it. */
 .support-mission__tag {
-  text-align: left;
+  text-align: right;
 }
 .support-mission .mission-hero__tag > span:not(.sr-only) {
-  width: max-content;
-}
-.support-mission .mission-hero__tag > span:nth-child(2) {
-  margin-left: 1.612em;
-}
-.support-mission .mission-hero__tag > span:nth-child(3) {
-  margin-left: 0.806em;
-}
-@media (max-width: 767px) {
-  /* Close the gap along the slant without shifting the pair off center. */
-  .support-mission__mark-wrap {
-    transform: translateX(5.6vw);
-  }
-  .support-mission__title-col {
-    transform: translateX(-5.6vw);
-  }
-}
-@media (min-width: 768px) {
-  .support-mission__title-col {
-    align-items: flex-start;
-  }
-  .support-mission__tag {
-    text-align: left;
-    transform-origin: top left;
-  }
-}
-/* Narrow desktop: the mark overlaps the title column, so nudge the words
-   right (position, not transform, so the column box cannot widen the page).
-   Wider desktop: pull the stack left so it sits close to the slant. */
-@media (min-width: 768px) and (max-width: 999px) {
-  .support-mission__tag {
-    position: relative;
-    left: clamp(-2.4rem, calc((905px - 100vw) * 0.4), 3.6rem);
-  }
-}
-@media (min-width: 1000px) and (max-width: 1049px) {
-  .support-mission__tag {
-    position: relative;
-    left: -2.35rem;
-  }
-}
-@media (min-width: 1050px) and (max-width: 1099px) {
-  .support-mission__tag {
-    position: relative;
-    left: -3.35rem;
-  }
-}
-@media (min-width: 1100px) and (max-width: 1279px) {
-  .support-mission__title-col {
-    transform: translateX(clamp(-7.4rem, calc((1100px - 100vw) * 0.28 - 4.35rem), -4.35rem));
-  }
-}
-@media (min-width: 1280px) {
-  .support-mission__title-col {
-    transform: translateX(-7.25rem);
-  }
-  /* Drop the side-by-side buttons below TREASURE so the tucked stack
-     cannot meet MONTHLY PRODUCER. */
-  .support-mission__actions {
-    transform: translateY(44px);
-  }
+  display: block;
+  width: auto;
+  margin-left: 0;
 }
 
 /* Support giving / closer sections: eyebrow above a WallHead
