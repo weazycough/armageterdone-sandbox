@@ -6959,34 +6959,59 @@ h2 {
   }
 }
 
-/* Support hero buttons, desktop: at the bigger size the side-by-side pair ran
-   into TREASURE (and off the right edge on small desktops), so the two buttons
-   stack under the V4V mark, like the home hero buttons. The stack keeps its
-   28rem width so the V4V mark stays the same size. Below 1280px they align to
-   the mark's left edge so MONTHLY PRODUCER stays clear of TREASURE. */
+/* Support hero buttons, desktop: side by side under the V4V mark at the home-hero
+   button size. The stack keeps its 28rem width so the V4V mark stays the same
+   size. TIME / TALENT / TREASURE are centered on a common centerline in the
+   right column. From 1280px the button pair shifts left so MONTHLY PRODUCER
+   clears TREASURE. From 1000px to 1279px the pair sits lower, below TREASURE,
+   still side by side, so the two never meet. */
 @media (min-width: 768px) {
   .support-mission__stack {
     width: 28rem;
     max-width: none;
   }
   .support-mission__actions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .support-mission__title-col {
+    align-items: center;
+  }
+  .support-mission__tag {
+    text-align: center;
+    transform-origin: top center;
   }
 }
-@media (min-width: 768px) and (max-width: 1279px) {
+@media (min-width: 1000px) and (max-width: 1099px) {
   .support-mission__actions {
-    align-items: flex-start;
+    transform: translateY(10px);
+  }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .support-mission__actions {
+    transform: translateY(26px);
+  }
+}
+@media (min-width: 1280px) {
+  .support-mission__actions {
+    transform: translateX(-30px);
   }
 }
 
 /* Support hero on phones: big V4V mark (left) beside TIME / TALENT / TREASURE
-   (right), with the two CTAs stacked and centered below, like the home hero. */
+   (right), with the two CTAs stacked and centered below, like the home hero.
+   The pair is sized as one centered group: the V4V mark and the three-line
+   title share the same visual height (top of V4V with top of TIME, bottom of
+   V4V with bottom of TREASURE) and sit close together. The title column drops
+   inline-size containment so it can shrink to the width of TREASURE. */
 @media (max-width: 767px) {
   .support-mission .mission-hero__grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    column-gap: 1rem;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: 0.5rem;
     row-gap: 1.5rem;
   }
   .support-mission__center,
@@ -6997,12 +7022,21 @@ h2 {
     grid-column: 1;
     grid-row: 1;
     align-self: center;
+    justify-self: center;
+    width: 58vw;
+    position: relative;
+    top: -2px;
   }
   .support-mission__title-col {
     grid-column: 2;
     grid-row: 1;
     order: 0;
     align-self: center;
+    container-type: normal;
+    width: max-content;
+  }
+  .support-mission__tag {
+    font-size: 8.5vw;
   }
   .support-mission__actions {
     grid-column: 1 / -1;
