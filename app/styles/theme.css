@@ -4834,6 +4834,30 @@ main:has(.episode-page) + .site-footer {
   }
 }
 
+/* Other Projects card titles use Jost, matching the Support card titles.
+   The Bebas-only sizing (cap-height line box, scaleY stretch, one-line
+   shrink) is reset so Jost keeps its natural proportions and can wrap. */
+.shows-catalog__works .shows-strip .show-card__logo--text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  /* 10.5cqi is of the whole card; also cap to the text column (card minus
+     art and gap) so the one-word "FACELIKETHESUN" (≈8.63em in Jost 600)
+     never runs past the card edge in the narrow 2-col layout or at 320px. */
+  font-size: min(
+    1.5rem,
+    10.5cqi,
+    calc((100cqi - var(--shows-works-art) - var(--shows-works-title-gap)) / 8.8)
+  );
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  white-space: normal;
+  transform: none;
+  margin-top: 0;
+}
+
 /* ---------- Shows page: Value for Value band under Other Works ---------- */
 /* Wordmark + kicker left, copy in the middle with a vertical rule, stacked
    Give / Patreon on the right. Thin rules above and below; blue glow rises
