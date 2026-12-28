@@ -7164,3 +7164,15 @@ h2 {
 @media (max-width: 767px) {
   .mission-hero--home .mission-hero__latest-bar { display: none; }
 }
+
+/* Home hero: "Think Outside the Cage" scales with the hero grid (about 0.8x the
+   key art's height) and stays vertically centered on the art, so its bottom
+   never drops below it. */
+@media (min-width: 768px) {
+  .mission-hero--home .mission-hero__grid { container-type: inline-size; }
+  .mission-hero--home .mission-hero__tag {
+    align-self: center;
+    transform-origin: center;
+    font-size: clamp(3.6rem, 9.6cqw, 7rem);
+  }
+}
