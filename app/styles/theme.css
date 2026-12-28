@@ -7119,7 +7119,7 @@ h2 {
 }
 
 /* One button type site-wide: V4V (Give / Patreon), every page hero's CTA
-   buttons, and the newsletter buttons all match the home V4V buttons.
+   buttons, and the newsletter buttons all match the home V4V buttons (Jost 600).
    !important beats the Tailwind button utilities and per-section overrides. */
 .mission-hero__give,
 .mission-hero__patreon,
@@ -7129,9 +7129,23 @@ h2 {
 .roundtable-hero .page-buttons a,
 .product-hero .page-buttons a,
 .dispatch__btn {
-  font-family: "Bebas Neue", var(--font-display) !important;
-  font-weight: 400 !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
   font-size: 1.3rem !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.12em !important;
   text-transform: uppercase;
+}
+/* Jost runs wider than Bebas: step the longer CTAs down on phones. */
+@media (max-width: 767px) {
+  .mission-hero__latest,
+  .mission-hero__newsletter,
+  .page-intro .page-buttons a,
+  .roundtable-hero .page-buttons a,
+  .product-hero .page-buttons a,
+  .support-mission__actions .mission-hero__give,
+  .support-mission__actions .mission-hero__patreon {
+    font-size: 1rem !important;
+    white-space: nowrap;
+  }
+  .support-mission__actions { flex-wrap: wrap; }
 }
