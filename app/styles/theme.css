@@ -7029,6 +7029,65 @@ h2 {
   }
 }
 
+
+/* Support hero, desktop (>=900px): bring the intro copy and the V4V lockup
+   closer together and center the pair in the hero container. Outer 1fr tracks
+   hold the slack; the intro keeps its original column width so the paragraph
+   wraps as before. The gap is 3.5rem, or 2.25rem from 900px to 959px where
+   there is no room for more. The mascot art is pinned to where it sat in the
+   original left column (positioned against the hero container) so it stays
+   clear of the wordmark below. */
+@media (min-width: 900px) {
+  .support-mission .mission-hero__grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      calc((100% - 3.5rem) * 0.9 / 2.9)
+      max-content
+      minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .support-mission__intro {
+    grid-column: 2;
+    position: static;
+  }
+  .support-mission__lockup {
+    grid-column: 3;
+    justify-self: start;
+    margin-left: 2.25rem;
+  }
+  .support-mission__art-wrap {
+    right: auto;
+    margin: 0;
+    left: calc(var(--space-6) + (100% - 2 * var(--space-6) - 3.5rem) * 0.9 / 2.9 / 2 - var(--support-art-width) / 2);
+    bottom: calc(-1 * (var(--support-art-spill) + 1px));
+  }
+}
+@media (min-width: 960px) {
+  .support-mission__lockup { margin-left: 3.5rem; }
+}
+@media (min-width: 1024px) {
+  .support-mission__art-wrap {
+    left: calc(var(--space-7) + (100% - 2 * var(--space-7) - 3.5rem) * 0.9 / 2.9 / 2 - var(--support-art-width) / 2);
+  }
+}
+@media (min-width: 1100px) {
+  .support-mission .mission-hero__grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      calc((100% - 4.5rem) * 0.95 / 3.05)
+      max-content
+      minmax(0, 1fr);
+  }
+  .support-mission__art-wrap {
+    left: calc(var(--space-7) + (100% - 2 * var(--space-7) - 4.5rem) * 0.95 / 3.05 / 2 - var(--support-art-width) / 2);
+  }
+}
+@media (min-width: 1216px) {
+  .support-mission__art-wrap {
+    left: calc((100% - var(--max-w)) / 2 + var(--space-7) + (var(--max-w) - 2 * var(--space-7) - 4.5rem) * 0.95 / 3.05 / 2 - var(--support-art-width) / 2);
+  }
+}
+
 /* Support hero on phones: big V4V mark (left) beside TIME / TALENT / TREASURE
    (right), with the two CTAs stacked and centered below, like the home hero.
    The pair is sized as one centered group: the V4V mark and the three-line
