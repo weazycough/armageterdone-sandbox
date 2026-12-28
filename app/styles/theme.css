@@ -7053,6 +7053,79 @@ h2 {
   }
 }
 
+/* Support hero: left-align TIME / TALENT / TREASURE and step each line left
+   so the rendered left edges follow a diagonal parallel to the second V's
+   right slant (dx/dy = 38.04/54.01 = 0.7043). Rendered line pitch is
+   0.82em * scaleY(1.4) = 1.148em, so the step is 1.148 * 0.7043 ≈ 0.808em.
+   TIME is indented by two steps, TALENT by one, TREASURE stays at the left.
+   The stack is then tucked toward that slant so the diagonal gap stays even. */
+.support-mission__tag {
+  text-align: left;
+}
+.support-mission .mission-hero__tag > span:not(.sr-only) {
+  width: max-content;
+}
+.support-mission .mission-hero__tag > span:nth-child(2) {
+  margin-left: 1.612em;
+}
+.support-mission .mission-hero__tag > span:nth-child(3) {
+  margin-left: 0.806em;
+}
+@media (max-width: 767px) {
+  /* Close the gap along the slant without shifting the pair off center. */
+  .support-mission__mark-wrap {
+    transform: translateX(5.6vw);
+  }
+  .support-mission__title-col {
+    transform: translateX(-5.6vw);
+  }
+}
+@media (min-width: 768px) {
+  .support-mission__title-col {
+    align-items: flex-start;
+  }
+  .support-mission__tag {
+    text-align: left;
+    transform-origin: top left;
+  }
+}
+/* Narrow desktop: the mark overlaps the title column, so nudge the words
+   right (position, not transform, so the column box cannot widen the page).
+   Wider desktop: pull the stack left so it sits close to the slant. */
+@media (min-width: 768px) and (max-width: 999px) {
+  .support-mission__tag {
+    position: relative;
+    left: clamp(-2.4rem, calc((905px - 100vw) * 0.4), 3.6rem);
+  }
+}
+@media (min-width: 1000px) and (max-width: 1049px) {
+  .support-mission__tag {
+    position: relative;
+    left: -2.35rem;
+  }
+}
+@media (min-width: 1050px) and (max-width: 1099px) {
+  .support-mission__tag {
+    position: relative;
+    left: -3.35rem;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .support-mission__title-col {
+    transform: translateX(clamp(-7.4rem, calc((1100px - 100vw) * 0.28 - 4.35rem), -4.35rem));
+  }
+}
+@media (min-width: 1280px) {
+  .support-mission__title-col {
+    transform: translateX(-7.25rem);
+  }
+  /* Drop the side-by-side buttons below TREASURE so the tucked stack
+     cannot meet MONTHLY PRODUCER. */
+  .support-mission__actions {
+    transform: translateY(44px);
+  }
+}
+
 /* Support giving / closer sections: eyebrow above a WallHead
    (same yellow rule as home Recent episodes). No .section__head,
    so the thin grey underline is gone. */
