@@ -7291,8 +7291,9 @@ h2 {
   --ow-card-top: rgba(17, 25, 44, 0.88);
   --ow-card-bottom: rgba(12, 14, 21, 0.92);
   --ow-card-wash: rgba(58, 106, 212, 0.28);
-  --ow-border: #3a6ad4;
-  --ow-border-hover: #83adff;
+  --ow-border: var(--accent-on-bg);
+  --ow-border-hover: var(--accent-on-bg);
+  --ow-icon-border-hover: #83adff;
   --ow-edge: #78a6ff;
   --ow-shadow:
     0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(38, 81, 196, 0.4),
@@ -7330,8 +7331,9 @@ h2 {
   --ow-card-top: rgba(255, 253, 245, 0.94);
   --ow-card-bottom: rgba(255, 250, 237, 0.9);
   --ow-card-wash: rgba(58, 106, 212, 0.12);
-  --ow-border: #1e4aad;
-  --ow-border-hover: #1e4aad;
+  --ow-border: var(--accent-on-bg);
+  --ow-border-hover: var(--accent-on-bg);
+  --ow-icon-border-hover: #1e4aad;
   --ow-edge: rgba(30, 74, 173, 0.75);
   --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   --ow-shadow-hover: 0 16px 36px -12px rgba(30, 74, 173, 0.4), 0 0 0 3px rgba(30, 74, 173, 0.1);
@@ -7358,8 +7360,9 @@ h2 {
     --ow-card-top: rgba(255, 253, 245, 0.94);
     --ow-card-bottom: rgba(255, 250, 237, 0.9);
     --ow-card-wash: rgba(58, 106, 212, 0.12);
-    --ow-border: #1e4aad;
-    --ow-border-hover: #1e4aad;
+    --ow-border: var(--accent-on-bg);
+    --ow-border-hover: var(--accent-on-bg);
+    --ow-icon-border-hover: #1e4aad;
     --ow-edge: rgba(30, 74, 173, 0.75);
     --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     --ow-shadow-hover: 0 16px 36px -12px rgba(30, 74, 173, 0.4), 0 0 0 3px rgba(30, 74, 173, 0.1);
@@ -7577,7 +7580,7 @@ h2 {
 #other-ways a.other-path:hover .other-path__icon,
 #other-ways a.other-path:focus-visible .other-path__icon {
   color: var(--ow-link);
-  border-color: var(--ow-border-hover);
+  border-color: var(--ow-icon-border-hover);
 }
 
 #other-ways .other-path .eyebrow {
