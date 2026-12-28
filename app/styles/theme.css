@@ -2663,6 +2663,29 @@ main:has(.episode-page) + .site-footer {
     margin-bottom: var(--space-3);
   }
 }
+/* Mobile Search: less empty space between the description and the divider
+   above Filters. The hero's bottom padding is what holds the UFO glow, so a
+   short canvas-colored fade at the hero's bottom edge lets the glow dissolve
+   instead of ending in a hard line. */
+@media (max-width: 767px) {
+  .search-hero {
+    padding-bottom: 2.5rem;
+  }
+  .search-hero > .container {
+    z-index: auto;
+  }
+  .search-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5rem;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(to bottom, transparent, var(--bg-canvas));
+  }
+}
 .search-page__control {
   display: flex;
   flex-direction: column;
