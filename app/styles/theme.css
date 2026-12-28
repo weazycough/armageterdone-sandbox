@@ -7189,13 +7189,9 @@ h2 {
   max-width: 100%;
   flex-shrink: 0;
 }
-/* Long executive / skills / thanks titles stay one line by shrinking. */
-#executive .ep-wall__heading,
-#skills .ep-wall__heading {
+/* Long executive title stays one line by shrinking. */
+#executive .ep-wall__heading {
   font-size: min(clamp(1.5rem, 4.2vw, 2.9rem), 5.8vw);
-}
-#thanks .ep-wall__heading {
-  font-size: min(clamp(1.35rem, 4.2vw, 2.9rem), 5.2vw);
 }
 #one-time .producer-tier,
 #one-time .producer-tier--accent,
@@ -7747,16 +7743,13 @@ h2 {
 }
 
 /* Skills: Newsletter (dispatch) grey band + type, own content/buttons.
-   WallHead keeps the yellow rule; heading uses dispatch blue so it
-   reads on the always-light grey in both themes. */
+   Heading uses dispatch blue so it reads on the always-light grey
+   in both themes. */
 #skills.dispatch .ep-wall__heading {
   color: #2f5fd0;
   font-family: "Bebas Neue", var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-}
-#skills.dispatch .ep-wall__rule {
-  background: #000;
 }
 /* Utilities beat the components layer, so these need !important
    to keep the ghost button readable on the always-light grey band. */
@@ -7817,4 +7810,28 @@ h2 {
     transform-origin: center;
     font-size: clamp(3.6rem, 9.6cqw, 7rem);
   }
+}
+
+/* Support closing titles: larger, balanced headings without rules. */
+.support-page #skills .ep-wall__head,
+.support-page #thanks .ep-wall__head {
+  display: block;
+}
+.support-page #skills .ep-wall__heading,
+.support-page #thanks .ep-wall__heading {
+  font-size: clamp(2.5rem, 1.75rem + 3.2vw, 4rem);
+  line-height: 1;
+  white-space: normal;
+  text-wrap: balance;
+  flex-shrink: 1;
+}
+@media (max-width: 359px) {
+  .support-page #skills .ep-wall__heading,
+  .support-page #thanks .ep-wall__heading {
+    font-size: 2.25rem;
+  }
+}
+.support-page #thanks .support-closing__accent {
+  color: var(--accent-on-bg);
+  white-space: nowrap;
 }

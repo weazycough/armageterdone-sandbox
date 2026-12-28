@@ -392,11 +392,10 @@ export default function Support(): React.ReactNode {
       </Section>
 
       <Section id="skills" className="dispatch">
-        <SupportHead
-          eyebrow="Skills, talents, time"
-          eyebrowClassName="dispatch__eyebrow"
-          title="Money isn't the only currency"
-        />
+        <span className="dispatch__eyebrow">Skills, talents, time</span>
+        <div className="ep-wall__head">
+          <h2 className="ep-wall__heading">Money isn&apos;t the only currency</h2>
+        </div>
         <p className="dispatch__text" style={{ maxWidth: "44rem" }}>
           Canary Cry News Talk grows and thrives thanks to the participation and skills of
           producers. Want to help out the show in ways that money can&apos;t buy — clip editing,
@@ -416,10 +415,13 @@ export default function Support(): React.ReactNode {
       </Section>
 
       <Section id="thanks">
-        <SupportHead
-          eyebrow="Think Outside the Cage"
-          title="Thank you for keeping the canary singing"
-        />
+        <span className="eyebrow">Think Outside the Cage</span>
+        <div className="ep-wall__head">
+          <h2 className="ep-wall__heading">
+            Thank you for keeping the{" "}
+            <span className="support-closing__accent">canary singing</span>
+          </h2>
+        </div>
         <p style={{ maxWidth: "42rem" }}>
           Every producer — at every tier — is the reason this show exists outside the cage of
           corporate media. <strong>Soli Deo Gloria</strong>.
