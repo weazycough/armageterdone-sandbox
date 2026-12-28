@@ -363,7 +363,7 @@ export default function Support(): React.ReactNode {
             </p>
           </div>
           <SmartLink className="other-path" href="https://donate.stripe.com/aEU8y7fDw3PCfhC4gh">
-            <OtherWayMark icon="card" />
+            <OtherWayMark icon="card" linked={false} />
             <span className="eyebrow">Card · no PayPal</span>
             <h3>Stripe direct (V4V)</h3>
             <p>
