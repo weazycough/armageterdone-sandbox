@@ -7461,12 +7461,6 @@ h2 {
   text-shadow: var(--ow-heading-glow);
 }
 
-#other-ways .ep-wall__rule {
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent-on-bg), var(--ow-edge) 35%, transparent);
-  box-shadow: 0 0 14px rgba(var(--ow-blue), 0.35);
-}
-
 #other-ways .other-paths {
   gap: 1rem;
 }
