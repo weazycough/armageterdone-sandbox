@@ -2652,6 +2652,11 @@ main:has(.episode-page) + .site-footer {
 @media (max-width: 767px) {
   .search-page > .section {
     padding-top: var(--space-6);
+    /* Less empty space under the filter pills before Topic Index. */
+    padding-bottom: var(--space-4);
+  }
+  .search-page #topic-index {
+    padding-top: 0;
   }
   .search-page__controls {
     gap: var(--space-2);
