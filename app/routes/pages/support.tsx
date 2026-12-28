@@ -23,29 +23,110 @@ const OTHER_PATHS = [
   {
     href: "https://cagerattlercoffee.com/",
     eyebrow: "Drink the discernment",
+    icon: "coffee" as OtherWayIconName,
     title: "Cage Rattler Coffee",
     text: "Producer-roasted coffee. Every bag funds the show.",
   },
   {
     href: "/supplydrop/",
     eyebrow: "Monthly mailer",
+    icon: "box" as OtherWayIconName,
     title: "Supply Drop",
     text: "The most popular producer tier — a physical thank-you box.",
   },
   {
     href: "/tshirt/",
     eyebrow: "Producer artwork",
+    icon: "shirt" as OtherWayIconName,
     title: "T-Shirt Council",
     text: "Years of producer art you can wear.",
   },
   {
     href: "/roundtable/",
     eyebrow: "$1000+ cumulative",
+    icon: "crown" as OtherWayIconName,
     title: "Roundtable Knighthood",
     text: "The honored tier of long-standing producers.",
   },
 ];
 
+
+type OtherWayIconName = "coffee" | "box" | "shirt" | "crown" | "crypto" | "card" | "mail";
+
+const OTHER_WAY_ICONS: Record<OtherWayIconName, React.ReactNode> = {
+  coffee: (
+    <>
+      <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z" />
+      <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3m5-3v3M3 22h16" />
+    </>
+  ),
+  box: (
+    <>
+      <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z" />
+      <path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5" />
+    </>
+  ),
+  shirt: <path d="m8.5 3-6 3.5L1 11l4.5 2V21h13v-8L23 11l-1.5-4.5-6-3.5a3.5 3.5 0 0 1-7 0Z" />,
+  crown: (
+    <>
+      <path d="m3 6 4.5 5L12 4l4.5 7L21 6l-2 12H5L3 6Z" />
+      <path d="M5 21h14" />
+    </>
+  ),
+  crypto: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M9 7h4.5a2.5 2.5 0 0 1 0 5H9h5a2.5 2.5 0 0 1 0 5H9V7Zm1-2v2m3-2v2m-3 10v2m3-2v2" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20M6 15h4" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="m3 7 9 7 9-7" />
+    </>
+  ),
+};
+
+function OtherWayMark({ icon, linked = true }: { icon: OtherWayIconName; linked?: boolean }) {
+  return (
+    <span className="other-path__marks" aria-hidden="true">
+      <span className="other-path__icon">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          focusable="false"
+        >
+          {OTHER_WAY_ICONS[icon]}
+        </svg>
+      </span>
+      {linked && (
+        <span className="other-path__arrow">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            focusable="false"
+          >
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </span>
+      )}
+    </span>
+  );
+}
 
 function SupportHead({
   eyebrow,
@@ -254,11 +335,12 @@ export default function Support(): React.ReactNode {
         </Tiers>
       </Section>
 
-      <Section id="other-ways" className="art-ribbon">
+      <Section id="other-ways" className="support-other-ways">
         <SupportHead eyebrow="Treasure" title="Other Ways to Produce" />
         <div className="other-paths">
           {OTHER_PATHS.map((p) => (
             <SmartLink className="other-path" href={p.href} key={p.href}>
+              <OtherWayMark icon={p.icon} />
               <span className="eyebrow">{p.eyebrow}</span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
@@ -267,6 +349,7 @@ export default function Support(): React.ReactNode {
         </div>
         <div className="other-paths">
           <div className="other-path other-path--info">
+            <OtherWayMark icon="crypto" linked={false} />
             <span className="eyebrow">Anonymous, no fees</span>
             <h3>Cryptocurrency</h3>
             <p>
@@ -280,6 +363,7 @@ export default function Support(): React.ReactNode {
             </p>
           </div>
           <SmartLink className="other-path" href="https://donate.stripe.com/aEU8y7fDw3PCfhC4gh">
+            <OtherWayMark icon="card" />
             <span className="eyebrow">Card · no PayPal</span>
             <h3>Stripe direct (V4V)</h3>
             <p>
@@ -288,6 +372,7 @@ export default function Support(): React.ReactNode {
             </p>
           </SmartLink>
           <div className="other-path other-path--info">
+            <OtherWayMark icon="mail" linked={false} />
             <span className="eyebrow">Snail mail</span>
             <h3>Cash, check, or postcard</h3>
             <address>

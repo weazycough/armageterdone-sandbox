@@ -7274,39 +7274,323 @@ h2 {
   }
 }
 
-/* Other Ways to Produce: Art Wall blue texture (reuse .art-ribbon;
-   --aw-head: 0 drops the home black title band). Cards use the
-   newsletter grey so they read on the blue in both themes. */
-#other-ways.art-ribbon {
-  --aw-head: 0rem;
-  padding: var(--space-8) 0 !important;
+/* Other Ways to Produce: dedicated blue-lit stage. The shared Art Wall
+   band is intentionally not used here. */
+#other-ways.support-other-ways {
+  --ow-base: var(--bg-canvas);
+  --ow-blue: var(--hero-top-glow-blue);
+  --ow-aura: 0.78;
+  --ow-side: 0.4;
+  --ow-teal: 0.2;
+  --ow-grid: rgba(90, 140, 255, 0.32);
+  --ow-ring: rgba(105, 151, 255, 0.25);
+  --ow-horizon: rgba(105, 158, 255, 0.95);
+  --ow-heading: #f5efe2;
+  --ow-heading-glow: 0 0 28px rgba(90, 140, 255, 0.35);
+  --ow-card-top: rgba(17, 25, 44, 0.88);
+  --ow-card-bottom: rgba(12, 14, 21, 0.92);
+  --ow-card-wash: rgba(58, 106, 212, 0.28);
+  --ow-border: rgba(105, 148, 255, 0.36);
+  --ow-border-hover: #83adff;
+  --ow-edge: #78a6ff;
+  --ow-shadow:
+    0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(38, 81, 196, 0.4),
+    inset 0 1px 0 rgba(160, 190, 255, 0.1);
+  --ow-shadow-hover:
+    0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 36px rgba(58, 106, 212, 0.5),
+    inset 0 0 24px rgba(58, 106, 212, 0.18);
+  --ow-title: #f5efe2;
+  --ow-body: #d0d5e2;
+  --ow-kicker: #a6c4ff;
+  --ow-icon: #b8d1ff;
+  --ow-icon-bg: linear-gradient(145deg, rgba(58, 106, 212, 0.4), rgba(30, 74, 173, 0.16));
+  --ow-icon-border: rgba(125, 166, 255, 0.4);
+  --ow-icon-glow: 0 0 22px rgba(58, 106, 212, 0.28);
+  --ow-link: var(--accent);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 4.5rem 0 5rem;
+  background:
+    radial-gradient(
+      ellipse 58% 65% at 50% 48%,
+      rgba(var(--ow-blue), var(--ow-aura)),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 35% 65% at 0% 100%,
+      rgba(var(--ow-blue), var(--ow-side)),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 38% 55% at 95% 0%,
+      rgba(var(--hero-top-glow-teal), var(--ow-teal)),
+      transparent 100%
+    ),
+    var(--ow-base);
 }
-#other-ways.art-ribbon::after {
-  display: none;
+
+:root[data-theme="light"] #other-ways.support-other-ways {
+  --ow-base: #fdf8eb;
+  --ow-blue: 70, 125, 235;
+  --ow-aura: 0.22;
+  --ow-side: 0.12;
+  --ow-teal: 0.10;
+  --ow-grid: rgba(30, 74, 173, 0.2);
+  --ow-ring: rgba(30, 74, 173, 0.22);
+  --ow-horizon: rgba(30, 74, 173, 0.65);
+  --ow-heading: #14110a;
+  --ow-heading-glow: none;
+  --ow-card-top: rgba(255, 253, 245, 0.94);
+  --ow-card-bottom: rgba(255, 250, 237, 0.9);
+  --ow-card-wash: rgba(58, 106, 212, 0.12);
+  --ow-border: rgba(30, 74, 173, 0.3);
+  --ow-border-hover: #1e4aad;
+  --ow-edge: rgba(30, 74, 173, 0.75);
+  --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ow-shadow-hover: 0 16px 36px -12px rgba(30, 74, 173, 0.4), 0 0 0 3px rgba(30, 74, 173, 0.1);
+  --ow-title: #14110a;
+  --ow-body: #40372c;
+  --ow-kicker: #19419e;
+  --ow-icon: #1e4aad;
+  --ow-icon-bg: linear-gradient(145deg, #e1e8fa, #eef0ed);
+  --ow-icon-border: rgba(30, 74, 173, 0.3);
+  --ow-icon-glow: 0 4px 14px rgba(30, 74, 173, 0.12);
+  --ow-link: #19419e;
 }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) #other-ways.support-other-ways {
+    --ow-base: #fdf8eb;
+    --ow-blue: 70, 125, 235;
+    --ow-aura: 0.22;
+    --ow-side: 0.12;
+    --ow-teal: 0.10;
+    --ow-grid: rgba(30, 74, 173, 0.2);
+    --ow-ring: rgba(30, 74, 173, 0.22);
+    --ow-horizon: rgba(30, 74, 173, 0.65);
+    --ow-heading: #14110a;
+    --ow-heading-glow: none;
+    --ow-card-top: rgba(255, 253, 245, 0.94);
+    --ow-card-bottom: rgba(255, 250, 237, 0.9);
+    --ow-card-wash: rgba(58, 106, 212, 0.12);
+    --ow-border: rgba(30, 74, 173, 0.3);
+    --ow-border-hover: #1e4aad;
+    --ow-edge: rgba(30, 74, 173, 0.75);
+    --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --ow-shadow-hover: 0 16px 36px -12px rgba(30, 74, 173, 0.4), 0 0 0 3px rgba(30, 74, 173, 0.1);
+    --ow-title: #14110a;
+    --ow-body: #40372c;
+    --ow-kicker: #19419e;
+    --ow-icon: #1e4aad;
+    --ow-icon-bg: linear-gradient(145deg, #e1e8fa, #eef0ed);
+    --ow-icon-border: rgba(30, 74, 173, 0.3);
+    --ow-icon-glow: 0 4px 14px rgba(30, 74, 173, 0.12);
+    --ow-link: #19419e;
+  }
+}
+
+/* Broadcast rings radiating from behind the cards. */
+#other-ways.support-other-ways::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse at 50% 42%,
+    transparent 0,
+    transparent 105px,
+    var(--ow-ring) 106px,
+    transparent 108px,
+    transparent 142px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 10%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 45%, #000 10%, transparent 100%);
+}
+
+/* Glowing horizon and a quieter version of the hero's perspective floor. */
+#other-ways.support-other-ways::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 5%, var(--ow-horizon) 50%, transparent 95%) top / 100% 1px
+      no-repeat,
+    linear-gradient(90deg, transparent 15%, var(--ow-ring) 50%, transparent 85%) bottom / 100% 1px
+      no-repeat;
+}
+
+#other-ways.support-other-ways > .container {
+  position: relative;
+  z-index: 1;
+}
+
+#other-ways.support-other-ways > .container::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -25%;
+  right: -25%;
+  bottom: -5rem;
+  height: 42%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--ow-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ow-grid) 1px, transparent 1px);
+  background-size: 64px 40px;
+  transform: perspective(500px) rotateX(55deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 65%, transparent);
+}
+
 #other-ways .ep-wall__heading {
-  color: #f2f4fa;
+  color: var(--ow-heading);
+  text-shadow: var(--ow-heading-glow);
 }
+
+#other-ways .ep-wall__rule {
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-on-bg), var(--ow-edge) 35%, transparent);
+  box-shadow: 0 0 14px rgba(var(--ow-blue), 0.35);
+}
+
+#other-ways .other-paths {
+  gap: 1.25rem;
+}
+
 #other-ways .other-paths:first-of-type {
   margin-top: 0;
 }
+
 #other-ways .other-path,
 #other-ways .other-path--info {
-  background: #d6d6db;
-  background-image: none;
-  border: 1px solid #b0b0b6;
-  border-radius: var(--radius-md);
-  padding: var(--space-5);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background:
+    radial-gradient(ellipse 110% 65% at 0% 0%, var(--ow-card-wash), transparent 75%),
+    linear-gradient(160deg, var(--ow-card-top), var(--ow-card-bottom));
+  border: 1px solid var(--ow-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
   container-type: inline-size;
-  box-shadow: 0 10px 28px rgba(0, 0, 30, 0.35);
-  color: #2f2f38;
+  box-shadow: var(--ow-shadow);
+  color: var(--ow-title);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
 }
-#other-ways .other-path:hover {
-  border-color: #1e4aad;
+
+#other-ways .other-path::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ow-edge), transparent 85%);
 }
+
+#other-ways a.other-path:hover,
+#other-ways a.other-path:focus-visible,
+#other-ways .other-path--info:focus-within {
+  border-color: var(--ow-border-hover);
+  box-shadow: var(--ow-shadow-hover);
+  color: var(--ow-title);
+  text-decoration: none;
+}
+
+#other-ways a.other-path:hover,
+#other-ways a.other-path:focus-visible {
+  transform: translateY(-4px);
+}
+
+#other-ways a.other-path:focus-visible,
+#other-ways .other-path a:focus-visible {
+  outline: 2px solid var(--accent-on-bg);
+  outline-offset: 4px;
+}
+
+#other-ways .other-path--info:hover {
+  transform: none;
+}
+
+#other-ways .other-path__marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+#other-ways .other-path__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--ow-icon-border);
+  border-radius: var(--radius-lg);
+  background: var(--ow-icon-bg);
+  color: var(--ow-icon);
+  box-shadow: var(--ow-icon-glow);
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+#other-ways .other-path__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+#other-ways .other-path__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ow-border);
+  border-radius: 50%;
+  color: var(--ow-link);
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+#other-ways .other-path__arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+#other-ways a.other-path:hover .other-path__arrow,
+#other-ways a.other-path:focus-visible .other-path__arrow {
+  transform: translate(2px, -2px);
+  border-color: var(--ow-link);
+}
+
+#other-ways a.other-path:hover .other-path__icon,
+#other-ways a.other-path:focus-visible .other-path__icon {
+  color: var(--ow-link);
+  border-color: var(--ow-border-hover);
+}
+
 #other-ways .other-path .eyebrow {
-  color: #000;
+  color: var(--ow-kicker);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
 }
+
 #other-ways .other-path h3 {
   margin: 0 0 var(--space-3);
   font-family: var(--font-title);
@@ -7315,26 +7599,72 @@ h2 {
   line-height: 0.9;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #000;
+  color: var(--ow-title);
 }
+
 #other-ways .other-path p,
 #other-ways .other-path .muted,
 #other-ways .other-path address {
   font-size: 0.92rem;
-  color: #4a4a55;
+  line-height: 1.65;
+  color: var(--ow-body);
 }
+
+#other-ways .other-path > :last-child {
+  margin-bottom: 0;
+}
+
 #other-ways .other-path a {
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  /* Yellow on #d6d6db fails contrast; use dispatch blue. */
-  color: #1e4aad;
+  color: var(--ow-link);
 }
+
+#other-ways .other-path a:hover {
+  color: var(--ow-title);
+  text-decoration: underline;
+}
+
+#other-ways .other-path--info > p:has(a) {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
 @media (min-width: 1100px) {
   #other-ways .other-paths:last-of-type {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  #other-ways .other-paths:first-of-type .other-path h3 {
+    min-height: 1.8em;
+  }
+}
+
+@media (max-width: 699px) {
+  #other-ways.support-other-ways {
+    padding: 3rem 0 3.5rem;
+  }
+
+  #other-ways .other-path__marks {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #other-ways .other-path,
+  #other-ways .other-path__icon,
+  #other-ways .other-path__arrow {
+    transition: none;
+  }
+
+  #other-ways .other-path:hover,
+  #other-ways .other-path:focus-visible,
+  #other-ways a.other-path:hover .other-path__arrow,
+  #other-ways a.other-path:focus-visible .other-path__arrow {
+    transform: none;
   }
 }
 
