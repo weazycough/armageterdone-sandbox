@@ -6612,6 +6612,15 @@ h2 {
   .shows-hero__pitch {
     width: min(100%, 20rem);
   }
+  /* Mobile: drop the yellow rule under "Every show • Every project" and
+     give the description a little extra room from the screen edges. */
+  .shows-hero__pitch-rule {
+    display: none;
+  }
+  .shows-hero__pitch-body {
+    padding-inline: 1rem;
+    margin-top: 0.3rem;
+  }
 }
 
 @media (min-width: 900px) {
