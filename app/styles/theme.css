@@ -7288,7 +7288,7 @@ h2 {
   --ow-card-top: rgba(17, 25, 44, 0.88);
   --ow-card-bottom: rgba(12, 14, 21, 0.92);
   --ow-card-wash: rgba(58, 106, 212, 0.28);
-  --ow-border: rgba(105, 148, 255, 0.36);
+  --ow-border: #3a6ad4;
   --ow-border-hover: #83adff;
   --ow-edge: #78a6ff;
   --ow-shadow:
@@ -7327,7 +7327,7 @@ h2 {
   --ow-card-top: rgba(255, 253, 245, 0.94);
   --ow-card-bottom: rgba(255, 250, 237, 0.9);
   --ow-card-wash: rgba(58, 106, 212, 0.12);
-  --ow-border: rgba(30, 74, 173, 0.3);
+  --ow-border: #1e4aad;
   --ow-border-hover: #1e4aad;
   --ow-edge: rgba(30, 74, 173, 0.75);
   --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -7355,7 +7355,7 @@ h2 {
     --ow-card-top: rgba(255, 253, 245, 0.94);
     --ow-card-bottom: rgba(255, 250, 237, 0.9);
     --ow-card-wash: rgba(58, 106, 212, 0.12);
-    --ow-border: rgba(30, 74, 173, 0.3);
+    --ow-border: #1e4aad;
     --ow-border-hover: #1e4aad;
     --ow-edge: rgba(30, 74, 173, 0.75);
     --ow-shadow: 0 12px 30px -16px rgba(30, 74, 173, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -7482,7 +7482,7 @@ h2 {
     radial-gradient(ellipse 110% 65% at 0% 0%, var(--ow-card-wash), transparent 75%),
     linear-gradient(160deg, var(--ow-card-top), var(--ow-card-bottom));
   border: 1px solid var(--ow-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   padding: 1.125rem 1.25rem 1.25rem;
   container-type: inline-size;
   box-shadow: var(--ow-shadow);
@@ -7493,17 +7493,6 @@ h2 {
     border-color 0.2s var(--ease),
     box-shadow 0.2s var(--ease),
     transform 0.2s var(--ease);
-}
-
-#other-ways .other-path::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 1.25rem;
-  right: 1.25rem;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--ow-edge), transparent 85%);
 }
 
 #other-ways a.other-path:hover,
@@ -7678,6 +7667,24 @@ h2 {
 #other-ways .other-path a:hover {
   color: var(--ow-title);
   text-decoration: underline;
+}
+
+/* Bottom row: let the last line of each card sit on the same baseline. */
+#other-ways .other-paths + .other-paths .other-path {
+  align-content: stretch;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+#other-ways .other-path__cta {
+  grid-column: 1 / -1;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--ow-link);
 }
 
 #other-ways .other-path--info > p:has(a) {

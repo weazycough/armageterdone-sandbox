@@ -368,8 +368,10 @@ export default function Support(): React.ReactNode {
             <h3>Stripe direct (V4V)</h3>
             <p>
               One-time gift via Stripe checkout — for producers who&apos;d rather skip PayPal
-              entirely.
+              entirely. Set your own amount and pay by credit or debit card. Notes above $7.77
+              are read live on air.
             </p>
+            <span className="other-path__cta">Give via Stripe →</span>
           </SmartLink>
           <div className="other-path other-path--info">
             <OtherWayMark icon="mail" linked={false} />
