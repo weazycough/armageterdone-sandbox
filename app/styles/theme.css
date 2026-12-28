@@ -5599,7 +5599,7 @@ h2 {
   .mission-hero__shows .shows-strip .show-card + .show-card { border: 0; padding: 0; }
 }
 
-/* Home only: SMS opt-in line splits the hero's bottom border. */
+/* Home only: SMS opt-in line under the hero (no flanking rules). */
 .mission-hero--home {
   border-bottom: 0;
 }
@@ -5608,15 +5608,9 @@ h2 {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  justify-content: center;
   width: 100%;
   padding-bottom: 0.85rem;
-}
-.home-sms__rule {
-  flex: 1 1 2rem;
-  min-width: 1.25rem;
-  height: 1px;
-  background: var(--line-strong);
 }
 .home-sms__link {
   flex: 0 1 auto;
@@ -5702,7 +5696,6 @@ h2 {
 }
 @media (max-width: 767px) {
   .home-sms {
-    gap: 0.65rem;
     padding-inline: 1rem;
   }
   .home-sms__text {
@@ -5710,11 +5703,21 @@ h2 {
     flex-direction: column;
     row-gap: 0.4em;
   }
+  /* Each row is as tall as the CANARY mark, so the three baselines step evenly
+     even though the mark and the larger number make rows 1 and 2 taller. */
   .home-sms__group {
     display: flex;
     align-items: center;
     justify-content: center;
     column-gap: 0.32em;
+    min-height: 1.7cap;
+  }
+  /* Mobile only: trim the space between the Clubhouse card and the SMS line. */
+  .mission-hero--home .mission-hero__shows {
+    padding-bottom: 1.25rem !important;
+  }
+  .mission-hero--home .mission-hero__shows .shows-strip {
+    padding-bottom: 1.5rem;
   }
   .home-sms__number {
     -webkit-text-stroke-width: 0.045em;

@@ -1,4 +1,4 @@
-// home-sms-line.tsx — SMS opt-in line that splits the home hero's bottom border.
+// home-sms-line.tsx — SMS opt-in line under the home hero.
 
 import type * as React from "react";
 import { CcCanaryMark } from "./cc-wordmark";
@@ -9,7 +9,6 @@ const SMS_LABEL = "Text the word CANARY to 877-740-3226 for live show updates";
 export function HomeSmsLine(): React.ReactNode {
   return (
     <div className="home-sms">
-      <span className="home-sms__rule" aria-hidden="true" />
       <a className="home-sms__link" href={SMS_HREF} aria-label={SMS_LABEL}>
         <span className="home-sms__text" aria-hidden="true">
           {/* Groups are display: contents on desktop; on phones each is one row. */}
@@ -28,7 +27,6 @@ export function HomeSmsLine(): React.ReactNode {
           </span>
         </span>
       </a>
-      <span className="home-sms__rule" aria-hidden="true" />
     </div>
   );
 }
