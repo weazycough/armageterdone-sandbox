@@ -7468,7 +7468,7 @@ h2 {
 }
 
 #other-ways .other-paths {
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 #other-ways .other-paths:first-of-type {
@@ -7478,15 +7478,18 @@ h2 {
 #other-ways .other-path,
 #other-ways .other-path--info {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: 2.375rem minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  column-gap: 0.75rem;
   background:
     radial-gradient(ellipse 110% 65% at 0% 0%, var(--ow-card-wash), transparent 75%),
     linear-gradient(160deg, var(--ow-card-top), var(--ow-card-bottom));
   border: 1px solid var(--ow-border);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.125rem 1.25rem 1.25rem;
   container-type: inline-size;
   box-shadow: var(--ow-shadow);
   color: var(--ow-title);
@@ -7534,18 +7537,18 @@ h2 {
 }
 
 #other-ways .other-path__marks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
+  display: contents;
 }
 
 #other-ways .other-path__icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.375rem;
+  height: 2.375rem;
   border: 1px solid var(--ow-icon-border);
   border-radius: var(--radius-lg);
   background: var(--ow-icon-bg);
@@ -7557,22 +7560,22 @@ h2 {
 }
 
 #other-ways .other-path__icon svg {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 #other-ways .other-path__arrow {
+  position: absolute;
+  top: 1.0625rem;
+  right: 1.125rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--ow-border);
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: 50%;
   color: var(--ow-link);
-  transition:
-    transform 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+  transition: transform 0.2s var(--ease);
 }
 
 #other-ways .other-path__arrow svg {
@@ -7583,7 +7586,6 @@ h2 {
 #other-ways a.other-path:hover .other-path__arrow,
 #other-ways a.other-path:focus-visible .other-path__arrow {
   transform: translate(2px, -2px);
-  border-color: var(--ow-link);
 }
 
 #other-ways a.other-path:hover .other-path__icon,
@@ -7593,14 +7595,21 @@ h2 {
 }
 
 #other-ways .other-path .eyebrow {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
   color: var(--ow-kicker);
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   line-height: 1.4;
+  padding: 0 1.5rem 0.25rem 0;
 }
 
 #other-ways .other-path h3 {
-  margin: 0 0 var(--space-3);
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  margin: 0;
   font-family: var(--font-title);
   font-weight: 400;
   font-size: calc(min(clamp(2.35rem, 3.2vw, 2.9rem), calc(100cqi / 4.8)) * 0.7225);
@@ -7613,9 +7622,50 @@ h2 {
 #other-ways .other-path p,
 #other-ways .other-path .muted,
 #other-ways .other-path address {
+  grid-column: 1 / -1;
   font-size: 0.92rem;
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--ow-body);
+}
+
+#other-ways .other-path h3 + p,
+#other-ways .other-path h3 + address {
+  margin-top: 0.75rem;
+}
+
+#other-ways .other-path address + p {
+  margin-top: 0.5rem;
+}
+
+/* Narrow cards keep the tagline on its own full-width line. */
+@container (max-width: 18.5rem) {
+  #other-ways .other-path .eyebrow {
+    grid-column: 1 / -1;
+    padding-bottom: 0.5rem;
+  }
+
+  #other-ways .other-path__icon {
+    grid-row: 2;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  #other-ways .other-path__icon svg {
+    width: 1.1875rem;
+    height: 1.1875rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  #other-ways .other-paths:not(.other-paths + .other-paths) .other-path {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .support-page #other-ways .other-paths:not(.other-paths + .other-paths) .other-path h3 {
+    font-size: min(1.3125rem, calc((100cqi - 2.5rem) / 7.6));
+  }
 }
 
 #other-ways .other-path > :last-child {
@@ -7638,16 +7688,12 @@ h2 {
 
 #other-ways .other-path--info > p:has(a) {
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: 0.75rem;
 }
 
 @media (min-width: 1100px) {
   #other-ways .other-paths:last-of-type {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  #other-ways .other-paths:first-of-type .other-path h3 {
-    min-height: 2.4em;
   }
 }
 
@@ -7655,10 +7701,6 @@ h2 {
   #other-ways.support-other-ways {
     --ow-spill: 7rem;
     padding: 3rem 0 3.5rem;
-  }
-
-  #other-ways .other-path__marks {
-    margin-bottom: 1rem;
   }
 }
 
@@ -7691,6 +7733,10 @@ h2 {
   text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: normal;
+}
+
+.support-page #other-ways .other-path h3 {
+  font-size: min(1.5rem, calc((100cqi - 3.125rem) / 9.4));
 }
 
 /* Skills: Newsletter (dispatch) grey band + type, own content/buttons.
