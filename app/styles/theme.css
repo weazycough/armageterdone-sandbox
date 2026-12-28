@@ -5737,7 +5737,8 @@ h2 {
   .mission-hero__latest-bar { display: block; width: 3.25rem; height: 4px; background: var(--accent); border-radius: 2px; }
 }
 .mission-hero__give,
-.mission-hero__patreon {
+.mission-hero__patreon,
+.support-page #skills .page-buttons a {
   border-radius: 0.6rem !important;
   font-family: "Bebas Neue", var(--font-display);
   font-weight: 400;
@@ -6826,7 +6827,8 @@ h2 {
   margin-inline: 0;
 }
 .support-mission__actions .mission-hero__give,
-.support-mission__actions .mission-hero__patreon {
+.support-mission__actions .mission-hero__patreon,
+.support-page #skills .page-buttons a {
   max-width: none;
   width: auto;
   flex: 0 1 auto;
@@ -7756,7 +7758,7 @@ h2 {
 #skills.dispatch .page-buttons a[class*="text-foreground"],
 #skills.dispatch .page-buttons a[class*="bg-transparent"] {
   color: #2f2f38 !important;
-  border-color: #8a8a96 !important;
+  border-color: #2f2f38 !important;
 }
 #skills.dispatch .page-buttons a[class*="text-foreground"]:hover,
 #skills.dispatch .page-buttons a[class*="bg-transparent"]:hover {
@@ -7774,6 +7776,7 @@ h2 {
 .page-intro .page-buttons a,
 .roundtable-hero .page-buttons a,
 .product-hero .page-buttons a,
+.support-page #skills .page-buttons a,
 .dispatch__btn {
   font-family: var(--font-display) !important;
   font-weight: 600 !important;
@@ -7789,11 +7792,19 @@ h2 {
   .roundtable-hero .page-buttons a,
   .product-hero .page-buttons a,
   .support-mission__actions .mission-hero__give,
-  .support-mission__actions .mission-hero__patreon {
+  .support-mission__actions .mission-hero__patreon,
+  .support-page #skills .page-buttons a {
     font-size: 1rem !important;
     white-space: nowrap;
   }
   .support-mission__actions { flex-wrap: wrap; }
+}
+/* Very narrow phones: let the longer volunteer label wrap within the band. */
+@media (max-width: 359px) {
+  .support-page #skills .page-buttons a {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 /* Home hero on phones: no yellow bars beside Latest Episode. */
 @media (max-width: 767px) {
