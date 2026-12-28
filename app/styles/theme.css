@@ -6844,7 +6844,10 @@ h2 {
   box-sizing: border-box;
   white-space: nowrap;
   text-align: center;
-  padding: 0.45rem 1.05rem !important;
+  /* Match the home hero buttons (Latest Episode / Newsletter): padding
+     0.7rem 1.6rem, line-height 1.65. These keep a 1px border, so trim 1px. */
+  padding: calc(0.7rem - 1px) calc(1.6rem - 1px) !important;
+  line-height: 1.65;
 }
 @media (max-width: 389px) {
   .support-mission__actions {
@@ -6953,6 +6956,66 @@ h2 {
 @media (max-width: 767px) {
   .support-page > .support-mission + .section {
     padding-top: calc(var(--support-art-spill) + var(--space-5));
+  }
+}
+
+/* Support hero buttons, desktop: at the bigger size the side-by-side pair ran
+   into TREASURE (and off the right edge on small desktops), so the two buttons
+   stack under the V4V mark, like the home hero buttons. The stack keeps its
+   28rem width so the V4V mark stays the same size. Below 1280px they align to
+   the mark's left edge so MONTHLY PRODUCER stays clear of TREASURE. */
+@media (min-width: 768px) {
+  .support-mission__stack {
+    width: 28rem;
+    max-width: none;
+  }
+  .support-mission__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .support-mission__actions {
+    align-items: flex-start;
+  }
+}
+
+/* Support hero on phones: big V4V mark (left) beside TIME / TALENT / TREASURE
+   (right), with the two CTAs stacked and centered below, like the home hero. */
+@media (max-width: 767px) {
+  .support-mission .mission-hero__grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    column-gap: 1rem;
+    row-gap: 1.5rem;
+  }
+  .support-mission__center,
+  .support-mission__stack {
+    display: contents;
+  }
+  .support-mission__mark-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .support-mission__title-col {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    align-self: center;
+  }
+  .support-mission__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .support-mission__intro {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 
