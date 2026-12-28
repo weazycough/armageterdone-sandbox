@@ -5624,6 +5624,9 @@ h2 {
   line-height: 1cap;
   text-transform: uppercase;
 }
+.home-sms__group {
+  display: contents;
+}
 .home-sms__plain {
   color: #fff;
   white-space: nowrap;
@@ -5675,7 +5678,15 @@ h2 {
     padding-inline: 1rem;
   }
   .home-sms__text {
-    font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+    flex-direction: column;
+    row-gap: 0.4em;
+  }
+  .home-sms__group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.32em;
   }
   .home-sms__number {
     -webkit-text-stroke-width: 0.045em;
@@ -7148,4 +7159,8 @@ h2 {
     white-space: nowrap;
   }
   .support-mission__actions { flex-wrap: wrap; }
+}
+/* Home hero on phones: no yellow bars beside Latest Episode. */
+@media (max-width: 767px) {
+  .mission-hero--home .mission-hero__latest-bar { display: none; }
 }
