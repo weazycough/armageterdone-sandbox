@@ -8310,3 +8310,22 @@ h2 {
 .product-page:has(.tshirt-gallery) .support-row a {
   border-radius: 0.6rem !important;
 }
+
+/* T-Shirt Council hero (Weazy's request), scoped away from Supply Drop, which
+   shares .product-page.
+   1) The shirt image has a thin white vertical line baked into its left edge
+      (source columns 0-3 of 405). Clip just past it; the left border goes too,
+      and the other three borders stay. */
+.product-page:has(.tshirt-gallery) .product-hero__img {
+  clip-path: inset(0 0 0 1.1%);
+}
+/* 2) Desktop: right-align the hero text, description and buttons so they sit
+      against the image side. Phones keep the stacked left-aligned layout. */
+@media (min-width: 900px) {
+  .product-page:has(.tshirt-gallery) .product-hero__inner > div:first-child {
+    text-align: right;
+  }
+  .product-page:has(.tshirt-gallery) .product-hero .page-buttons {
+    justify-content: flex-end;
+  }
+}
