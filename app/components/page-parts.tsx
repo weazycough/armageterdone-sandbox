@@ -40,6 +40,7 @@ export function BracketHero({
   title,
   titleStyle,
   lede,
+  art,
   children,
 }: {
   /** Theme class pair: `about-hero` / `about-hero__lede`, and so on. */
@@ -49,13 +50,17 @@ export function BracketHero({
   title: React.ReactNode;
   titleStyle?: React.CSSProperties;
   lede: React.ReactNode;
+  /** Decorative art shown to the left of the intro (Meet-ups canary). */
+  art?: React.ReactNode;
   /** Buttons under the lede. */
   children?: React.ReactNode;
 }): React.ReactNode {
   return (
     <header className={`${variant}-hero page-intro`}>
       <div className="container">
-        <div className="page-intro__inner" style={{ maxWidth, margin: "0 auto" }}>
+        <div className={art !== undefined ? "page-intro__with-art" : undefined}>
+          {art}
+          <div className="page-intro__inner" style={{ maxWidth, margin: "0 auto" }}>
           <span className="eyebrow">{eyebrow}</span>
           <h1 className="page-intro__title" style={titleStyle}>
             {title}
@@ -65,6 +70,7 @@ export function BracketHero({
           {children !== undefined && (
             <p className="page-buttons page-buttons--center">{children}</p>
           )}
+          </div>
         </div>
       </div>
     </header>

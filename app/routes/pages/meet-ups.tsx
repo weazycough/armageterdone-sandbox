@@ -9,6 +9,7 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import { BracketHero, ButtonLink, Section } from "../../components/page-parts";
+import { asset } from "../../lib/asset";
 import { loadPages } from "../../lib/content.server";
 import { pageTitle } from "../../lib/meta";
 import type { Route } from "./+types/meet-ups";
@@ -163,6 +164,16 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
     <article className="page meetups-page">
       <BracketHero
         variant="meetups"
+        art={
+          <img
+            className="meetups-hero__canary"
+            src={asset("images/meetups-canary.svg")}
+            alt=""
+            aria-hidden="true"
+            width={260}
+            height={240}
+          />
+        }
         maxWidth="56rem"
         eyebrow="Canary Cry Meet-Ups"
         title="Birds of a feather flock together."

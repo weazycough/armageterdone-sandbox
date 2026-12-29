@@ -7993,3 +7993,36 @@ h2 {
 .meetups-page .meetup-card__desc > p:last-child {
   margin-bottom: 0;
 }
+
+/* Meet-ups hero: original cartoon canary on the left, facing the text. */
+.meetups-hero .page-intro__with-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.meetups-hero .page-intro__with-art .page-intro__inner {
+  flex: 0 1 56rem;
+  min-width: 0;
+  margin: 0 !important;
+}
+.meetups-hero__canary {
+  flex: 0 0 auto;
+  display: block;
+  width: clamp(160px, 14vw, 240px);
+  height: auto;
+}
+@media (max-width: 899px) {
+  .meetups-hero .page-intro__with-art {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .meetups-hero__canary {
+    width: 120px;
+  }
+}
+@media (max-width: 599px) {
+  .meetups-hero__canary {
+    width: 104px;
+  }
+}
