@@ -8354,3 +8354,32 @@ h2 {
   letter-spacing: 0.015em;
   text-transform: uppercase;
 }
+
+/* T-Shirt Council closing "Submit producer art" box (Weazy's request), scoped
+   away from Supply Drop, which shares .product-page.
+   1) Bigger title (Bebas Neue, same case): 24px -> 32px on desktop, 20px ->
+      about 26-28px on phones. */
+.product-page:has(.tshirt-gallery) .support-row h3 {
+  font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
+}
+/* 2) Phones: the custom "Other ways to produce the show" button lacks the
+      wrap-when-narrow classes of the default SupportRow button, so it ran past
+      the box (and past the screen at 320px). Stack the buttons full width and
+      let long labels wrap, keeping them inside the box. */
+@media (max-width: 767px) {
+  .product-page:has(.tshirt-gallery) .support-row > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* !important: the button's Tailwind whitespace-nowrap utility sits in a
+     later cascade layer and would otherwise win. */
+  .product-page:has(.tshirt-gallery) .support-row > div:last-child a {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: normal !important;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
