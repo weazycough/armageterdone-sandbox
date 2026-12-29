@@ -128,6 +128,10 @@ function MeetupCard({ m }: { m: Meetup }): React.ReactNode {
       </div>
       <div className="meetup-card__body">
         <h3>{m.place}</h3>
+      </div>
+      {/* Description lines sit outside the body so they span the card's full
+          inner width, under the date box and title. */}
+      <div className="meetup-card__desc">
         <p className="meetup-card__meta">{m.meta}</p>
         {m.text !== undefined && <p>{m.text}</p>}
         {m.contact !== undefined && (

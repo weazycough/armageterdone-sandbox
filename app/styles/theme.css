@@ -7975,3 +7975,21 @@ h2 {
   text-transform: uppercase;
   text-wrap: balance;
 }
+
+/* Meet-up cards: the date box and title share the top row; the description
+   (venue/meta, text, contact) spans the full inner width of the card below
+   them, so it no longer sits indented beside the date box. */
+/* Cards stretch to the tallest in their grid row; keep the rows packed at
+   the top so shorter cards don't get stretched gaps. */
+.meetups-page .meetup-card {
+  align-content: start;
+}
+.meetups-page .meetup-card__body {
+  align-self: center;
+}
+.meetups-page .meetup-card__desc {
+  grid-column: 1 / -1;
+}
+.meetups-page .meetup-card__desc > p:last-child {
+  margin-bottom: 0;
+}
