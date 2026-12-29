@@ -8301,3 +8301,12 @@ h2 {
     --rt-open-glow-b: 0.14;
   }
 }
+
+/* T-Shirt Council: every button on the page gets the home hero buttons'
+   rounded corners (0.6rem) instead of the default 2px button radius.
+   Scoped with :has(.tshirt-gallery) because this page shares .product-page
+   with Supply Drop, and the article class must stay "page product-page". */
+.product-page:has(.tshirt-gallery) .page-buttons a,
+.product-page:has(.tshirt-gallery) .support-row a {
+  border-radius: 0.6rem !important;
+}

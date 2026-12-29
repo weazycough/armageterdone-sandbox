@@ -5,7 +5,6 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import {
-  BracketFrame,
   ButtonLink,
   Buttons,
   Feature,
@@ -41,9 +40,9 @@ export default function TShirt(): React.ReactNode {
       <header className="product-hero">
         <div className="container">
           <div className="product-hero__inner">
-            <BracketFrame>
+            {/* No eyebrow and no corner brackets on this hero (Weazy's request). */}
+            <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <span className="eyebrow">Producer merch · wearable canon</span>
                 <h1>The T-Shirt Council</h1>
                 <p className="product-hero__lede">
                   In the smokey back rooms of the Canarium, an elite group of producers gather to
@@ -60,7 +59,7 @@ export default function TShirt(): React.ReactNode {
                   </ButtonLink>
                 </Buttons>
               </div>
-            </BracketFrame>
+            </div>
             <figure style={{ textAlign: "center" }}>
               <img
                 className="product-hero__img"
