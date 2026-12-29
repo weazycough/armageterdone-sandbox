@@ -8059,3 +8059,21 @@ h2 {
 .artsub-cta__form a {
   border-radius: 0.6rem !important;
 }
+
+/* Art submission intro on phones: the grid column is 1fr (= minmax(auto, 1fr)), so the
+   upload button's nowrap label set the column's minimum at ~368px and pushed the intro
+   past the viewport below ~384px. Let the column shrink to the container instead. */
+@media (max-width: 899px) {
+  .artsub-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Below 360px the one-line label no longer fits inside the button, so let it wrap
+   (the arrow is tied to "art" with a no-break space). */
+@media (max-width: 360px) {
+  .artsub-cta__form a {
+    white-space: normal !important;
+    text-align: center;
+    text-wrap: balance;
+  }
+}

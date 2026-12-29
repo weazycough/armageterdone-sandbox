@@ -58,7 +58,7 @@ export default function ArtSubmission(): React.ReactNode {
             </p>
             {/* Ghost: .artsub-cta__form .btn, full width and larger. */}
             <ButtonLink href={FORM} newTab className="w-full px-[1.2rem] py-4 text-[0.95rem]">
-              Click here to upload art →
+              Click here to upload art&nbsp;→
             </ButtonLink>
           </aside>
         </div>
