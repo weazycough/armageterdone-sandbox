@@ -62,13 +62,13 @@ export default function ArtSubmission(): React.ReactNode {
 
       {/* Same art wall as the Home page: black header band, yellow rule, script +
           big Playfair title, and the submit pill straddling the blue wall. */}
-      <section className="art-ribbon artsub-wall">
+      <section className="art-ribbon">
         <div className="container">
           <div className="art-ribbon__head">
             <span className="art-ribbon__rule" aria-hidden="true" />
             <h2 className="art-ribbon__title">
-              <span className="art-ribbon__script">Producer art wall</span>
-              <span className="art-ribbon__big">Submitted artwork</span>
+              <span className="art-ribbon__script">Producer</span>
+              <span className="art-ribbon__big">Art Wall</span>
             </h2>
             <p>Tap any thumbnail to view the full piece. Press Esc or tap outside to close.</p>
             <a
