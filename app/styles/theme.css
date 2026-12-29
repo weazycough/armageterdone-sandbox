@@ -8085,3 +8085,11 @@ h2 {
     font-size: 2.25rem;
   }
 }
+
+/* Roundtable: every button on the page gets the home hero buttons' rounded
+   corners (0.6rem) instead of the default 2px button radius. */
+.roundtable-page .page-buttons a,
+.roundtable-page .roundtable-cta a,
+.roundtable-page .support-row a {
+  border-radius: 0.6rem !important;
+}
