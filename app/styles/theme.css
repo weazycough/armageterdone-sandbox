@@ -8093,3 +8093,29 @@ h2 {
 .roundtable-page .support-row a {
   border-radius: 0.6rem !important;
 }
+
+/* Roundtable: the "Begin your journey, today" CTA heading and the closing
+   "The Roundtable is open" heading use Jost 600 uppercase, matching the Shows
+   Other Projects and meet-up card titles. Both may wrap to two balanced lines
+   in narrow boxes; the closing heading steps down on the smallest phones so
+   "THE ROUNDTABLE" never breaks into three lines. */
+.roundtable-page .roundtable-cta h3,
+.roundtable-page .support-row h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.roundtable-page .roundtable-cta h3 {
+  font-size: 1.5rem;
+}
+.roundtable-page .support-row h3 {
+  font-size: 1.75rem;
+}
+@media (max-width: 359px) {
+  .roundtable-page .support-row h3 {
+    font-size: 1.5rem;
+  }
+}
