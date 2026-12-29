@@ -86,7 +86,7 @@ export default function ArtSubmission(): React.ReactNode {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Submit your art →
+              Submit your art
             </a>
           </div>
           <ArtGallery tiles={ART_RIBBON} />
