@@ -21,7 +21,7 @@ export default function Softwar(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Background</span>
-        <h2>Why the show keeps coming back to this book.</h2>
+        <h2>Why the show keeps coming back to this book</h2>
         <p>
           <em>Softwar</em> is Jason P. Lowery&apos;s MIT thesis-turned-book, arguing that Bitcoin is
           best understood as a non-violent power-projection protocol — the same way nation-states
@@ -37,7 +37,7 @@ export default function Softwar(): React.ReactNode {
 
       <ProseSection alt>
         <span className="eyebrow">Read the book</span>
-        <h2>Get the PDF.</h2>
+        <h2>Get the PDF</h2>
         <p>
           The book is freely available for download. Right-click the link below and save the PDF, or
           click through to the executive summary.
@@ -63,7 +63,7 @@ export default function Softwar(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Episodes that reference it</span>
-        <h2>Where the show engages the thesis.</h2>
+        <h2>Where the show engages the thesis</h2>
         <p>
           Browse the <Link to="/episodes/">episode archive</Link> and search &quot;Softwar&quot; or
           &quot;Lowery&quot; — the references span over a year of coverage, both in News Talk and

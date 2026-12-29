@@ -33,7 +33,7 @@ export default function Tube(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">The big idea</span>
-        <h2>Big streaming is the cage. Build your own.</h2>
+        <h2>Big streaming is the cage. Build your own</h2>
         <p>
           Every major streamer is a cage with a remote control. CanaryCry.Tube is the Canarian
           alternative — independent, producer-funded video that you can actually own, share, and
@@ -87,7 +87,7 @@ export default function Tube(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">The hard times are here</span>
-        <h2>This is a V4V need.</h2>
+        <h2>This is a V4V need</h2>
         <p>
           Streaming sovereignty isn&apos;t a luxury anymore. Producer support is what makes it
           possible.

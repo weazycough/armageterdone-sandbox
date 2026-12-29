@@ -3,7 +3,7 @@
 
 import type * as React from "react";
 import { ArtGallery } from "../../components/art-gallery";
-import { BracketFrame, ButtonLink, Section } from "../../components/page-parts";
+import { ButtonLink, Section } from "../../components/page-parts";
 import { ART_RIBBON } from "../../lib/fan-art";
 import { pageTitle } from "../../lib/meta";
 
@@ -17,17 +17,22 @@ export default function ArtSubmission(): React.ReactNode {
     <article className="page artsubmission-page">
       <header className="artsub-hero">
         <div className="container">
-          <BracketFrame className="artsub-hero__inner">
+          {/* No corner brackets on this hero (Weazy's request). */}
+          <div className="artsub-hero__inner">
             <div style={{ padding: "var(--space-3) var(--space-4)" }}>
               <span className="eyebrow">From the producers</span>
-              <h1>CanaryCry Art Submission Portal</h1>
+              <h1>
+                CanaryCry Art
+                <br />
+                Submission Portal
+              </h1>
               <p className="artsub-hero__lede">
                 Canary Cry News Talk is a podcast that provides therapeutic reflection and
                 processing of our troubling world. Producers express the themes, moments, and even
                 the jokes from the show through art.
               </p>
             </div>
-          </BracketFrame>
+          </div>
         </div>
       </header>
 
@@ -38,7 +43,7 @@ export default function ArtSubmission(): React.ReactNode {
             <h2>
               The Value-for-Value model
               <br />
-              includes art.
+              includes art
             </h2>
             <p>
               We love profiling the talents of our producers — it&apos;s a core resource for the

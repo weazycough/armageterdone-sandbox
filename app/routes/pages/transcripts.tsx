@@ -214,7 +214,7 @@ export default function Transcripts(): React.ReactNode {
       <Section alt>
         <Prose>
           <span className="eyebrow">Want to help?</span>
-          <h2>Transcribe an episode.</h2>
+          <h2>Transcribe an episode</h2>
           <p>
             Transcripts make the show searchable, citable, and accessible — and they&apos;re one of
             the highest-impact ways producers can contribute talent. Until a full archive exists,

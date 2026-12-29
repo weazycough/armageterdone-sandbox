@@ -59,7 +59,7 @@ export default function SupplyDrop(): React.ReactNode {
         <span className="eyebrow">
           Produce the show <em>and</em> get cool stuff
         </span>
-        <h2>The most popular way to support Canary Cry.</h2>
+        <h2>The most popular way to support Canary Cry</h2>
         <p>
           You can take back control over what media lives and what media dies, without the harmful,
           subtle, and diabolical influence of corporate advertisers — and in exchange for that
@@ -93,7 +93,7 @@ export default function SupplyDrop(): React.ReactNode {
       <Section>
         <SupportRow
           eyebrow="Time, talent, treasure"
-          heading="Subscribe to the Supply Drop."
+          heading="Subscribe to the Supply Drop"
           actions={
             <>
               <ButtonLink href={SUBSCRIBE}>Subscribe →</ButtonLink>

@@ -41,7 +41,7 @@ export default function Contact(): React.ReactNode {
       <BracketHero
         maxWidth="48rem"
         eyebrow="Get in touch"
-        title="We'd love to hear from you."
+        title="We'd love to hear from you"
         lede="Tips, questions, art, prayer requests, episode feedback, producer stories — pick whichever inbox feels right."
       />
 
@@ -67,7 +67,7 @@ export default function Contact(): React.ReactNode {
       <Section alt>
         <Prose width="42rem">
           <span className="eyebrow">Snail mail</span>
-          <h2>Or send a postcard.</h2>
+          <h2>Or send a postcard</h2>
           <address style={{ fontStyle: "normal", lineHeight: 1.6, fontSize: "1.05rem" }}>
             Canary Cry Radio (or News Talk)
             <br />

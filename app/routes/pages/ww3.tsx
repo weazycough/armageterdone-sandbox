@@ -153,7 +153,7 @@ export default function Ww3(): React.ReactNode {
 
       <ProseSection alt width="42rem">
         <span className="eyebrow">How to read the board</span>
-        <h2>Alignments shift. The frame doesn&apos;t.</h2>
+        <h2>Alignments shift. The frame doesn&apos;t</h2>
         <p>
           This tracker exists so producers and listeners can see the moves in one place. As nations
           re-align — and they do — the board updates.

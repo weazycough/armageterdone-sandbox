@@ -50,7 +50,7 @@ export default function Watch(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">Or watch on the open platforms</span>
-        <h2>Pick your video home.</h2>
+        <h2>Pick your video home</h2>
         <p>
           The show mirrors to <strong>Rumble</strong> + <strong>YouTube</strong> for the audience
           that prefers those platforms — and for the censorship-resistance Canarians ask for.

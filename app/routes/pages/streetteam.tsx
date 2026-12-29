@@ -26,7 +26,7 @@ export default function StreetTeam(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">From Sir Dove of Rustbeltia</span>
-        <h2>Print, post, photograph.</h2>
+        <h2>Print, post, photograph</h2>
         <p>
           Does your community have a noticeable lack of awesome Canary Cry News Talk flyers? We got
           you.
@@ -61,7 +61,7 @@ export default function StreetTeam(): React.ReactNode {
 
       <ProseSection center>
         <span className="eyebrow">Show off your work</span>
-        <h2>Send your photos.</h2>
+        <h2>Send your photos</h2>
         <p>
           Email <a href="mailto:canarycryradio@gmail.com">canarycryradio@gmail.com</a> or tag the
           show on social media. The best photos get aired.

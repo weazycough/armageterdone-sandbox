@@ -19,7 +19,7 @@ export default function Pledge500(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Make it accessible</span>
-        <h2>Producer pledge at $20.83/month, 24 months.</h2>
+        <h2>Producer pledge at $20.83/month, 24 months</h2>
         <p>
           We understand that with the financial instability in the world today, the thought of
           supporting independent media for $500 in one shot can seem daunting. We want to make this
@@ -42,7 +42,7 @@ export default function Pledge500(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">Celebrate with us</span>
-        <h2>A physical token. A permanent seat.</h2>
+        <h2>A physical token. A permanent seat</h2>
         <p>
           The 500th-episode challenge coin is a one-time mint. Producers who complete the pledge get
           one shipped — and a Knighthood/Damehood when the cumulative threshold lands.

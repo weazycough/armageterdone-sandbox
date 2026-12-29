@@ -41,7 +41,7 @@ export default function About(): React.ReactNode {
       <BracketHero
         maxWidth="56rem"
         eyebrow="Think Outside the Cage"
-        title="Think outside the cage."
+        title="Think outside the cage"
         lede="Canary Cry News Talk is a podcast and streaming show that analyzes and deconstructs news and current events as reported by Legacy Corporate Media and Alternative Media — all from a Biblical worldview."
       />
 
@@ -94,7 +94,7 @@ export default function About(): React.ReactNode {
 
       <ProseSection alt>
         <span className="eyebrow">No advertisers. Just producers.</span>
-        <h2>Value for Value.</h2>
+        <h2>Value for Value</h2>
         <p>
           No advertisements. No affiliate codes. No vitamin-male-enhancement supplements. Canary Cry
           runs on listeners — producers — who return value for the value they got, in{" "}
@@ -114,7 +114,7 @@ export default function About(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Listen</span>
-        <h2>Catch the show wherever you listen.</h2>
+        <h2>Catch the show wherever you listen</h2>
         <p>
           Daily News Talk, long-form Radio interviews, and live Clubhouse conversations — all from
           one feed.

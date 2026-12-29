@@ -46,7 +46,7 @@ export default function SpeakPipe(): React.ReactNode {
 
       <ProseSection alt>
         <span className="eyebrow">In the meantime</span>
-        <h2>Email a voice memo.</h2>
+        <h2>Email a voice memo</h2>
         <p>
           Record a voice memo on your phone (most phones have a Voice Memos / Recorder app built in)
           and email the file to the show. Keep it under a minute or two — the best clips are crisp.

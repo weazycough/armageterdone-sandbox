@@ -8077,3 +8077,11 @@ h2 {
     text-wrap: balance;
   }
 }
+
+/* Art submission hero on narrow phones: with the explicit break, "Submission Portal"
+   (about 290px at 44px) must fit the ~256px title width at 320px, so scale it down. */
+@media (max-width: 359px) {
+  .artsub-hero h1 {
+    font-size: 2.25rem;
+  }
+}

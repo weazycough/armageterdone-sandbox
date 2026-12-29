@@ -19,7 +19,7 @@ export default function Road600(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Not a celebration. A preparation.</span>
-        <h2>It&apos;s not a celebration — it&apos;s preparation.</h2>
+        <h2>It&apos;s not a celebration — it&apos;s preparation</h2>
         <p>
           That&apos;s right. It&apos;s episode <strong>600</strong>, which means episode{" "}
           <strong>666</strong> is on its way. Obviously that&apos;s a conundrum.
@@ -44,7 +44,7 @@ export default function Road600(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">Soli Deo Gloria</span>
-        <h2>The cage doesn&apos;t survive Christ.</h2>
+        <h2>The cage doesn&apos;t survive Christ</h2>
         <p>The countdown is a posture, not a panic. Stay sharp.</p>
       </ProseSection>
     </article>

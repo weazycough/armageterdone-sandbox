@@ -186,7 +186,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
         }
         maxWidth="56rem"
         eyebrow="Canary Cry Meet-Ups"
-        title="Birds of a feather flock together."
+        title="Birds of a feather flock together"
         lede={
           <>
             It&apos;s important to find people in your local community who think outside the cage,
@@ -218,7 +218,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
         <div className="meetups-howto">
           <div>
             <span className="eyebrow">Want to host?</span>
-            <h2>Start your own meet-up.</h2>
+            <h2>Start your own meet-up</h2>
             <p>
               Pick a place — a diner, a backyard, an axe-throwing range, a coffee shop. Pick a date.
               Pick a way to reach you (Proton mail works great). Send the details to the show and
@@ -264,7 +264,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
       <Section alt>
         <SupportRow
           eyebrow="Time, talent, treasure"
-          heading="Showing up counts as producing."
+          heading="Showing up counts as producing"
           actions={
             <>
               <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>

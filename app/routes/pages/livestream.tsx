@@ -40,7 +40,7 @@ export default function Livestream(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">Multi-platform mirror</span>
-        <h2>Same show, your platform.</h2>
+        <h2>Same show, your platform</h2>
         <p>
           Restream pushes the livestream to Rumble + YouTube + the Twitch channel simultaneously.
           Pick the one that fits.

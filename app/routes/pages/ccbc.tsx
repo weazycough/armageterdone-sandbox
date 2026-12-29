@@ -18,7 +18,7 @@ export default function Ccbc(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Sir Darren of the Hungry Panda · Sir Dove of Rustbeltia</span>
-        <h2>Babies need sitting.</h2>
+        <h2>Babies need sitting</h2>
         <p>
           Over the years we&apos;ve celebrated a number of little baby Canarian Chicks being added
           to the Canary Cry family. None, however, have been as directly disruptive to the show as
@@ -80,7 +80,7 @@ export default function Ccbc(): React.ReactNode {
 
       <ProseSection width="42rem" center>
         <span className="eyebrow">Soli Deo Gloria</span>
-        <h2>The Children are our Future.</h2>
+        <h2>The Children are our Future</h2>
         <p>
           The show only happens because somebody&apos;s watching the kids. Producers, that&apos;s
           you.

@@ -51,7 +51,7 @@ export default function Mixtape(): React.ReactNode {
 
       <ProseSection alt width="42rem" center>
         <span className="eyebrow">Submit a track</span>
-        <h2>Get your favorite track on the Mixtape.</h2>
+        <h2>Get your favorite track on the Mixtape</h2>
         <p>
           Producer-submitted music keeps the playlist alive. Send candidates via Discord or email.
         </p>

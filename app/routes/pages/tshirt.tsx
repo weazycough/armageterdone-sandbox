@@ -78,7 +78,7 @@ export default function TShirt(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Years of producer artwork</span>
-        <h2>Truth will never go out of style.</h2>
+        <h2>Truth will never go out of style</h2>
         <p>
           The T-Shirt Council is the producer art wall turned wearable. Years of submitted artwork —
           Sir Sammons, Dove, Allie, MarkA, the rest of the producer roster — rotated into a monthly
@@ -158,7 +158,7 @@ export default function TShirt(): React.ReactNode {
       <Section alt>
         <SupportRow
           eyebrow="Want to design a shirt?"
-          heading="Submit producer art."
+          heading="Submit producer art"
           actions={
             <>
               <ButtonLink href="/artsubmission/">Submit your art</ButtonLink>

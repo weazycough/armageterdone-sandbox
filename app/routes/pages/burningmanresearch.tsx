@@ -26,7 +26,7 @@ export default function BurningManResearch(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Start with the most recent</span>
-        <h2>The Burning Man 2023 Mudpacalypse mega-episode.</h2>
+        <h2>The Burning Man 2023 Mudpacalypse mega-episode</h2>
         <p>
           <strong>
             &quot;What Were Christians Doing at Burning Man 2023? Church Intel Report&quot;
@@ -44,7 +44,7 @@ export default function BurningManResearch(): React.ReactNode {
 
       <ProseSection alt id="archive">
         <span className="eyebrow">A decade of research</span>
-        <h2>The archive.</h2>
+        <h2>The archive</h2>
         <p>
           The show has covered Burning Man every year since the early run. Each year&apos;s coverage
           is tagged in the episode archive — search by year or pull the deep cuts in the Roundtable
@@ -59,7 +59,7 @@ export default function BurningManResearch(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Get involved</span>
-        <h2>Help fund the next field season.</h2>
+        <h2>Help fund the next field season</h2>
         <p>
           Burning Man Research isn&apos;t an armchair project. Producers funded ground-truthing
           trips, recording equipment, interviews, and the time it takes to do the analysis right. If
