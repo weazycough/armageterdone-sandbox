@@ -8248,3 +8248,45 @@ h2 {
     width: 260px;
   }
 }
+
+/* Roundtable closing "The Roundtable is open" box: blue glow along its bottom
+   border only (Weazy's request). The bottom border turns site blue, and a soft
+   blue halo fades downward from that edge, drawn by a ::after placed just
+   below the box, so no glow shows along the sides or top. */
+.roundtable-page .support-row {
+  --rt-open-glow: 58, 106, 212; /* --shield-2 */
+  --rt-open-glow-a: 0.6;
+  --rt-open-glow-b: 0.22;
+  border-bottom-color: var(--shield-2);
+}
+.roundtable-page .support-row::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 100%;
+  height: 44px;
+  margin-top: 1px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 55% 100% at 50% 0%,
+      rgba(var(--rt-open-glow), var(--rt-open-glow-a)) 0%,
+      rgba(var(--rt-open-glow), var(--rt-open-glow-b)) 40%,
+      rgba(var(--rt-open-glow), 0) 78%
+    );
+}
+:root[data-theme="light"] .roundtable-page .support-row {
+  --rt-open-glow: 30, 74, 173; /* --shield */
+  --rt-open-glow-a: 0.38;
+  --rt-open-glow-b: 0.14;
+  border-bottom-color: var(--shield);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .roundtable-page .support-row {
+    --rt-open-glow: 30, 74, 173;
+    --rt-open-glow-a: 0.38;
+    --rt-open-glow-b: 0.14;
+    border-bottom-color: var(--shield);
+  }
+}
