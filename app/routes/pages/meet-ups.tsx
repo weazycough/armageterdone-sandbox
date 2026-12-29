@@ -167,11 +167,11 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
         art={
           <img
             className="meetups-hero__canary"
-            src={asset("images/meetups-canary.svg")}
+            src={asset("images/meetups-canary.png")}
             alt=""
             aria-hidden="true"
-            width={280}
-            height={250}
+            width={596}
+            height={600}
           />
         }
         maxWidth="56rem"
