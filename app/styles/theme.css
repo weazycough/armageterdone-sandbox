@@ -7955,3 +7955,23 @@ h2 {
     white-space: nowrap;
   }
 }
+
+/* Meet-ups: every button on the page gets the home hero buttons' rounded
+   corners (0.6rem) instead of the default 2px button radius. */
+.meetups-page .page-buttons a,
+.meetups-page .meetups-howto__heads a,
+.meetups-page .support-row a {
+  border-radius: 0.6rem !important;
+}
+
+/* Meet-up card titles (place names) use Jost, matching the Shows Other
+   Projects and Support card titles. */
+.meetups-page .meetup-card__body h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
