@@ -60,23 +60,29 @@ export default function ArtSubmission(): React.ReactNode {
         </div>
       </Section>
 
-      <Section alt>
-        <header style={{ textAlign: "center", marginBottom: "var(--space-6)" }}>
-          <span className="eyebrow">Producer art wall</span>
-          <h2>Submitted artwork</h2>
-          <p className="muted">
-            Tap any thumbnail to view the full piece. Press Esc or tap outside to close.
-          </p>
-        </header>
-
-        <ArtGallery tiles={ART_RIBBON} />
-
-        <p className="page-buttons page-buttons--center" style={{ marginTop: "var(--space-7)" }}>
-          <ButtonLink href={FORM} newTab>
-            Submit your art →
-          </ButtonLink>
-        </p>
-      </Section>
+      {/* Same art wall as the Home page: black header band, yellow rule, script +
+          big Playfair title, and the submit pill straddling the blue wall. */}
+      <section className="art-ribbon artsub-wall">
+        <div className="container">
+          <div className="art-ribbon__head">
+            <span className="art-ribbon__rule" aria-hidden="true" />
+            <h2 className="art-ribbon__title">
+              <span className="art-ribbon__script">Producer art wall</span>
+              <span className="art-ribbon__big">Submitted artwork</span>
+            </h2>
+            <p>Tap any thumbnail to view the full piece. Press Esc or tap outside to close.</p>
+            <a
+              className="art-ribbon__submit"
+              href={FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Submit your art →
+            </a>
+          </div>
+          <ArtGallery tiles={ART_RIBBON} />
+        </div>
+      </section>
     </article>
   );
 }
