@@ -8195,17 +8195,24 @@ h2 {
   }
 }
 
-/* Roundtable Barons and Baronesses: larger centred title (about 1.4x on
-   desktop) with a short yellow accent rule between it and the description.
-   On phones the title scales with the viewport so it stays on one line. */
+/* Roundtable Barons and Baronesses: much larger centred title (about 2.2x the
+   original 46.4px on desktop) with a thicker yellow accent rule exactly as wide
+   as the title text, between it and the description. The title scales with the
+   viewport so it stays on one line down to 320px. */
 .roundtable-page .roundtable-tier-head--centered h2 {
-  font-size: clamp(2rem, 10.4vw, 4.0625rem);
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(2rem, 10.4vw, 6.5rem);
+  line-height: 1;
 }
 .roundtable-page .roundtable-tier-head--centered h2::after {
   content: "";
   display: block;
-  width: 6.25rem;
-  height: 4px;
-  margin: 0.35em auto 0;
+  /* The h2 box includes the glyphs' side bearings and the trailing
+     letter-spacing, so inset the rule to the visible edges of the text. */
+  width: calc(100% - 0.093em);
+  height: clamp(4px, 0.0675em, 7px);
+  margin: 0.22em 0.05em 0 0.043em;
   background: var(--accent);
 }
