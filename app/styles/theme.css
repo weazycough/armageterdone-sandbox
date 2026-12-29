@@ -8383,3 +8383,52 @@ h2 {
     text-wrap: balance;
   }
 }
+
+/* ===== Supply Drop page polish (Weazy's request) =====
+   Supply Drop shares .product-page with the T-Shirt Council, so these rules
+   hook onto its own hero image (images/supplydrop/...) to stay off that page. */
+/* All buttons on the page get the usual 0.6rem rounded corners. */
+.product-page:has(img[src*="images/supplydrop/"]) .page-buttons a,
+.product-page:has(img[src*="images/supplydrop/"]) .support-row a {
+  border-radius: 0.6rem !important;
+}
+/* "What's in it" card titles in Jost 600 uppercase, matching the T-Shirt
+   Council feature cards. */
+.product-page:has(img[src*="images/supplydrop/"]) .product-feature h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+/* Phones: the bottom "Subscribe to the Supply Drop" box ran past the screen
+   because "Other ways to produce the show" doesn't wrap. Stack the buttons
+   full width and let long labels wrap. !important: the button's Tailwind
+   whitespace-nowrap utility sits in a later cascade layer. */
+@media (max-width: 767px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .support-row > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .product-page:has(img[src*="images/supplydrop/"]) .support-row > div:last-child a {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: normal !important;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+/* Smallest phones: the hero "Subscribe — $33.33/mo →" button doesn't wrap and
+   pushed the hero past the screen below 360px. Let its label wrap there. */
+@media (max-width: 359px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a {
+    white-space: normal !important;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    text-align: center;
+  }
+}

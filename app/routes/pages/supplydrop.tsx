@@ -3,7 +3,6 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import {
-  BracketFrame,
   ButtonLink,
   Buttons,
   Feature,
@@ -23,7 +22,8 @@ export default function SupplyDrop(): React.ReactNode {
       <header className="product-hero">
         <div className="container">
           <div className="product-hero__inner">
-            <BracketFrame>
+            {/* No corner brackets on this hero (Weazy's request); the eyebrow stays. */}
+            <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
                 <span className="eyebrow">Producer tier · monthly mailer</span>
                 <h1>The Supply Drop</h1>
@@ -41,7 +41,7 @@ export default function SupplyDrop(): React.ReactNode {
                   </ButtonLink>
                 </Buttons>
               </div>
-            </BracketFrame>
+            </div>
             <figure style={{ textAlign: "center" }}>
               <img
                 className="product-hero__img"
