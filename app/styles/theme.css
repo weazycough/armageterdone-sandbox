@@ -8216,3 +8216,35 @@ h2 {
   margin: 0.22em 0.05em 0 0.043em;
   background: var(--accent);
 }
+
+/* Roundtable "Thank you, John and Adam": No Agenda show logo beside the text
+   on desktop, stacked above it and centred on phones (Weazy's request). */
+.roundtable-thanks-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-6);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+.roundtable-thanks__logo {
+  display: block;
+  width: clamp(180px, 48vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+}
+.roundtable-thanks-layout .roundtable-thanks {
+  margin-left: 0;
+  margin-right: 0;
+}
+@media (min-width: 900px) {
+  .roundtable-thanks-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .roundtable-thanks__logo {
+    width: 260px;
+  }
+}

@@ -150,19 +150,32 @@ export default function Roundtable(): React.ReactNode {
       </Section>
 
       <Section>
-        <div className="prose roundtable-thanks">
-          <span className="eyebrow">Crackpot and Buzzkill</span>
-          <h2>Thank you, John and Adam</h2>
-          <p>
-            In the introduction of the Canary Cry Roundtable of Knights and Dames we are following
-            the example set forth by the <em>No Agenda Show</em>, co-hosted by tech journalist John
-            C. Dvorak and co-inventor of the RSS feed Adam Curry (the Podfather).
-          </p>
-          <p>
-            We believe the Value-for-Value model is the only true way to operate independently in
-            this age of information overload and open corporate-incentivized tyranny in America and
-            the world. We thank both John and Adam for their service.
-          </p>
+        <div className="roundtable-thanks-layout">
+          {/* No Agenda show logo (Weazy's request): beside the text on desktop,
+              stacked above it on phones. */}
+          <img
+            className="roundtable-thanks__logo"
+            src={asset("images/no-agenda-logo.jpg")}
+            alt="No Agenda show logo"
+            width={512}
+            height={512}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="prose roundtable-thanks">
+            <span className="eyebrow">Crackpot and Buzzkill</span>
+            <h2>Thank you, John and Adam</h2>
+            <p>
+              In the introduction of the Canary Cry Roundtable of Knights and Dames we are following
+              the example set forth by the <em>No Agenda Show</em>, co-hosted by tech journalist John
+              C. Dvorak and co-inventor of the RSS feed Adam Curry (the Podfather).
+            </p>
+            <p>
+              We believe the Value-for-Value model is the only true way to operate independently in
+              this age of information overload and open corporate-incentivized tyranny in America and
+              the world. We thank both John and Adam for their service.
+            </p>
+          </div>
         </div>
       </Section>
 
