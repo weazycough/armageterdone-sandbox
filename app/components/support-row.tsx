@@ -13,11 +13,14 @@ export function SupportRow({
   eyebrow,
   heading,
   actions,
+  supportLabel = "Ways to produce the show",
   children,
 }: {
   eyebrow: string;
   heading: string;
   actions?: React.ReactNode;
+  /** Label of the default Support button (Roundtable uses "Ways to produce"). */
+  supportLabel?: string;
   children: React.ReactNode;
 }): React.ReactNode {
   return (
@@ -28,17 +31,17 @@ export function SupportRow({
         <p>{children}</p>
       </div>
       <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        {actions ?? <DefaultActions />}
+        {actions ?? <DefaultActions label={supportLabel} />}
       </div>
     </div>
   );
 }
 
-function DefaultActions(): React.ReactNode {
+function DefaultActions({ label }: { label: string }): React.ReactNode {
   return (
     <>
       <Link className={cn(buttonVariants(), WRAP_WHEN_NARROW)} to="/support/">
-        Ways to produce the show
+        {label}
       </Link>
       <a
         className={buttonVariants({ variant: "ghost" })}
