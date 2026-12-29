@@ -336,7 +336,7 @@ export default function Support(): React.ReactNode {
       </Section>
 
       <Section id="other-ways" className="support-other-ways">
-        <SupportHead eyebrow="Treasure" title="Other Ways to Produce" />
+        <WallHead title="Other Ways to Produce" />
         <div className="other-paths">
           {OTHER_PATHS.map((p) => (
             <SmartLink className="other-path" href={p.href} key={p.href}>
