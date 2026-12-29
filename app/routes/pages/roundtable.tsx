@@ -3,7 +3,7 @@
 
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
-import { BracketFrame, ButtonLink, Buttons, Section } from "../../components/page-parts";
+import { ButtonLink, Buttons, Section } from "../../components/page-parts";
 import { asset } from "../../lib/asset";
 import { pageTitle } from "../../lib/meta";
 import { BARONS, KNIGHTS } from "../../lib/roundtable";
@@ -16,9 +16,9 @@ export default function Roundtable(): React.ReactNode {
       <header className="roundtable-hero">
         <div className="container">
           <div className="roundtable-hero__grid">
-            <BracketFrame className="roundtable-hero__copy">
+            {/* No eyebrow and no corner brackets on this hero (Weazy's request). */}
+            <div className="roundtable-hero__copy">
               <div style={{ padding: "var(--space-2) var(--space-4)" }}>
-                <span className="eyebrow">Value-for-value</span>
                 <h1>The Canary Cry Roundtable</h1>
                 <p className="roundtable-hero__lede">
                   Knights, Dames, Barons and Baronesses — those who made the show possible by
@@ -31,7 +31,7 @@ export default function Roundtable(): React.ReactNode {
                   </ButtonLink>
                 </Buttons>
               </div>
-            </BracketFrame>
+            </div>
             <figure className="roundtable-hero__art">
               <img
                 src={asset("images/roundtable/knighthood-mid.webp")}
