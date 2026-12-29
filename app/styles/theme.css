@@ -8342,3 +8342,15 @@ h2 {
   text-transform: uppercase;
   text-wrap: balance;
 }
+
+/* T-Shirt Council feature cards below the gallery ("Wear producer art" etc.):
+   titles in Jost 600 uppercase, matching the gallery captions and the Meet-up
+   card titles. Scoped away from Supply Drop, which shares .product-page. */
+.product-page:has(.tshirt-gallery) .product-feature h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
