@@ -170,8 +170,8 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             src={asset("images/meetups-canary.svg")}
             alt=""
             aria-hidden="true"
-            width={260}
-            height={240}
+            width={280}
+            height={250}
           />
         }
         maxWidth="56rem"
