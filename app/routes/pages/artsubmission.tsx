@@ -35,7 +35,11 @@ export default function ArtSubmission(): React.ReactNode {
         <div className="artsub-cta">
           <div className="artsub-cta__copy">
             <span className="eyebrow">Submit your art</span>
-            <h2>The Value-for-Value model includes art.</h2>
+            <h2>
+              The Value-for-Value model
+              <br />
+              includes art.
+            </h2>
             <p>
               We love profiling the talents of our producers — it&apos;s a core resource for the
               ever-growing Canary Cry culture. While we make every attempt to credit and present all

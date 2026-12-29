@@ -8053,3 +8053,9 @@ h2 {
     width: 104px;
   }
 }
+
+/* Art submission: the upload button gets the home hero / Meet-ups rounded corners. */
+.artsub-cta__form .btn,
+.artsub-cta__form a {
+  border-radius: 0.6rem !important;
+}
