@@ -8329,3 +8329,16 @@ h2 {
     justify-content: flex-end;
   }
 }
+
+/* T-Shirt Council producer-art gallery: card captions use the same Jost 600
+   uppercase treatment as the Meet-up card titles. They were already Jost but
+   at weight 400 and 0.72rem; bumped slightly so they read as titles. */
+.tshirt-gallery .tshirt-gallery__tile figcaption {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
