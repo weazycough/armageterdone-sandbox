@@ -8393,11 +8393,11 @@ h2 {
   border-radius: 0.6rem !important;
 }
 /* "What's in it" card titles in Jost 600 uppercase, matching the T-Shirt
-   Council feature cards. */
+   Council feature cards. Bumped from 1.1rem to 1.4rem (Weazy's request). */
 .product-page:has(img[src*="images/supplydrop/"]) .product-feature h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   line-height: 1.2;
   letter-spacing: 0.015em;
   text-transform: uppercase;
@@ -8431,4 +8431,12 @@ h2 {
     max-width: 100%;
     text-align: center;
   }
+}
+
+/* Supply Drop hero art: the canary + crate cutout floats on the hero, with no
+   card behind it (no background, border or padding). */
+.product-page:has(img[src*="images/supplydrop/"]) .product-hero__img {
+  background: transparent;
+  border: 0;
+  padding: 0;
 }

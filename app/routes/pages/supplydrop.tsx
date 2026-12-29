@@ -45,9 +45,9 @@ export default function SupplyDrop(): React.ReactNode {
             <figure style={{ textAlign: "center" }}>
               <img
                 className="product-hero__img"
-                src={asset("images/supplydrop/supply-drop.webp")}
+                src={asset("images/supplydrop/supply-drop-cutout.webp")}
                 alt="Canary Cry Supply Drop graphic"
-                style={{ objectFit: "contain", padding: "var(--space-3)" }}
+                style={{ objectFit: "contain" }}
                 loading="lazy"
               />
             </figure>
@@ -98,7 +98,7 @@ export default function SupplyDrop(): React.ReactNode {
             <>
               <ButtonLink href={SUBSCRIBE}>Subscribe →</ButtonLink>
               <ButtonLink href="/support/" variant="ghost">
-                Other ways to produce the show
+                Other ways to produce
               </ButtonLink>
             </>
           }
