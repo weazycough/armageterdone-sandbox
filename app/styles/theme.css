@@ -7917,26 +7917,36 @@ h2 {
   white-space: nowrap;
 }
 
-/* Support thank-you title fills the content width, keeping one line on
-   desktop and two balanced lines on narrower screens. */
+/* Support thank-you title fills the content width: one line from 768px,
+   and two explicitly split lines on phones. */
 .support-page #thanks > .container {
   container-type: inline-size;
   container-name: support-thanks;
 }
 .support-page #thanks .ep-wall__heading {
-  font-size: calc(100cqi / 7.967);
+  font-size: calc(100cqi / 14.949);
   max-width: none;
   margin-inline-end: -0.03em; /* cancel trailing letter-spacing */
-  white-space: normal;
+  white-space: nowrap;
 }
-@media (min-width: 929px) {
+@media (max-width: 767px) {
   .support-page #thanks .ep-wall__heading {
-    font-size: calc(100cqi / 14.949);
+    font-size: calc(100cqi / 7.967);
+    margin-inline-end: 0;
+  }
+  .support-page #thanks .support-thanks__line {
+    display: block;
+    letter-spacing: 0.03em;
+    margin-inline-end: -0.03em;
     white-space: nowrap;
+  }
+  .support-page #thanks .support-thanks__line + .support-thanks__line {
+    font-size: calc(100cqi / 6.762);
   }
 }
 .support-page #thanks .support-thanks__text {
   max-width: none;
+  text-align: center;
   white-space: normal;
 }
 @media (min-width: 768px) {

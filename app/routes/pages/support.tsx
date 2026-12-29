@@ -418,8 +418,10 @@ export default function Support(): React.ReactNode {
       <Section id="thanks">
         <div className="ep-wall__head">
           <h2 className="ep-wall__heading">
-            Thank you for keeping the{" "}
-            <span className="support-closing__accent">canary singing</span>
+            <span className="support-thanks__line">Thank you for keeping</span>{" "}
+            <span className="support-thanks__line">
+              the <span className="support-closing__accent">canary singing</span>
+            </span>
           </h2>
         </div>
         <p className="support-thanks__text">
