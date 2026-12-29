@@ -8119,3 +8119,78 @@ h2 {
     font-size: 1.5rem;
   }
 }
+
+/* ===== Roundtable hero rework (Weazy's request) =====
+   Description removed; the Knighthood and Damehood text moves into the left
+   column under the buttons; "Produce the show" turns blue and "See the
+   Roundtable" becomes a yellow outline; "Roundtable" in the title is larger,
+   yellow and stretched vertically. */
+
+/* Title: "THE CANARY CRY" unchanged; "ROUNDTABLE" on its own line, larger,
+   yellow, scaleY(1.3) from the top. The bottom margin reserves the 30%
+   downward overflow of the stretch so it never crowds the buttons. */
+.roundtable-hero h1 .roundtable-hero__title-main {
+  display: block;
+  width: fit-content;
+  font-size: 1.3em;
+  line-height: 1;
+  color: var(--accent);
+  transform: scaleY(1.3);
+  transform-origin: top left;
+  margin-top: 0.06em;
+  /* 0.3em covers the stretch below the line box; the glyph bottoms sit a
+     little lower still, so add 0.2em more for a clear gap to the buttons. */
+  margin-bottom: 0.5em;
+}
+
+/* Buttons: blue primary (site blue --shield, hover --shield-2) and a yellow
+   outline secondary. The 0.6rem radius from the Roundtable button rule stays. */
+.roundtable-hero .page-buttons a:first-child {
+  background: var(--shield) !important;
+  border-color: var(--shield) !important;
+  color: #fff !important;
+}
+.roundtable-hero .page-buttons a:first-child:hover,
+.roundtable-hero .page-buttons a:first-child[data-hovered] {
+  background: var(--shield-2) !important;
+  border-color: var(--shield-2) !important;
+  color: #fff !important;
+}
+.roundtable-hero .page-buttons a:nth-child(2) {
+  background: transparent !important;
+  border: 2px solid var(--accent) !important;
+  color: var(--accent) !important;
+}
+.roundtable-hero .page-buttons a:nth-child(2):hover,
+.roundtable-hero .page-buttons a:nth-child(2)[data-hovered] {
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  border-color: var(--accent-2) !important;
+  color: var(--accent-2) !important;
+}
+
+/* Knighthood and Damehood, now under the hero buttons. */
+.roundtable-hero__knighthood {
+  margin-top: var(--space-7);
+}
+.roundtable-hero__knighthood h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  margin-bottom: var(--space-3);
+}
+.roundtable-hero__knighthood p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--fg-secondary);
+  margin: 0 0 var(--space-3);
+}
+.roundtable-hero__knighthood p:last-child {
+  margin-bottom: 0;
+}
+/* Desktop: line the artwork's top up with the top of the title. */
+@media (min-width: 900px) {
+  .roundtable-hero__grid {
+    align-items: start;
+  }
+  .roundtable-hero__art {
+    margin-top: var(--space-2);
+  }
+}

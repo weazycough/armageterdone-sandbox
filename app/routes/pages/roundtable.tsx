@@ -19,17 +19,34 @@ export default function Roundtable(): React.ReactNode {
             {/* No eyebrow and no corner brackets on this hero (Weazy's request). */}
             <div className="roundtable-hero__copy">
               <div style={{ padding: "var(--space-2) var(--space-4)" }}>
-                <h1>The Canary Cry Roundtable</h1>
-                <p className="roundtable-hero__lede">
-                  Knights, Dames, Barons and Baronesses — those who made the show possible by
-                  producing it themselves.
-                </p>
+                {/* The description under the title is removed (Weazy's request). */}
+                <h1>
+                  The Canary Cry{" "}
+                  <span className="roundtable-hero__title-main">Roundtable</span>
+                </h1>
                 <Buttons>
                   <ButtonLink href="/support/">Produce the show →</ButtonLink>
                   <ButtonLink href="#knights" variant="ghost">
                     See the Roundtable
                   </ButtonLink>
                 </Buttons>
+                {/* Moved up from its own section below the hero (Weazy's request);
+                    its "Value-for-value model (2012 – present)" eyebrow is removed. */}
+                <div className="roundtable-hero__knighthood">
+                  <h2>Knighthood and Damehood</h2>
+                  <p>
+                    As you know, Canary Cry News Talk operates on the{" "}
+                    <strong>Value-for-Value Model</strong>. Rather than exposing our listeners to a
+                    single second of air-time to the corporate interests of
+                    &quot;stakeholder-capitalism&quot; (see: The Great Reset), we believe that true
+                    independent media is only possible when it is completely divorced from the
+                    manipulative economic incentives of corporations.
+                  </p>
+                  <p>
+                    That is why the Canary Cry Roundtable exists — to recognize and honor those on
+                    the noble pursuit to support true, independent media.
+                  </p>
+                </div>
               </div>
             </div>
             <figure className="roundtable-hero__art">
@@ -42,24 +59,6 @@ export default function Roundtable(): React.ReactNode {
           </div>
         </div>
       </header>
-
-      <Section>
-        <div className="prose" style={{ marginLeft: "auto", marginRight: "auto" }}>
-          <span className="eyebrow">Value-for-value model (2012 – present)</span>
-          <h2>Knighthood and Damehood</h2>
-          <p>
-            As you know, Canary Cry News Talk operates on the <strong>Value-for-Value Model</strong>
-            . Rather than exposing our listeners to a single second of air-time to the corporate
-            interests of &quot;stakeholder-capitalism&quot; (see: The Great Reset), we believe that
-            true independent media is only possible when it is completely divorced from the
-            manipulative economic incentives of corporations.
-          </p>
-          <p>
-            That is why the Canary Cry Roundtable exists — to recognize and honor those on the noble
-            pursuit to support true, independent media.
-          </p>
-        </div>
-      </Section>
 
       <Section alt>
         <div className="roundtable-take-seat">
