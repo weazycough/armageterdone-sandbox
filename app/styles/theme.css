@@ -7994,12 +7994,24 @@ h2 {
   margin-bottom: 0;
 }
 
-/* Meet-ups hero: original cartoon canary on the left, facing the text. */
+/* Meet-ups hero: yellow canary on the left and blue canary on the right, both
+   facing the text. The two birds are the same size, so the centred row keeps
+   the text block on the page centre. */
 .meetups-hero .page-intro__with-art {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: clamp(1.5rem, 4vw, 4rem);
+}
+/* Wide screens: the row may extend past the container into the side margins
+   so the text keeps its full width between the two birds. */
+@media (min-width: 1200px) {
+  .meetups-hero .page-intro__with-art {
+    --meetups-row: min(1504px, calc(100vw - 4rem));
+    width: var(--meetups-row);
+    margin-left: calc((100% - var(--meetups-row)) / 2);
+    margin-right: calc((100% - var(--meetups-row)) / 2);
+  }
 }
 .meetups-hero .page-intro__with-art .page-intro__inner {
   flex: 0 1 56rem;
@@ -8014,8 +8026,23 @@ h2 {
 }
 @media (max-width: 899px) {
   .meetups-hero .page-intro__with-art {
-    flex-direction: column;
-    gap: var(--space-3);
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--space-3) clamp(1rem, 6vw, 3rem);
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary:not(.meetups-hero__canary--blue) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .meetups-hero__canary--blue {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .meetups-hero .page-intro__with-art .page-intro__inner {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .meetups-hero__canary {
     width: 120px;

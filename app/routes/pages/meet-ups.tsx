@@ -174,6 +174,16 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             height={600}
           />
         }
+        artEnd={
+          <img
+            className="meetups-hero__canary meetups-hero__canary--blue"
+            src={asset("images/meetups-canary-blue.png")}
+            alt=""
+            aria-hidden="true"
+            width={590}
+            height={600}
+          />
+        }
         maxWidth="56rem"
         eyebrow="Canary Cry Meet-Ups"
         title="Birds of a feather flock together."
