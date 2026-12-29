@@ -416,15 +416,14 @@ export default function Support(): React.ReactNode {
       </Section>
 
       <Section id="thanks">
-        <span className="eyebrow">Think Outside the Cage</span>
         <div className="ep-wall__head">
           <h2 className="ep-wall__heading">
             Thank you for keeping the{" "}
             <span className="support-closing__accent">canary singing</span>
           </h2>
         </div>
-        <p style={{ maxWidth: "42rem" }}>
-          Every producer — at every tier — is the reason this show exists outside the cage of
+        <p className="support-thanks__text">
+          Every producer, at every tier, is the reason this show exists outside the cage of
           corporate media. <strong>Soli Deo Gloria</strong>.
         </p>
       </Section>

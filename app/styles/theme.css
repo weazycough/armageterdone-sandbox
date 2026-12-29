@@ -7916,3 +7916,32 @@ h2 {
   color: var(--accent-on-bg);
   white-space: nowrap;
 }
+
+/* Support thank-you title fills the content width, keeping one line on
+   desktop and two balanced lines on narrower screens. */
+.support-page #thanks > .container {
+  container-type: inline-size;
+  container-name: support-thanks;
+}
+.support-page #thanks .ep-wall__heading {
+  font-size: calc(100cqi / 7.967);
+  max-width: none;
+  margin-inline-end: -0.03em; /* cancel trailing letter-spacing */
+  white-space: normal;
+}
+@media (min-width: 929px) {
+  .support-page #thanks .ep-wall__heading {
+    font-size: calc(100cqi / 14.949);
+    white-space: nowrap;
+  }
+}
+.support-page #thanks .support-thanks__text {
+  max-width: none;
+  white-space: normal;
+}
+@media (min-width: 768px) {
+  .support-page #thanks .support-thanks__text {
+    font-size: min(1rem, calc(100cqi / 53.6));
+    white-space: nowrap;
+  }
+}
