@@ -6767,7 +6767,8 @@ h2 {
    These cards have no background, so the shadow follows their content. */
 @media (hover: hover) {
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card,
-  .shows-hero__main-shows .shows-strip a.show-card {
+  .shows-hero__main-shows .shows-strip a.show-card,
+  .shows-page .shows-catalog__works .shows-strip a.show-card {
     transition:
       border-color 0.2s var(--ease),
       transform 220ms ease,
@@ -6777,7 +6778,9 @@ h2 {
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card:hover,
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card:focus-visible,
   .shows-hero__main-shows .shows-strip a.show-card:hover,
-  .shows-hero__main-shows .shows-strip a.show-card:focus-visible {
+  .shows-hero__main-shows .shows-strip a.show-card:focus-visible,
+  .shows-page .shows-catalog__works .shows-strip a.show-card:hover,
+  .shows-page .shows-catalog__works .shows-strip a.show-card:focus-visible {
     transform: translateY(-4px);
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55))
       drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
@@ -6786,7 +6789,8 @@ h2 {
 
 @media (hover: hover) and (prefers-reduced-motion: reduce) {
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card,
-  .shows-hero__main-shows .shows-strip a.show-card {
+  .shows-hero__main-shows .shows-strip a.show-card,
+  .shows-page .shows-catalog__works .shows-strip a.show-card {
     transition:
       border-color 0.2s var(--ease),
       filter 220ms ease;
@@ -6795,7 +6799,9 @@ h2 {
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card:hover,
   .mission-hero--home .mission-hero__shows .shows-strip a.show-card:focus-visible,
   .shows-hero__main-shows .shows-strip a.show-card:hover,
-  .shows-hero__main-shows .shows-strip a.show-card:focus-visible {
+  .shows-hero__main-shows .shows-strip a.show-card:focus-visible,
+  .shows-page .shows-catalog__works .shows-strip a.show-card:hover,
+  .shows-page .shows-catalog__works .shows-strip a.show-card:focus-visible {
     transform: none;
   }
 }
