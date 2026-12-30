@@ -8519,3 +8519,22 @@ h2 {
   aspect-ratio: 376.56 / 53.04;
   color: var(--brand-mark);
 }
+
+/* Supply Drop hero, desktop (Weazy's request): the canary + crate art moves to
+   the left column and the text stack to the right. The columns swap widths too,
+   so each keeps its original width. The DOM order is unchanged, so the stacked
+   layout below 900px still shows the text first, then the art. The art is not
+   mirrored. */
+@media (min-width: 900px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero__inner {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero__inner > figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero__inner > div:first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
