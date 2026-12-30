@@ -79,7 +79,7 @@ export const FOOTER_COLUMNS: { heading: string; links: NavLink[] }[] = [
     ],
   },
   {
-    heading: "Produce the show",
+    heading: "Produce",
     links: [
       { label: "Time, talent, treasure", href: "/support/" },
       { label: "Patreon", href: "https://www.patreon.com/ccnt" },
