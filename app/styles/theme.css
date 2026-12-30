@@ -383,7 +383,7 @@ p {
 .site-nav .nav__link[aria-expanded="true"] .nav__chevron {
   opacity: 1;
 }
-.site-nav .nav__item--has-menu:hover .nav__chevron,
+.site-nav .nav__item--has-menu:not([data-dismissed]):hover .nav__chevron,
 .site-nav .nav__link[aria-expanded="true"] .nav__chevron {
   transform: rotate(180deg);
 }
@@ -412,13 +412,13 @@ p {
 }
 /* Hover-driven on devices that actually have hover (desktop) */
 @media (hover: hover) and (pointer: fine) {
-  .site-nav .nav__item--has-menu:hover > .nav__menu,
-  .site-nav .nav__item--has-menu:focus-within > .nav__menu {
+  .site-nav .nav__item--has-menu:not([data-dismissed]):hover > .nav__menu,
+  .site-nav .nav__item--has-menu:not([data-dismissed]):focus-within > .nav__menu {
     display: block;
   }
   /* hover/focus also colors the trigger */
-  .site-nav .nav__item--has-menu:hover > .nav__trigger,
-  .site-nav .nav__item--has-menu:focus-within > .nav__trigger {
+  .site-nav .nav__item--has-menu:not([data-dismissed]):hover > .nav__trigger,
+  .site-nav .nav__item--has-menu:not([data-dismissed]):focus-within > .nav__trigger {
     color: var(--accent-on-bg);
     border-bottom-color: var(--accent-on-bg);
   }

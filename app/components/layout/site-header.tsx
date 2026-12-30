@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import type * as React from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { episodePath } from "../../lib/paths";
 import { formatShortDate } from "../../lib/dates";
 import { MainNav } from "./main-nav";
@@ -69,6 +69,12 @@ export function SiteBrand({ className }: { className?: string }): React.ReactNod
 
 export function SiteHeader({ latest }: { latest: LatestEpisode | null }): React.ReactNode {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const [previousLocation, setPreviousLocation] = useState(location.key);
+  if (previousLocation !== location.key) {
+    setPreviousLocation(location.key);
+    setMenuOpen(false);
+  }
   return (
     <>
       {latest !== null && <Ticker latest={latest} />}
