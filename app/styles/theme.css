@@ -1832,10 +1832,9 @@ main:has(.episode-page) + .site-footer {
 }
 @media (min-width: 1024px) {
   .site-footer__cols {
-    /* Size each column to its content and spread leftover space evenly
-       so brand → Listen → … → Hosts gaps match, and Hosts lines up
-       with the container/legal right edge. */
-    grid-template-columns: max-content repeat(4, max-content);
+    /* Size each link column to its content and spread leftover space evenly
+       so the gaps match and the outer columns line up with the container edges. */
+    grid-template-columns: repeat(4, max-content);
     justify-content: space-between;
     column-gap: 0;
   }
@@ -1852,15 +1851,12 @@ main:has(.episode-page) + .site-footer {
   letter-spacing: 0.12em;
   margin-bottom: 0.5rem; /* was space-3 (0.75rem); slightly tighter to match closer link rows */
 }
-/* Phones: brand spans the full width, followed by the four link sections
-   in a 2x2 grid. Long headings wrap at word boundaries. */
+/* Phones: four link sections in a 2x2 grid below the brand.
+   Long headings wrap at word boundaries. */
 @media (max-width: 639px) {
   .site-footer__cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5) var(--space-4);
-  }
-  .site-footer__cols > :first-child {
-    grid-column: 1 / -1;
   }
   .site-footer h4 {
     text-wrap: balance;
@@ -1912,22 +1908,27 @@ main:has(.episode-page) + .site-footer {
 .site-footer__brand-stack {
   /* Wordmark viewBox 376.56 × 53.04; motto advance measured on
      "THINK OUTSIDE THE CAGE" in Bebas 400 with 0.03em tracking
-     (trailing spacing cancelled). Stack is a container sized to the
-     mark so the tagline scales to the same left/right edges. */
-  --footer-mark-height: 1.45rem;
-  --footer-mark-width: calc(var(--footer-mark-height) * 376.56 / 53.04);
-  --footer-motto-advance: 8.135;
+     (sized to the visible letter edges). Full-width container so the
+     tagline scales to the same left/right edges as the mark. */
+  --footer-motto-advance: 8.09;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: var(--footer-mark-width);
+  width: 100%;
   max-width: 100%;
   container-type: inline-size;
   container-name: footer-brand;
 }
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  margin-bottom: var(--space-6);
+}
 .site-footer__motto {
   margin: 0.3rem 0 0; /* ~5px under the wordmark */
-  margin-inline-end: -0.03em; /* cancel trailing letter-spacing so ink, not the box, matches the mark */
   padding: 0;
   width: 100%;
   font-family: var(--font-title); /* Bebas Neue, unstretched */
@@ -1937,7 +1938,7 @@ main:has(.episode-page) + .site-footer {
   letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
-  text-align: center;
+  text-align: left;
   white-space: nowrap;
   color: #fff; /* dark footer */
 }
@@ -1962,9 +1963,12 @@ main:has(.episode-page) + .site-footer {
 }
 .site-footer__socials {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
   gap: 0.65rem; /* proportional to the smaller 30px buttons */
   flex-wrap: wrap;
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
 }
 .site-footer__socials a {
   display: inline-flex;
