@@ -1924,8 +1924,10 @@ main:has(.episode-page) + .site-footer {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  text-align: left;
-  margin-bottom: var(--space-6);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  container-type: inline-size;
+  container-name: footer-social;
 }
 .site-footer__motto {
   margin: 0.3rem 0 0; /* ~5px under the wordmark */
@@ -1962,20 +1964,24 @@ main:has(.episode-page) + .site-footer {
   justify-content: space-between;
 }
 .site-footer__socials {
+  /* Phones: fill the available width, leaving 4% for each gap.
+     Cap at 72px on larger screens. */
+  --footer-social-size: clamp(0px, 22cqi, 72px);
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  gap: 0.975rem; /* 50% larger than the previous 0.65rem */
-  flex-wrap: wrap;
-  margin-top: var(--space-4);
+  gap: min(calc(72px * 10.4 / 30), calc((100cqi - 4 * var(--footer-social-size)) / 3));
+  flex-wrap: nowrap;
+  margin-top: var(--space-5);
 }
 .site-footer__socials a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 45px; /* 50% larger than the previous 30px */
-  height: 45px;
+  flex: 0 0 auto;
+  width: var(--footer-social-size);
+  height: var(--footer-social-size);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   color: var(--fg-secondary);
@@ -1985,8 +1991,8 @@ main:has(.episode-page) + .site-footer {
   color: var(--accent-on-bg);
 }
 .site-footer__socials svg {
-  width: 19.5px; /* 50% larger than the previous 13px */
-  height: 19.5px;
+  width: calc(var(--footer-social-size) * 13 / 30);
+  height: calc(var(--footer-social-size) * 13 / 30);
 }
 
 /* ---------- Pagination ---------- */
