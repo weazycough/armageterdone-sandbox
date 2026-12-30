@@ -8447,27 +8447,6 @@ h2 {
 .product-page:has(img[src*="images/supplydrop/"]) .product-feature {
   border: 2px solid var(--accent-on-bg);
 }
-/* 2) Section below the hero: line 1 "The most popular way to support",
-      line 2 the yellow CANARYCRY wordmark (same SVG as the header/footer). */
-.product-page:has(img[src*="images/supplydrop/"]) .supply-popular {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2em;
-}
-.product-page:has(img[src*="images/supplydrop/"]) .supply-popular__mark {
-  display: block;
-  /* ~1.3x the title's cap height (Bebas caps are ~0.7em). */
-  height: 0.92em;
-  width: auto;
-  max-width: 100%;
-  color: var(--accent-on-bg);
-}
-@media (min-width: 768px) {
-  .product-page:has(img[src*="images/supplydrop/"]) .supply-popular__line {
-    white-space: nowrap;
-  }
-}
 /* 3) Bottom "Subscribe to the Supply Drop" box, laid out like the Support
       page's closing "Thank you for keeping the canary singing" section:
       big title stretched across, centred description, buttons centred below.
@@ -8501,4 +8480,42 @@ h2 {
     font-size: calc(100cqi / 7.4);
     margin-inline-end: 0;
   }
+}
+
+/* Supply Drop hero: the yellow CANARYCRY wordmark sits above "Supply Drop" in
+   place of the old eyebrow. The lockup shrinks to the h1's width, and the
+   wordmark stretches to that width, so the two share left and right edges. */
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  /* Room for the wordmark above the h1 plus a gap. The wordmark's height is
+     ~0.6em of the h1 size, and the h1 size scales with its width, so this is
+     set in the h1's own font size (percentages would use the column width). */
+  font-size: clamp(2.75rem, 6.5vw, 4.5rem);
+  padding-top: 0.78em;
+  margin-bottom: var(--space-3);
+}
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 {
+  margin: 0;
+  width: fit-content;
+}
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup__mark {
+  display: block;
+  /* Out of flow, so the SVG's default 300px width can't widen the lockup;
+     left/right 0 then stretch it to exactly the h1's width. */
+  position: absolute;
+  top: 0;
+  /* Visible-ink alignment: the "S" starts ~0.47% of the h1 width in from its
+     left edge, and the "P" ends ~1.1% in from its right edge (side bearings
+     plus the trailing letter-spacing). The wordmark's ink fills its viewBox,
+     so inset it by the same amounts. */
+  left: 0.47%;
+  right: 1.1%;
+  height: auto;
+  aspect-ratio: 376.56 / 53.04;
+  color: var(--brand-mark);
 }

@@ -23,11 +23,15 @@ export default function SupplyDrop(): React.ReactNode {
       <header className="product-hero">
         <div className="container">
           <div className="product-hero__inner">
-            {/* No corner brackets on this hero (Weazy's request); the eyebrow stays. */}
+            {/* No corner brackets on this hero (Weazy's request). */}
             <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <span className="eyebrow">Producer tier · monthly mailer</span>
-                <h1>The Supply Drop</h1>
+                {/* The yellow CANARYCRY wordmark replaces the "Producer tier ·
+                    monthly mailer" eyebrow; the lockup sizes it to the h1's width. */}
+                <div className="supply-hero-lockup">
+                  <CcWordmark className="supply-hero-lockup__mark" title="Canary Cry" />
+                  <h1>Supply Drop</h1>
+                </div>
                 <p className="product-hero__lede">
                   A thank-you campaign for producers of Canary Cry News Talk — by far the most
                   popular way to support the show.
@@ -64,12 +68,7 @@ export default function SupplyDrop(): React.ReactNode {
             Produce the show <em>and</em> get cool stuff
           </span>
         </span>
-        <h2 className="supply-popular">
-          <span className="supply-popular__line">The most popular way to support</span>{" "}
-          {/* Same wordmark as the site header/footer logo; its label keeps the
-              heading reading "The most popular way to support Canary Cry". */}
-          <CcWordmark className="supply-popular__mark" title="Canary Cry" />
-        </h2>
+        <h2>The most popular way to support Canary Cry</h2>
         <p>
           You can take back control over what media lives and what media dies, without the harmful,
           subtle, and diabolical influence of corporate advertisers — and in exchange for that
