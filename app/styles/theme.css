@@ -778,6 +778,7 @@ p {
 .hero-top-glow::before,
 .mission-hero::before,
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero::before,
+.product-page:has(.tshirt-gallery) .product-hero::before,
 .meetups-hero::before {
   content: "";
   position: absolute;
@@ -8405,6 +8406,17 @@ h2 {
 .product-page:has(.tshirt-gallery) .page-buttons a,
 .product-page:has(.tshirt-gallery) .support-row a {
   border-radius: 0.6rem !important;
+}
+
+/* Top glow: share the Home / Shows / Search wash, as Supply Drop does. */
+.product-page:has(.tshirt-gallery) .product-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg-canvas);
+}
+.product-page:has(.tshirt-gallery) .product-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* T-Shirt Council hero (Weazy's request), scoped away from Supply Drop, which
