@@ -2,6 +2,7 @@
 // page-support.hbs).
 
 import type * as React from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import {
   ButtonLink,
@@ -145,9 +146,55 @@ function SupportHead({
   );
 }
 
+const MOBILE_TITLE_SELECTOR =
+  ":is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading";
+
+/** Match each mobile underline to the widest rendered line of its title. */
+function useMobileTitleRules(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const headings = [...root.querySelectorAll<HTMLElement>(MOBILE_TITLE_SELECTOR)];
+    const media = window.matchMedia("(max-width: 767px)");
+    let active = true;
+    const update = () => {
+      if (!active) return;
+      for (const heading of headings) {
+        if (!media.matches) {
+          heading.style.removeProperty("--support-title-rule");
+          continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(heading);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0);
+        if (rects.length === 0) continue;
+        const left = heading.getBoundingClientRect().left;
+        const right = Math.max(...rects.map((rect) => rect.right));
+        heading.style.setProperty("--support-title-rule", `${(right - left).toFixed(2)}px`);
+      }
+    };
+    const observer = new ResizeObserver(update);
+    for (const heading of headings) {
+      if (heading.parentElement) observer.observe(heading.parentElement);
+    }
+    media.addEventListener("change", update);
+    document.fonts.addEventListener("loadingdone", update);
+    void document.fonts.ready.then(update);
+    update();
+    return () => {
+      active = false;
+      observer.disconnect();
+      media.removeEventListener("change", update);
+      document.fonts.removeEventListener("loadingdone", update);
+    };
+  }, [ref]);
+}
+
 export default function Support(): React.ReactNode {
+  const articleRef = useRef<HTMLElement>(null);
+  useMobileTitleRules(articleRef);
   return (
-    <article className="page support-page">
+    <article ref={articleRef} className="page support-page">
       <SupportHero />
 
       <Section>

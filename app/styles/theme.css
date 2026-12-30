@@ -8874,3 +8874,45 @@ h2 {
     margin-top: 0.85rem;
   }
 }
+
+/* Support section titles on phones: one larger size, with the same
+   underline as the Value for Value wordmark in place of the side lines.
+   The hero, wordmark and full-width closing title keep their own designs. */
+@media (max-width: 767px) {
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__rule {
+    display: none;
+  }
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading {
+    display: block;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 2rem + 5vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading::after {
+    content: "";
+    display: block;
+    width: min(100%, var(--support-title-rule, 100%));
+    height: var(--hero-accent-rule-height, 4px);
+    margin: 0.85rem 0 0;
+    background: var(--accent-on-bg);
+    border-radius: var(--hero-accent-rule-radius, 2px);
+  }
+}
