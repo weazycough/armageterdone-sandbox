@@ -1850,6 +1850,30 @@ main:has(.episode-page) + .site-footer {
   letter-spacing: 0.12em;
   margin-bottom: 0.5rem; /* was space-3 (0.75rem); slightly tighter to match closer link rows */
 }
+/* Phones: brand spans the full width, followed by the four link sections
+   in a 2x2 grid. Long headings wrap at word boundaries. */
+@media (max-width: 639px) {
+  .site-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+  .site-footer__cols > :first-child {
+    grid-column: 1 / -1;
+  }
+  .site-footer h4 {
+    text-wrap: balance;
+  }
+  .site-footer li a {
+    overflow-wrap: break-word;
+  }
+}
+/* COMMUNITY is slightly wider than a column on the smallest phones. */
+@media (max-width: 359px) {
+  .site-footer h4 {
+    letter-spacing: 0.08em;
+  }
+}
+
 .site-footer ul {
   list-style: none;
   padding: 0;
