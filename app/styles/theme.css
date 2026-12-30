@@ -8538,3 +8538,13 @@ h2 {
     grid-row: 1;
   }
 }
+
+/* Supply Drop hero art (Weazy's request): the canary + crate is ~15% smaller
+   (480px -> 408px where it was capped, 85% of its column otherwise). It is a
+   block, so auto side margins centre it in its column; the grid's
+   align-items: center keeps it vertically centred with the text on desktop. */
+.product-page:has(img[src*="images/supplydrop/"]) .product-hero__img {
+  width: 85%;
+  max-width: 408px;
+  margin-inline: auto;
+}
