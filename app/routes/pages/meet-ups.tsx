@@ -274,7 +274,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             <>
               <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>
               <ButtonLink href="/support/" variant="ghost">
-                Other ways to produce the show
+                Other ways to produce
               </ButtonLink>
             </>
           }
