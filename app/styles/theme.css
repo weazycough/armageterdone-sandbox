@@ -8548,3 +8548,17 @@ h2 {
   max-width: 408px;
   margin-inline: auto;
 }
+
+/* Shows and Support hero descriptions (Weazy's request): same type as the
+   Meet-Ups hero description (.meetups-hero__lede): Inter, 1.05rem, 1.6.
+   Shows was 0.85rem / 1.35 and Support 0.88rem / 1.55. Family, weight and
+   style already matched. Scoped to these two heroes; the home mission hero
+   shares .mission-hero__about and is left alone. */
+.shows-hero .shows-hero__pitch-body,
+.support-mission .mission-hero__about {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+}
