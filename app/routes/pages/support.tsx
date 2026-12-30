@@ -147,7 +147,7 @@ function SupportHead({
 }
 
 const MOBILE_TITLE_SELECTOR =
-  ":is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading";
+  ":is(#one-time, #monthly, #executive, #other-ways) .ep-wall__heading";
 
 /** Match each mobile underline to the widest rendered line of its title. */
 function useMobileTitleRules(ref: React.RefObject<HTMLElement | null>) {
