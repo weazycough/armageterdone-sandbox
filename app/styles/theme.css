@@ -1966,7 +1966,7 @@ main:has(.episode-page) + .site-footer {
   justify-content: center;
   align-items: center;
   width: 100%;
-  gap: 0.65rem; /* proportional to the smaller 30px buttons */
+  gap: 0.975rem; /* 50% larger than the previous 0.65rem */
   flex-wrap: wrap;
   margin-top: var(--space-4);
 }
@@ -1974,8 +1974,8 @@ main:has(.episode-page) + .site-footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px; /* was 36px; ~17% smaller */
-  height: 30px;
+  width: 45px; /* 50% larger than the previous 30px */
+  height: 45px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   color: var(--fg-secondary);
@@ -1985,8 +1985,8 @@ main:has(.episode-page) + .site-footer {
   color: var(--accent-on-bg);
 }
 .site-footer__socials svg {
-  width: 13px; /* was 16px */
-  height: 13px;
+  width: 19.5px; /* 50% larger than the previous 13px */
+  height: 19.5px;
 }
 
 /* ---------- Pagination ---------- */
