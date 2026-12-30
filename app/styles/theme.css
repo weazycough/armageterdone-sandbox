@@ -779,7 +779,8 @@ p {
 .mission-hero::before,
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero::before,
 .product-page:has(.tshirt-gallery) .product-hero::before,
-.meetups-hero::before {
+.meetups-hero::before,
+main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .tshirt-gallery, .product-page img[src*="images/supplydrop/"]))::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -8927,4 +8928,19 @@ h2 {
     background: var(--accent-on-bg);
     border-radius: var(--hero-accent-rule-radius, 2px);
   }
+}
+
+/* Site-wide top glow: pages without an existing hero glow draw the shared
+   Home wash at the top of main, behind the content. Clear the opening hero
+   backgrounds, including any previous yellow or other top gradients. */
+main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .tshirt-gallery, .product-page img[src*="images/supplydrop/"])) {
+  position: relative;
+  isolation: isolate;
+}
+main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .tshirt-gallery, .product-page img[src*="images/supplydrop/"]))::before {
+  z-index: -1;
+}
+main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-hero) {
+  background-image: none;
+  background-color: transparent;
 }
