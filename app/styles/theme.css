@@ -1964,8 +1964,7 @@ main:has(.episode-page) + .site-footer {
   justify-content: space-between;
 }
 .site-footer__socials {
-  /* Phones: fill the available width, leaving 4% for each gap.
-     Cap at 72px on larger screens. */
+  /* Fluid size for narrow screens, capped at 72px on tablet and desktop. */
   --footer-social-size: clamp(0px, 22cqi, 72px);
   display: flex;
   justify-content: center;
@@ -1996,6 +1995,18 @@ main:has(.episode-page) + .site-footer {
 .site-footer__socials svg {
   width: calc(var(--footer-social-size) * 13 / 30);
   height: calc(var(--footer-social-size) * 13 / 30);
+}
+
+/* Phones below tablet width: smaller buttons, with icons, gap and glow
+   scaled proportionally. */
+@media (max-width: 767px) {
+  .site-footer__socials {
+    --footer-social-size: clamp(0px, 22cqi, 56px);
+    gap: min(
+      calc(var(--footer-social-size) * 10.4 / 30),
+      calc((100cqi - 4 * var(--footer-social-size)) / 3)
+    );
+  }
 }
 
 /* ---------- Pagination ---------- */
