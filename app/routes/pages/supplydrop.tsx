@@ -51,6 +51,19 @@ export default function SupplyDrop(): React.ReactNode {
               <img
                 className="product-hero__img"
                 src={asset("images/supplydrop/supply-drop-cutout.webp")}
+                srcSet={[408, 816, 1224]
+                  .map(
+                    (width) =>
+                      asset(
+                        width === 1224
+                          ? "images/supplydrop/supply-drop-cutout.webp"
+                          : `images/supplydrop/supply-drop-cutout-${width}.webp`,
+                      ) + ` ${width}w`,
+                  )
+                  .join(", ")}
+                sizes="(min-width: 900px) 408px, (min-width: 768px) min(408px, 85vw), min(408px, calc(85vw - 27px))"
+                width={1224}
+                height={1224}
                 alt="Canary Cry Supply Drop graphic"
                 style={{ objectFit: "contain" }}
                 loading="lazy"
