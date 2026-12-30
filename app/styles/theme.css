@@ -8249,17 +8249,18 @@ h2 {
   }
 }
 
-/* Roundtable closing "The Roundtable is open" box: soft blue glows fading
+/* Roundtable closing "The Roundtable is open" box, and the Supply Drop closing
+   "Subscribe to the Supply Drop" box (same glow, Weazy's request): soft blue glows fading
    outward from its top and bottom edges (Weazy's request). The ::after draws
    the glow just below the bottom edge; the ::before mirrors it just above the
    top edge. The box keeps its normal border colour on every side. */
-.roundtable-page .support-row {
+:is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row {
   --rt-open-glow: 58, 106, 212; /* --shield-2 */
   --rt-open-glow-a: 0.6;
   --rt-open-glow-b: 0.22;
 }
-.roundtable-page .support-row::after,
-.roundtable-page .support-row::before {
+:is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row::after,
+:is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row::before {
   content: "";
   position: absolute;
   left: -1px;
@@ -8267,7 +8268,7 @@ h2 {
   height: 44px;
   pointer-events: none;
 }
-.roundtable-page .support-row::after {
+:is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row::after {
   top: 100%;
   margin-top: 1px;
   background:
@@ -8278,7 +8279,7 @@ h2 {
       rgba(var(--rt-open-glow), 0) 78%
     );
 }
-.roundtable-page .support-row::before {
+:is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row::before {
   bottom: 100%;
   margin-bottom: 1px;
   background:
@@ -8289,13 +8290,13 @@ h2 {
       rgba(var(--rt-open-glow), 0) 78%
     );
 }
-:root[data-theme="light"] .roundtable-page .support-row {
+:root[data-theme="light"] :is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row {
   --rt-open-glow: 30, 74, 173; /* --shield */
   --rt-open-glow-a: 0.38;
   --rt-open-glow-b: 0.14;
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .roundtable-page .support-row {
+  :root:not([data-theme]) :is(.roundtable-page, .product-page:has(img[src*="images/supplydrop/"])) .support-row {
     --rt-open-glow: 30, 74, 173;
     --rt-open-glow-a: 0.38;
     --rt-open-glow-b: 0.14;
