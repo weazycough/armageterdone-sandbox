@@ -6,6 +6,7 @@ import type * as React from "react";
 import { Link, useLocation } from "react-router";
 import { episodePath } from "../../lib/paths";
 import { formatShortDate } from "../../lib/dates";
+import { SMS_HREF, SMS_LABEL } from "../home-sms-line";
 import { MainNav } from "./main-nav";
 import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
@@ -41,6 +42,10 @@ function TickerSeq({
       </Link>
       <span className="ticker__sep">·</span>
       <span>Think Outside the Cage</span>
+      <span className="ticker__sep">·</span>
+      <a href={SMS_HREF} tabIndex={tab}>
+        {SMS_LABEL}
+      </a>
       <span className="ticker__sep">·</span>
     </span>
   );

@@ -3767,11 +3767,11 @@ main:has(.episode-page) + .site-footer {
   width: max-content;
   white-space: nowrap;
   /* Two identical runs: -50% lands exactly on the start of the copy. */
-  animation: ticker 30s linear infinite;
+  animation: ticker 42.3s linear infinite;
 }
 @media (min-width: 1200px) {
   .ticker__row {
-    animation-duration: 38s;
+    animation-duration: 53.6s;
   }
 }
 .ticker:hover .ticker__row {

@@ -3,8 +3,8 @@
 import type * as React from "react";
 import { CcCanaryMark } from "./cc-wordmark";
 
-const SMS_HREF = "sms:+18777403226?body=CANARY";
-const SMS_LABEL = "Text the word CANARY to 877-740-3226 for live show updates";
+export const SMS_HREF = "sms:+18777403226?body=CANARY";
+export const SMS_LABEL = "Text the word CANARY to 877-740-3226 for live show updates";
 
 export function HomeSmsLine(): React.ReactNode {
   return (
