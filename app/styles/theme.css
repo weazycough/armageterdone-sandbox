@@ -777,7 +777,8 @@ p {
 }
 .hero-top-glow::before,
 .mission-hero::before,
-.product-page:has(img[src*="images/supplydrop/"]) .product-hero::before {
+.product-page:has(img[src*="images/supplydrop/"]) .product-hero::before,
+.meetups-hero::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
@@ -8610,4 +8611,49 @@ h2 {
   background: var(--accent) !important;
   border-color: var(--accent) !important;
   color: var(--on-accent) !important;
+}
+
+/* ===== Meet-Ups hero (Weazy's request): Home's soft blue top glow and Home
+   hero button styles, the same treatment as the Supply Drop hero. Meet-Ups
+   only. ===== */
+/* Top glow: the hero had none (plain canvas). It shares the Home / Shows /
+   Search top wash rule (.hero-top-glow::before, .mission-hero::before above),
+   so it matches Home in dark and light themes. */
+.meetups-hero {
+  position: relative;
+  isolation: isolate;
+}
+.meetups-hero > * {
+  position: relative;
+  z-index: 1;
+}
+/* Buttons like the Home hero: "See upcoming meet-ups" blue filled (Home's
+   "Latest Episode"), "Host your own" yellow outlined (Home's "Newsletter"),
+   with Home's hover colours. Radius stays 0.6rem, same as Home. */
+.meetups-hero .page-buttons a:first-child {
+  background: var(--shield) !important;
+  border-color: var(--shield) !important;
+  color: #fff !important;
+}
+.meetups-hero .page-buttons a:first-child:hover,
+.meetups-hero .page-buttons a:first-child[data-hovered] {
+  background: #2a5fd6 !important;
+  border-color: #2a5fd6 !important;
+  color: #fff !important;
+}
+.meetups-hero .page-buttons a:nth-child(2) {
+  background: transparent !important;
+  border: 2px solid var(--accent) !important;
+  color: var(--accent) !important;
+}
+.meetups-hero .page-buttons a:nth-child(2):hover,
+.meetups-hero .page-buttons a:nth-child(2)[data-hovered] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+/* The outline's 2px border (was 1px) would make this button 2px taller;
+   trim 1px of vertical padding so the hero keeps its height and layout. */
+.meetups-hero .page-buttons a:nth-child(2) {
+  padding-block: calc(0.85rem - 1px) !important;
 }
