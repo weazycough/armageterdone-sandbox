@@ -1985,10 +1985,13 @@ main:has(.episode-page) + .site-footer {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   color: var(--fg-secondary);
+  /* Soft blue glow, scaled to the button: 24px at the 72px size. */
+  box-shadow: 0 0 calc(var(--footer-social-size) / 3) rgba(58, 106, 212, 0.6);
 }
 .site-footer__socials a:hover {
   border-color: var(--accent-on-bg);
   color: var(--accent-on-bg);
+  box-shadow: 0 0 calc(var(--footer-social-size) * 0.4) rgba(58, 106, 212, 0.75);
 }
 .site-footer__socials svg {
   width: calc(var(--footer-social-size) * 13 / 30);
