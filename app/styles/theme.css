@@ -8989,27 +8989,27 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   }
 }
 
-/* Roundtable hero buttons: 15% smaller on desktop and tablet, and a further
-   10% smaller on phones. Letter-spacing is in em, so it scales with the font.
-   The outlined button trims 1px of vertical padding per side to offset its
-   thicker border, keeping both buttons the same height. */
+/* Roundtable, Supply Drop and T-Shirt hero buttons: 15% smaller on desktop and
+   tablet, and a further 10% smaller on phones. Letter-spacing is in em, so it
+   scales with the font. The Roundtable and Supply Drop outlined buttons trim
+   1px of vertical padding per side to offset their thicker borders. */
 @media (min-width: 768px) {
-  .roundtable-hero .page-buttons a {
+  :is(.roundtable-hero, .product-hero) .page-buttons a {
     font-size: calc(1.3rem * 0.85) !important;
     letter-spacing: 0.12em !important;
     padding: calc(0.85rem * 0.85) calc(1.4rem * 0.85) !important;
   }
-  .roundtable-hero .page-buttons a:nth-child(2) {
+  :is(.roundtable-hero, .product-hero:has(.supply-hero-lockup)) .page-buttons a:nth-child(2) {
     padding-block: calc(0.85rem * 0.85 - 1px) !important;
   }
 }
 @media (max-width: 767px) {
-  .roundtable-hero .page-buttons a {
+  :is(.roundtable-hero, .product-hero) .page-buttons a {
     font-size: calc(1rem * 0.85 * 0.9) !important;
     letter-spacing: 0.12em !important;
     padding: calc(0.85rem * 0.85 * 0.9) calc(1.4rem * 0.85 * 0.9) !important;
   }
-  .roundtable-hero .page-buttons a:nth-child(2) {
+  :is(.roundtable-hero, .product-hero:has(.supply-hero-lockup)) .page-buttons a:nth-child(2) {
     padding-block: calc(0.85rem * 0.85 * 0.9 - 1px) !important;
   }
 }
