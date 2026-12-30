@@ -9027,3 +9027,58 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   max-width: none;
   margin: 0.85rem 0 0;
 }
+
+
+/* Stacked Supply Drop and Roundtable heroes: show the artwork first. */
+@media (max-width: 899px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero__inner > figure {
+    order: -1;
+  }
+  .roundtable-hero .roundtable-hero__art {
+    order: -1;
+  }
+}
+
+/* Shows and Roundtable heroes: use the Supply Drop hero's vertical spacing
+   (12px after a title, 24px after a description, 12px between stacked buttons).
+   Stretched titles allow for their transformed height. */
+.shows-hero .shows-hero__brand {
+  padding-bottom: calc(
+    var(--shows-network-size) * var(--shows-network-lh) * (var(--shows-network-scale-y) - 1)
+  );
+}
+.shows-hero .shows-hero__pitch {
+  margin-top: 0.75rem;
+}
+.shows-hero .shows-hero__pitch-body {
+  margin-top: calc(0.75rem - 0.15rem - 0.05rem);
+}
+@media (max-width: 767px) {
+  .shows-hero .shows-hero__pitch-body {
+    margin-top: calc(0.75rem - 0.05rem);
+  }
+}
+@media (max-width: 899px) {
+  .shows-hero .shows-hero__layout {
+    row-gap: 1.5rem;
+  }
+}
+
+.roundtable-hero h1 .roundtable-hero__title-main {
+  /* The span's margin collapses through the h1: allow 0.3em for the stretch
+     plus the same 12px that follows the Supply Drop title. */
+  margin-bottom: calc(0.3em + 0.75rem);
+}
+.roundtable-hero h1 + .page-buttons {
+  margin-top: 0.75rem;
+  row-gap: 0.75rem;
+}
+.page .roundtable-hero .roundtable-hero__knighthood {
+  margin-top: 1.5rem;
+}
+.page .roundtable-hero .roundtable-hero__knighthood h2 {
+  margin-bottom: 0;
+}
+.page .roundtable-hero .roundtable-hero__knighthood p {
+  margin-top: 0.75rem;
+}
