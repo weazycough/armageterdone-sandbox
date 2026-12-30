@@ -68,7 +68,6 @@ export const FOOTER_COLUMNS: { heading: string; links: NavLink[] }[] = [
       { label: "Search", href: "/search/" },
       { label: "RSS feed", href: "https://canarycry.libsyn.com/rss" },
       { label: "Transcripts", href: "/transcripts/" },
-      { label: "Roundtable", href: "/roundtable/" },
     ],
   },
   {
