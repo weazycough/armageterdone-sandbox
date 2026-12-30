@@ -1,6 +1,7 @@
 // supplydrop.tsx — the Supply Drop producer mailer (Ghost page-supplydrop.hbs).
 
 import type * as React from "react";
+import { CcWordmark } from "../../components/cc-wordmark";
 import { SupportRow } from "../../components/support-row";
 import {
   ButtonLink,
@@ -57,9 +58,18 @@ export default function SupplyDrop(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">
-          Produce the show <em>and</em> get cool stuff
+          {/* One inline wrapper: the eyebrow is a flex row, so ordinary spaces
+              at the edges of the text beside <em> would otherwise be dropped. */}
+          <span>
+            Produce the show <em>and</em> get cool stuff
+          </span>
         </span>
-        <h2>The most popular way to support Canary Cry</h2>
+        <h2 className="supply-popular">
+          <span className="supply-popular__line">The most popular way to support</span>{" "}
+          {/* Same wordmark as the site header/footer logo; its label keeps the
+              heading reading "The most popular way to support Canary Cry". */}
+          <CcWordmark className="supply-popular__mark" title="Canary Cry" />
+        </h2>
         <p>
           You can take back control over what media lives and what media dies, without the harmful,
           subtle, and diabolical influence of corporate advertisers — and in exchange for that
