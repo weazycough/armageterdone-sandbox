@@ -7994,6 +7994,11 @@ h2 {
     font-size: calc(100cqi / 6.762);
   }
 }
+/* Support closing thank-you section: about half the vertical space.
+   The paragraph keeps a 1rem bottom margin, counted here for balance. */
+.support-page #thanks {
+  padding-block: var(--space-6) calc(var(--space-6) - var(--space-4));
+}
 .support-page #thanks .support-thanks__text {
   max-width: none;
   text-align: center;
