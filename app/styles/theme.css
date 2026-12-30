@@ -6675,6 +6675,22 @@ h2 {
   }
 }
 
+/* Mobile Shows hero: enlarge the centered title stack and its matching
+   tagline to 92.5% of the description's text width. The pitch is capped at
+   20rem and the description has 1rem of padding on each side. This hero
+   uses its mobile layout below the 768px tablet breakpoint. */
+@media (max-width: 767px) {
+  .shows-hero .shows-hero__stage {
+    container-type: inline-size;
+    container-name: shows-stage;
+  }
+  .shows-hero .shows-hero__brand,
+  .shows-hero .shows-hero__pitch {
+    --shows-mark-width: calc((min(100cqi, 20rem) - 2rem) * 0.925);
+    --shows-network-size: calc((min(100cqi, 20rem) - 2rem) * 0.925 / 2.792);
+  }
+}
+
 @media (min-width: 900px) {
   .shows-hero .shows-hero__inner {
     padding-block: 2.125rem;
