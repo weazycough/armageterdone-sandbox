@@ -8623,13 +8623,13 @@ h2 {
   margin-inline: auto;
 }
 
-/* Shows and Support hero descriptions (Weazy's request): same type as the
+/* Shows hero description (Support dropped from this rule later so it matches
+   Home's .mission-hero__about again, 0.88rem / 1.55): same type as the
    Meet-Ups hero description (.meetups-hero__lede): Inter, 1.05rem, 1.6.
    Shows was 0.85rem / 1.35 and Support 0.88rem / 1.55. Family, weight and
    style already matched. Scoped to these two heroes; the home mission hero
    shares .mission-hero__about and is left alone. */
-.shows-hero .shows-hero__pitch-body,
-.support-mission .mission-hero__about {
+.shows-hero .shows-hero__pitch-body {
   font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 400;
