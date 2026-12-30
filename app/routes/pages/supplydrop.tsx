@@ -68,7 +68,7 @@ export default function SupplyDrop(): React.ReactNode {
             Produce the show <em>and</em> get cool stuff
           </span>
         </span>
-        <h2>The most popular way to support Canary Cry</h2>
+        <h2>The most popular way to support</h2>
         <p>
           You can take back control over what media lives and what media dies, without the harmful,
           subtle, and diabolical influence of corporate advertisers — and in exchange for that
