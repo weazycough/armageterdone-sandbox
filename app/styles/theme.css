@@ -8692,8 +8692,21 @@ h2 {
   border-color: var(--accent) !important;
   color: var(--on-accent) !important;
 }
-/* The outline's 2px border (was 1px) would make this button 2px taller;
-   trim 1px of vertical padding so the hero keeps its height and layout. */
+/* Meet-Ups hero buttons are 15% smaller. Matching Home's padding would only
+   lower their height and make them wider, since the typography already matched
+   Home. Colours and hover states stay as above. */
+.meetups-hero .page-buttons a:first-child {
+  font-size: calc(1.3rem * 0.85) !important;
+  padding: calc(0.85rem * 0.85) calc(1.4rem * 0.85) !important;
+}
+/* Trim 1px of vertical padding to offset the outline's 2px border. */
 .meetups-hero .page-buttons a:nth-child(2) {
-  padding-block: calc(0.85rem - 1px) !important;
+  font-size: calc(1.3rem * 0.85) !important;
+  padding: calc(0.85rem * 0.85 - 1px) calc(1.4rem * 0.85) !important;
+}
+@media (max-width: 767px) {
+  .meetups-hero .page-buttons a:first-child,
+  .meetups-hero .page-buttons a:nth-child(2) {
+    font-size: calc(1rem * 0.85) !important;
+  }
 }
