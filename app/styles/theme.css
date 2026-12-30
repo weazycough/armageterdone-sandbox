@@ -8005,16 +8005,56 @@ h2 {
   justify-content: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
-/* Wide screens: the row may extend past the container into the side margins
-   so the text keeps its full width between the two birds. */
-@media (min-width: 1200px) {
-  .meetups-hero .page-intro__with-art {
-    --meetups-row: min(1504px, calc(100vw - 4rem));
-    width: var(--meetups-row);
-    margin-left: calc((100% - var(--meetups-row)) / 2);
-    margin-right: calc((100% - var(--meetups-row)) / 2);
+/* The birds stay inside the container's content box, so their outer edges line
+   up with the page margins used on the other pages. */
+.meetups-hero__title-line {
+  display: block;
+}
+/* 320px: "Birds of a feather" is ~288px wide at 44px and the content box is
+   288px, so the line wrapped. Scale the title just enough for it to fit. */
+@media (max-width: 329px) {
+  .meetups-hero .page-intro__title {
+    font-size: 2.5rem;
   }
 }
+/* From 1200px the birds used to be centred on the text block. The title is now
+   two lines and the text column is narrower, so centring would drop them.
+   Keep them in the flex row (so the text column still leaves room beside them)
+   and pin them to the row top at the offsets they had before. */
+@media (min-width: 1200px) {
+  .meetups-hero .page-intro__with-art {
+    align-items: flex-start;
+    /* Narrower gaps, and birds capped so the text column stays wide enough
+       for the two hero buttons to sit side by side as before. */
+    gap: 1.5rem;
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary {
+    width: clamp(160px, 14vw, 200px);
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary {
+    margin-top: calc(206px - 7.047vw);
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary--blue {
+    margin-top: calc(205px - 7.047vw);
+  }
+}
+@media (min-width: 1520px) {
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary {
+    margin-top: calc(168.2px - 7.047vw);
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary--blue {
+    margin-top: calc(167px - 7.047vw);
+  }
+}
+@media (min-width: 1715px) {
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary {
+    margin-top: 47.4px;
+  }
+  .meetups-hero .page-intro__with-art > .meetups-hero__canary--blue {
+    margin-top: 46.2px;
+  }
+}
+
 .meetups-hero .page-intro__with-art .page-intro__inner {
   flex: 0 1 56rem;
   min-width: 0;

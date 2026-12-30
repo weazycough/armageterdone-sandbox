@@ -186,7 +186,12 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
         }
         maxWidth="56rem"
         eyebrow="Canary Cry Meet-Ups"
-        title="Birds of a feather flock together"
+        title={
+          <>
+            <span className="meetups-hero__title-line">Birds of a feather</span>{" "}
+            <span className="meetups-hero__title-line">flock together</span>
+          </>
+        }
         lede={
           <>
             It&apos;s important to find people in your local community who think outside the cage,
