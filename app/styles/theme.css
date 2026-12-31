@@ -8945,7 +8945,6 @@ h2 {
   }
   main .ep-wall__head:has(> h2) > .ep-wall__rule,
   main .episode-notes__head > .episode-notes__rule,
-  main .art-ribbon__head > .art-ribbon__rule,
   main .search-topics > .page-intro__rule {
     display: none !important;
   }
@@ -8954,6 +8953,7 @@ h2 {
     .shows-v4v__heading,
     .support-model__heading,
     .search-hit__title,
+    .art-ribbon__title,
     .ww3-team *,
     .episode-notes .prose *,
     dialog *
@@ -8981,11 +8981,11 @@ h2 {
     transform: none !important;
     border: 0 !important;
   }
-  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .ww3-team *, .episode-notes .prose *, dialog *)::before {
+  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ww3-team *, .episode-notes .prose *, dialog *)::before {
     content: none !important;
     display: none !important;
   }
-  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .ww3-team *, .episode-notes .prose *, dialog *)::after {
+  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ww3-team *, .episode-notes .prose *, dialog *)::after {
     content: "" !important;
     display: block !important;
     width: min(100%, var(--support-title-rule, 100%)) !important;
@@ -8995,15 +8995,6 @@ h2 {
     border-radius: var(--hero-accent-rule-radius, 2px) !important;
   }
 
-  main .art-ribbon__head {
-    align-items: flex-start !important;
-    text-align: left;
-  }
-  main .art-ribbon__head h2.art-ribbon__title {
-    color: #f5efe2 !important;
-    text-shadow: none !important;
-  }
-  main .art-ribbon__title > :is(.art-ribbon__script, .art-ribbon__big),
   main .support-page #thanks .support-thanks__line,
   main #thanks .support-closing__accent {
     display: inline !important;
@@ -9013,13 +9004,6 @@ h2 {
     white-space: inherit !important;
     margin-inline-end: 0 !important;
     text-shadow: none !important;
-  }
-  main .art-ribbon__title > :is(.art-ribbon__script, .art-ribbon__big) {
-    color: inherit !important;
-  }
-  main .art-ribbon__title > .art-ribbon__script::after {
-    content: " ";
-    white-space: pre;
   }
   main .signal-head__line {
     white-space: normal !important;
