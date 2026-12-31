@@ -9363,7 +9363,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
    above the Bebas letters
    so the gap between visible glyphs matches Knighthood and Damehood. */
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
-.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
+.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
   display: block;
   width: 5.296em;
   max-width: 100%;
@@ -9371,7 +9372,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   color: #fff;
 }
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg,
-.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark svg {
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark svg,
+.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark svg {
   display: block;
   width: 100%;
   height: auto;
@@ -9391,12 +9393,14 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 
 /* Keep the heading legible on the light theme, as with the other wordmarks. */
 :root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
-:root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
+:root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
+:root[data-theme="light"] .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
   color: var(--fg-primary);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
-  :root:not([data-theme]) .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
+  :root:not([data-theme]) .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
+  :root:not([data-theme]) .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
     color: var(--fg-primary);
   }
 }
@@ -9474,5 +9478,49 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
 @media (hover: hover) and (pointer: fine) {
   main#main .home-recent .ep-wall__feature:hover .ep-wall__ftitle {
     color: var(--accent-2);
+  }
+}
+
+/* T-Shirt Council hero: match the wordmark to the T-Shirt Council title. */
+.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+  /* Cap to the phone content width, where only 320–327px wraps the title. */
+  width: 5.4215em;
+  margin-left: 0;
+}
+.product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+  margin: calc(clamp(1.75rem, 2.6vw, 2.25rem) * 0.33 - 0.115em) 0 0;
+}
+@media (max-width: 767px) {
+  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+    margin-top: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28 - 0.09em);
+  }
+}
+@media (max-width: 767px) {
+  .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+    /* The block heading can otherwise grow with its content inside the grid. */
+    max-width: calc(100vw - 64px);
+  }
+}
+@media (max-width: 327px) {
+  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+    --tshirt-line-gap: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28);
+    line-height: calc(var(--tshirt-line-gap) + 0.72em);
+    margin-top: calc(var(--tshirt-line-gap) * 0.5 + 0.05em);
+  }
+}
+/* Desktop T-Shirt Council hero is right-aligned toward the artwork. */
+@media (min-width: 900px) {
+  .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+    /* Account for the letter-spacing after the final letter. */
+    margin-inline: auto 0.03em;
+  }
+  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+    margin-inline: auto 0;
   }
 }

@@ -3,6 +3,7 @@
 // Stripe's script would be the site's first third-party script.
 
 import type * as React from "react";
+import { CcWordmark } from "../../components/cc-wordmark";
 import { SupportRow } from "../../components/support-row";
 import {
   ButtonLink,
@@ -43,7 +44,13 @@ export default function TShirt(): React.ReactNode {
             {/* No eyebrow and no corner brackets on this hero (Weazy's request). */}
             <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <h1>The T-Shirt Council</h1>
+                <h1>
+                  <span className="sr-only">Canary Cry{" "}</span>
+                  <span className="roundtable-hero__wordmark" aria-hidden="true">
+                    <CcWordmark />
+                  </span>
+                  <span className="tshirt-hero__title-main">T-Shirt Council</span>
+                </h1>
                 <p className="product-hero__lede">
                   In the smokey back rooms of the Canarium, an elite group of producers gather to
                   support quality, Biblically-informed mainstream news analysis and deconstruction.
