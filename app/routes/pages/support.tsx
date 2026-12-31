@@ -441,7 +441,7 @@ export default function Support(): React.ReactNode {
       <Section id="skills" className="dispatch">
         <span className="dispatch__eyebrow">Skills, talents, time</span>
         <div className="ep-wall__head">
-          <h2 className="ep-wall__heading">Money isn&apos;t the only currency</h2>
+          <h2 className="ep-wall__heading ep-wall__heading--no-rule">Money isn&apos;t the only currency</h2>
         </div>
         <p className="dispatch__text" style={{ maxWidth: "44rem" }}>
           Canary Cry News Talk grows and thrives thanks to the participation and skills of

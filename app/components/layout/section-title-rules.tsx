@@ -3,7 +3,7 @@
 import { useLayoutEffect } from "react";
 
 const SHARED_TITLES =
-  "main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ww3-team *, .episode-notes .prose *, dialog *)";
+  "main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ep-wall__heading--no-rule, .ww3-team *, .episode-notes .prose *, dialog *)";
 const PROPERTY = "--section-title-rule";
 
 export function SectionTitleRules(): null {

@@ -8985,7 +8985,7 @@ h2 {
     content: none !important;
     display: none !important;
   }
-  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ww3-team *, .episode-notes .prose *, dialog *)::after {
+  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ep-wall__heading--no-rule, .ww3-team *, .episode-notes .prose *, dialog *)::after {
     content: "" !important;
     display: block !important;
     width: min(100%, var(--section-title-rule, var(--support-title-rule, 100%))) !important;
