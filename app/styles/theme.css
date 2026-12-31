@@ -8929,20 +8929,23 @@ h2 {
   }
 }
 
-/* Support section titles on phones: one larger size, with the same
+/* Support section titles and Shows "Other Projects" on phones: one larger size, with the same
    underline as the Value for Value wordmark in place of the side lines.
    The hero, wordmark and full-width closing title keep their own designs. */
 @media (max-width: 767px) {
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__head {
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__head,
+  .shows-page .shows-catalog__works .ep-wall__head {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
   }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__rule {
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__rule,
+  .shows-page .shows-catalog__works .ep-wall__rule {
     display: none;
   }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading {
+  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading,
+  .shows-page .shows-catalog__works .ep-wall__heading {
     display: block;
     box-sizing: border-box;
     flex: 0 0 auto;
@@ -8960,7 +8963,8 @@ h2 {
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways) .ep-wall__heading::after {
+  .support-page :is(#one-time, #monthly, #executive, #other-ways) .ep-wall__heading::after,
+  .shows-page .shows-catalog__works .ep-wall__heading::after {
     content: "";
     display: block;
     width: min(100%, var(--support-title-rule, 100%));
