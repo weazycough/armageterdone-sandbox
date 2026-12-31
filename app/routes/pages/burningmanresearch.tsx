@@ -16,7 +16,7 @@ export default function BurningManResearch(): React.ReactNode {
         maxWidth="56rem"
         eyebrow="Decade-long research"
         title="So you think you know about Burning Man?"
-        lede="It's not just a pilgrimage. The show has covered Burning Man for over a decade — annual fieldwork, theological analysis, and producer-funded ground-truthing."
+        lede="It's not just a pilgrimage. The show has covered Burning Man for over a decade: annual fieldwork, theological analysis, and producer-funded ground-truthing."
       >
         <ButtonLink href={PRODUCE}>Produce Burning Man Research →</ButtonLink>
         <ButtonLink href="#archive" variant="ghost">
@@ -30,8 +30,8 @@ export default function BurningManResearch(): React.ReactNode {
         <p>
           <strong>
             &quot;What Were Christians Doing at Burning Man 2023? Church Intel Report&quot;
-          </strong>{" "}
-          — Social engineering, mass trauma, Babylon reborn, squeaky toys. The most thorough
+          </strong>:
+          Social engineering, mass trauma, Babylon reborn, squeaky toys. The most thorough
           single-episode reference for the field. Find it on the Episodes page or via your podcast
           app of choice.
         </p>
@@ -47,7 +47,7 @@ export default function BurningManResearch(): React.ReactNode {
         <h2>The archive</h2>
         <p>
           The show has covered Burning Man every year since the early run. Each year&apos;s coverage
-          is tagged in the episode archive — search by year or pull the deep cuts in the Roundtable
+          is tagged in the episode archive. Search by year or pull the deep cuts in the Roundtable
           conversations (CCConvo 008 and 009 are essential).
         </p>
         <Buttons>

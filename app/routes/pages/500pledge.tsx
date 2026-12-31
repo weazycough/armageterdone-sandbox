@@ -26,7 +26,7 @@ export default function Pledge500(): React.ReactNode {
           celebration accessible to as many producers as possible.
         </p>
         <p>
-          So for those who want to commit but spread it out — break the $500 into{" "}
+          So for those who want to commit but spread it out: break the $500 into{" "}
           <strong>24 monthly contributions of $20.83</strong> via PayPal. You still receive the
           challenge coin, you still earn your seat, and the show still gets the support it needs.
         </p>
@@ -45,7 +45,7 @@ export default function Pledge500(): React.ReactNode {
         <h2>A physical token. A permanent seat</h2>
         <p>
           The 500th-episode challenge coin is a one-time mint. Producers who complete the pledge get
-          one shipped — and a Knighthood/Damehood when the cumulative threshold lands.
+          one shipped, and a Knighthood/Damehood when the cumulative threshold lands.
         </p>
         <Buttons>
           <ButtonLink href="/roundtable/" variant="ghost">

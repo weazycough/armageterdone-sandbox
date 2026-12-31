@@ -33,11 +33,11 @@ export default function SupplyDrop(): React.ReactNode {
                   <h1>Supply Drop</h1>
                 </div>
                 <p className="product-hero__lede">
-                  A thank-you campaign for producers of Canary Cry News Talk — by far the most
+                  A thank-you campaign for producers of Canary Cry News Talk, by far the most
                   popular way to support the show.
                 </p>
                 <Buttons>
-                  <ButtonLink href={SUBSCRIBE}>Subscribe — $33.33/mo →</ButtonLink>
+                  <ButtonLink href={SUBSCRIBE}>Subscribe ($33.33/mo) →</ButtonLink>
                   <ButtonLink
                     href="https://billing.stripe.com/p/login/8wM5kU3KPgUw5ZS8ww"
                     variant="ghost"
@@ -84,12 +84,12 @@ export default function SupplyDrop(): React.ReactNode {
         <h2>The most popular way to support</h2>
         <p>
           You can take back control over what media lives and what media dies, without the harmful,
-          subtle, and diabolical influence of corporate advertisers — and in exchange for that
+          subtle, and diabolical influence of corporate advertisers, and in exchange for that
           simple act of producing, you get a physical thank-you in the mail.
         </p>
         <p>
           The Supply Drop is a curated <strong>quarterly mailer</strong> for $33.33/month producers:
-          hats, DVDs, prepper supplies, GMO-free seeds, mugs, aprons, stickers — things that make
+          hats, DVDs, prepper supplies, GMO-free seeds, mugs, aprons, stickers, things that make
           the cage smaller and the canary louder.
         </p>
       </ProseSection>
@@ -107,7 +107,7 @@ export default function SupplyDrop(): React.ReactNode {
           </Feature>
           <Feature title="📜 Show-credit">Supply Drop producers are read live on air.</Feature>
           <Feature title="✋ Cancel anytime">
-            Manage your subscription through Stripe&apos;s portal — no friction, no chase calls.
+            Manage your subscription through Stripe&apos;s portal: no friction, no chase calls.
           </Feature>
         </div>
       </Section>

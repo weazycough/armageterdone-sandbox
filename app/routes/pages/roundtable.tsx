@@ -43,7 +43,7 @@ export default function Roundtable(): React.ReactNode {
                     manipulative economic incentives of corporations.
                   </p>
                   <p>
-                    That is why the Canary Cry Roundtable exists — to recognize and honor those on
+                    That is why the Canary Cry Roundtable exists: to recognize and honor those on
                     the noble pursuit to support true, independent media.
                   </p>
                 </div>
@@ -76,7 +76,7 @@ export default function Roundtable(): React.ReactNode {
                 <strong>
                   any Canary Cry Producer who supports the show in the amount of $1000 or more
                 </strong>{" "}
-                — either in a single gift, or the cumulative sum over many years —{" "}
+                (either in a single gift, or the cumulative sum over many years){" "}
                 <strong>shall be granted the esteemed title of Knight or Dame</strong> of the Canary
                 Cry Roundtable. Upon them shall be bestowed the rights, privileges, respect, and
                 gratitude they have shown themselves worthy of.
@@ -86,7 +86,7 @@ export default function Roundtable(): React.ReactNode {
           <aside className="roundtable-cta">
             <h3>Begin your journey, today</h3>
             <p>
-              The Roundtable accepts any contribution — Patreon, Stripe, PayPal, or Cage Rattler
+              The Roundtable accepts any contribution: Patreon, Stripe, PayPal, or Cage Rattler
               Coffee club. All count toward the cumulative threshold.
             </p>
             {/* Ghost: .roundtable-cta .btn, full width. */}
@@ -102,7 +102,7 @@ export default function Roundtable(): React.ReactNode {
           <figure>
             <img
               src={asset("images/roundtable/knighthood.webp")}
-              alt="The Canary Cry coat of arms — a knight on horseback with the canary shield"
+              alt="The Canary Cry coat of arms: a knight on horseback with the canary shield"
               width="220"
             />
           </figure>
@@ -181,7 +181,7 @@ export default function Roundtable(): React.ReactNode {
 
       <Section alt>
         <SupportRow eyebrow="Earn your seat" heading="The Roundtable is open" supportLabel="Ways to produce">
-          Any contribution counts — Patreon, Stripe, PayPal, Cage Rattler Coffee, art, time.
+          Any contribution counts: Patreon, Stripe, PayPal, Cage Rattler Coffee, art, time.
           Cumulative production over the years qualifies the same as a single gift.
         </SupportRow>
       </Section>

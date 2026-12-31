@@ -16,7 +16,7 @@ export default function Softwar(): React.ReactNode {
         maxWidth="52rem"
         eyebrow="Required reading"
         title={<em>Softwar</em>}
-        lede="A Novel Theory on Power Projection and the National Strategic Significance of Bitcoin — by Jason P. Lowery."
+        lede="A Novel Theory on Power Projection and the National Strategic Significance of Bitcoin, by Jason P. Lowery."
       />
 
       <ProseSection>
@@ -24,13 +24,13 @@ export default function Softwar(): React.ReactNode {
         <h2>Why the show keeps coming back to this book</h2>
         <p>
           <em>Softwar</em> is Jason P. Lowery&apos;s MIT thesis-turned-book, arguing that Bitcoin is
-          best understood as a non-violent power-projection protocol — the same way nation-states
+          best understood as a non-violent power-projection protocol, the same way nation-states
           have historically projected power through military force. It reframes the conversation
           about Bitcoin from &quot;investment&quot; to &quot;geopolitics&quot;.
         </p>
         <p>
           Whether you agree with the thesis or not, the framing is essential. The show has
-          referenced it across dozens of episodes — start here if you&apos;ve heard it come up and
+          referenced it across dozens of episodes. Start here if you&apos;ve heard it come up and
           want to read the source.
         </p>
       </ProseSection>
@@ -66,7 +66,7 @@ export default function Softwar(): React.ReactNode {
         <h2>Where the show engages the thesis</h2>
         <p>
           Browse the <Link to="/episodes/">episode archive</Link> and search &quot;Softwar&quot; or
-          &quot;Lowery&quot; — the references span over a year of coverage, both in News Talk and
+          &quot;Lowery&quot;. The references span over a year of coverage, both in News Talk and
           the long-form Radio interviews.
         </p>
       </ProseSection>

@@ -53,7 +53,7 @@ const UPCOMING: Meetup[] = [
     day: "TBA",
     place: "Humboldt County, California",
     meta: "Looking for a host or attendees",
-    text: "Marti (Not Sir) K. is open to organizing if there's interest. NorCal producers — make yourself known.",
+    text: "Marti (Not Sir) K. is open to organizing if there's interest. NorCal producers, make yourself known.",
     contact: "To reach Marti",
     kind: "call",
   },
@@ -62,7 +62,7 @@ const UPCOMING: Meetup[] = [
     day: "TBA",
     place: "Pennsylvania area",
     meta: "Looking for a host or attendees",
-    text: "Rustbeltia producers — there's interest in a PA gathering but no host yet. Step up if you can swing it.",
+    text: "Rustbeltia producers, there's interest in a PA gathering but no host yet. Step up if you can swing it.",
     contact: "To get involved",
     kind: "call",
   },
@@ -109,7 +109,7 @@ const PAST: Meetup[] = [
     month: "—",
     day: "CA",
     place: "NorCal (Humboldt County, CA)",
-    meta: "Marti (Not Sir) K. — open to organizing again",
+    meta: "Marti (Not Sir) K., open to organizing again",
     contact: "To reach Marti",
   },
 ];
@@ -197,7 +197,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             It&apos;s important to find people in your local community who think outside the cage,
             just like you do. Over the years, the most common question we get is, &quot;Do you know
             someone in <em>[insert location]</em> who talks about the stuff you guys do?&quot; So we
-            know it&apos;s something everyone wants. Attend a meet-up — or host your own.
+            know it&apos;s something everyone wants. Attend a meet-up, or host your own.
           </>
         }
       >
@@ -225,7 +225,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             <span className="eyebrow">Want to host?</span>
             <h2>Start your own meet-up</h2>
             <p>
-              Pick a place — a diner, a backyard, an axe-throwing range, a coffee shop. Pick a date.
+              Pick a place: a diner, a backyard, an axe-throwing range, a coffee shop. Pick a date.
               Pick a way to reach you (Proton mail works great). Send the details to the show and
               they go up on this page.
             </p>
@@ -238,7 +238,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             <h3>Heads on Sticks</h3>
             <p>
               Print your very own Basil and Gonz heads, put them on sticks, and bring them to the
-              meet-up. That way the bird-boys can attend in spirit — and producers who want to keep
+              meet-up. That way the bird-boys can attend in spirit, and producers who want to keep
               their identity anonymous have a built-in mask.
             </p>
             <p>
@@ -253,7 +253,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
       <Section>
         <div className="section__head">
           <h2>Meet-ups gone by</h2>
-          <span className="muted">Reach out to past hosts — many would gladly do it again.</span>
+          <span className="muted">Reach out to past hosts. Many would gladly do it again.</span>
         </div>
         <div className="meetup-grid meetup-grid--past">
           {PAST.map((m) => (
@@ -261,7 +261,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
           ))}
         </div>
         <p className="muted" style={{ textAlign: "center", marginTop: "var(--space-7)" }}>
-          More past meet-ups in the archive — these are the most recent. The full list of locations
+          More past meet-ups in the archive. These are the most recent. The full list of locations
           the show has touched will be migrated soon.
         </p>
       </Section>
@@ -279,7 +279,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
             </>
           }
         >
-          Coming to a meet-up — or hosting one — is one of the most concrete forms of
+          Coming to a meet-up (or hosting one) is one of the most concrete forms of
           value-for-value there is. Producers meeting producers, in the same room, no algorithm
           between them.
         </SupportRow>

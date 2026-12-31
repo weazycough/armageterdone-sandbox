@@ -15,7 +15,7 @@ export default function Livestream(): React.ReactNode {
       <PageHero
         eyebrow="M · W · F"
         title="Canary Cry Living Room"
-        lede="Livestreaming thrice weekly — Monday, Wednesday, Friday."
+        lede="Livestreaming thrice weekly: Monday, Wednesday, Friday."
       />
 
       <Section>

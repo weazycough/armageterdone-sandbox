@@ -47,7 +47,7 @@ export default function TShirt(): React.ReactNode {
                 <p className="product-hero__lede">
                   In the smokey back rooms of the Canarium, an elite group of producers gather to
                   support quality, Biblically-informed mainstream news analysis and deconstruction.
-                  They are united not only by truth — but by wearing it.
+                  They are united not only by truth, but by wearing it.
                 </p>
                 <Buttons>
                   <ButtonLink href="#tiers">See the Council tiers</ButtonLink>
@@ -68,7 +68,7 @@ export default function TShirt(): React.ReactNode {
                 loading="lazy"
               />
               <figcaption className="muted" style={{ marginTop: "var(--space-2)" }}>
-                The flagship crest shirt — one of the dozens in rotation.
+                The flagship crest shirt, one of the dozens in rotation.
               </figcaption>
             </figure>
           </div>
@@ -79,8 +79,8 @@ export default function TShirt(): React.ReactNode {
         <span className="eyebrow">Years of producer artwork</span>
         <h2>Truth will never go out of style</h2>
         <p>
-          The T-Shirt Council is the producer art wall turned wearable. Years of submitted artwork —
-          Sir Sammons, Dove, Allie, MarkA, the rest of the producer roster — rotated into a monthly
+          The T-Shirt Council is the producer art wall turned wearable. Years of submitted artwork (
+          Sir Sammons, Dove, Allie, MarkA, the rest of the producer roster) rotated into a monthly
           drop.
         </p>
         <p>
@@ -96,7 +96,7 @@ export default function TShirt(): React.ReactNode {
         </div>
         <p className="muted" style={{ maxWidth: "36rem", margin: "0 0 var(--space-6)" }}>
           Stripe handles the subscription. Pricing tiers and per-month shirt counts are managed in
-          the embedded pricing table below — values stay in sync with what&apos;s configured on the
+          the embedded pricing table below. Values stay in sync with what&apos;s configured on the
           show&apos;s Stripe account.
         </p>
         <Placeholder label="Stripe pricing table embed slot">
@@ -134,7 +134,7 @@ export default function TShirt(): React.ReactNode {
           className="muted"
           style={{ textAlign: "center", marginTop: "var(--space-5)", fontSize: "0.85rem" }}
         >
-          And dozens more in the producer archive. The Council ships one fresh design per quarter —
+          And dozens more in the producer archive. The Council ships one fresh design per quarter,
           never the same shirt twice.
         </p>
       </Section>

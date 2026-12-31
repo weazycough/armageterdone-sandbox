@@ -15,7 +15,7 @@ export default function Gospel(): React.ReactNode {
         maxWidth="52rem"
         eyebrow="The whole point"
         title="The Gospel"
-        lede="Everything else on this site — the news takes, the discernment work, the producer roundtable, the merch — is downstream of this."
+        lede="Everything else on this site (the news takes, the discernment work, the producer roundtable, the merch) is downstream of this."
       />
 
       <Section>
@@ -29,7 +29,7 @@ export default function Gospel(): React.ReactNode {
             }}
           >
             <strong>Placeholder.</strong> Send the text for this page and it will replace this
-            section. The structure below is a suggestion — feel free to keep it, rewrite it, or
+            section. The structure below is a suggestion. Feel free to keep it, rewrite it, or
             replace it entirely.
           </p>
 
@@ -37,7 +37,7 @@ export default function Gospel(): React.ReactNode {
           <h2>God made it. We broke it. Jesus fixed it. He&apos;s coming back</h2>
           <p>
             That&apos;s the headline. The longer version walks through Creation, Fall, Redemption,
-            and Restoration — the four-act story Scripture tells from Genesis 1 to Revelation 22.
+            and Restoration: the four-act story Scripture tells from Genesis 1 to Revelation 22.
           </p>
 
           <h3>Creation</h3>
@@ -50,13 +50,13 @@ export default function Gospel(): React.ReactNode {
           <h3>Fall</h3>
           <p>
             We broke trust with God. The whole creation has been groaning under that break ever
-            since — including every news cycle this show covers. The discernment work makes no sense
+            since, including every news cycle this show covers. The discernment work makes no sense
             apart from this diagnosis.
           </p>
 
           <h3>Redemption</h3>
           <p>
-            Jesus — fully God, fully man — lived the life we couldn&apos;t, died the death we
+            Jesus (fully God, fully man) lived the life we couldn&apos;t, died the death we
             earned, and rose again as proof that the deal closed. The offer to be reconciled to God
             comes through trusting in Him, not through being good enough, woke enough, or red-pilled
             enough.
@@ -82,7 +82,7 @@ export default function Gospel(): React.ReactNode {
         <span className="eyebrow">Where to go next</span>
         <h2>Sources we trust</h2>
         <p className="muted">
-          Suggested by the team — to be filled in. Candidates: solid local churches in the network,
+          Suggested by the team (to be filled in). Candidates: solid local churches in the network,
           classic gospel reads (Mere Christianity, The Reason for God, etc.), good catechisms,
           Biblical study tools.
         </p>

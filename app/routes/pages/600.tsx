@@ -19,7 +19,7 @@ export default function Road600(): React.ReactNode {
 
       <ProseSection>
         <span className="eyebrow">Not a celebration. A preparation.</span>
-        <h2>It&apos;s not a celebration — it&apos;s preparation</h2>
+        <h2>It&apos;s not a celebration. It&apos;s preparation</h2>
         <p>
           That&apos;s right. It&apos;s episode <strong>600</strong>, which means episode{" "}
           <strong>666</strong> is on its way. Obviously that&apos;s a conundrum.

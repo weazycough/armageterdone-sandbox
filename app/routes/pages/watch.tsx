@@ -53,7 +53,7 @@ export default function Watch(): React.ReactNode {
         <h2>Pick your video home</h2>
         <p>
           The show mirrors to <strong>Rumble</strong> + <strong>YouTube</strong> for the audience
-          that prefers those platforms — and for the censorship-resistance Canarians ask for.
+          that prefers those platforms, and for the censorship-resistance Canarians ask for.
         </p>
         <Buttons>
           <ButtonLink href="https://rumble.com/c/CanaryCryNewsTalk">Rumble channel</ButtonLink>

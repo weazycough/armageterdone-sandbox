@@ -14,7 +14,7 @@ export default function SpeakPipe(): React.ReactNode {
         maxWidth="52rem"
         eyebrow="Voicemail · talent contribution"
         title="Speak Pipe"
-        lede="Leave a voicemail for the show. Producer call-ins make the Clubhouse episodes — and the best ones get aired across the network."
+        lede="Leave a voicemail for the show. Producer call-ins make the Clubhouse episodes, and the best ones get aired across the network."
       />
 
       <ProseSection>
@@ -31,7 +31,7 @@ export default function SpeakPipe(): React.ReactNode {
           <p>
             The Squarespace site historically embedded a Speak Pipe widget on this page (and on the
             homepage). The team account / widget ID couldn&apos;t be recovered from a read-only
-            audit of the current pages — it looks like the embed has been removed or replaced.
+            audit of the current pages. It looks like the embed has been removed or replaced.
           </p>
           <p>
             <strong>To re-wire this:</strong> log into the Speak Pipe account, copy the standard
@@ -49,7 +49,7 @@ export default function SpeakPipe(): React.ReactNode {
         <h2>Email a voice memo</h2>
         <p>
           Record a voice memo on your phone (most phones have a Voice Memos / Recorder app built in)
-          and email the file to the show. Keep it under a minute or two — the best clips are crisp.
+          and email the file to the show. Keep it under a minute or two. The best clips are crisp.
         </p>
         <Buttons>
           <ButtonLink href="mailto:canarycryradio@protonmail.com?subject=Voicemail%20for%20the%20show">

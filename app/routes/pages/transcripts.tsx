@@ -216,7 +216,7 @@ export default function Transcripts(): React.ReactNode {
           <span className="eyebrow">Want to help?</span>
           <h2>Transcribe an episode</h2>
           <p>
-            Transcripts make the show searchable, citable, and accessible — and they&apos;re one of
+            Transcripts make the show searchable, citable, and accessible, and they&apos;re one of
             the highest-impact ways producers can contribute talent. Until a full archive exists,
             show notes (topics, timestamps, links) still get you most of the way there.
           </p>

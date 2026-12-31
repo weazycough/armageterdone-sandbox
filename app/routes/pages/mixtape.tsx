@@ -32,7 +32,7 @@ export default function Mixtape(): React.ReactNode {
         >
           <Embed
             service="SoundCloud"
-            title="Canary Cry Mixtape — SoundCloud playlist"
+            title="Canary Cry Mixtape (SoundCloud playlist)"
             src={PLAYER}
             openHref="https://soundcloud.com/canarycrymixtape/sets/canary-cry-mixtape"
             allow="autoplay"
@@ -44,7 +44,7 @@ export default function Mixtape(): React.ReactNode {
           className="muted"
           style={{ textAlign: "center", marginTop: "var(--space-4)", fontSize: "0.85rem" }}
         >
-          Producer submissions welcome — DM the show or post in Discord with a track + an
+          Producer submissions welcome: DM the show or post in Discord with a track + an
           explanation of why it belongs.
         </p>
       </Section>

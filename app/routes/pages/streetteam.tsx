@@ -34,11 +34,11 @@ export default function StreetTeam(): React.ReactNode {
         <p>
           Sir Dove, Knight of Rustbeltia, has been lovingly crafting Canary Cry Street Team flyers
           for months. Now it&apos;s up to you. Save the flyers to your computer, get to printing,
-          and put them up around your town — each one has its own provocative theme to help wake up
+          and put them up around your town. Each one has its own provocative theme to help wake up
           your neighbors.
         </p>
         <p>
-          <strong>Don&apos;t forget to take pictures of your work and send them in</strong> — they
+          <strong>Don&apos;t forget to take pictures of your work and send them in</strong>. They
           show up on the show.
         </p>
       </ProseSection>
@@ -46,11 +46,11 @@ export default function StreetTeam(): React.ReactNode {
       <Section alt>
         <div className="section__head">
           <h2>Flyer pack</h2>
-          <span className="muted">Updated regularly — print, post, photograph</span>
+          <span className="muted">Updated regularly: print, post, photograph</span>
         </div>
         <Placeholder label="Flyer downloads from Sir Dove's set">
           <p className="placeholder-box__note">
-            To be migrated — send the flyer PDFs/PNGs in and they will be linked here.
+            To be migrated: send the flyer PDFs/PNGs in and they will be linked here.
           </p>
           <p className="muted" style={{ fontSize: "0.8rem", marginTop: "var(--space-3)" }}>
             The Squarespace site hosted them as image downloads. Drop the files in the

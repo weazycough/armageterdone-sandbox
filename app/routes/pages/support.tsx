@@ -33,7 +33,7 @@ const OTHER_PATHS = [
     eyebrow: "Monthly mailer",
     icon: "box" as OtherWayIconName,
     title: "Supply Drop",
-    text: "The most popular producer tier — a physical thank-you box.",
+    text: "The most popular producer tier: a physical thank-you box.",
   },
   {
     href: "/tshirt/",
@@ -209,11 +209,11 @@ export default function Support(): React.ReactNode {
           <div className="support-model__copy">
             <p>
               Big-tech Silicon Valley giants like Facebook and Google owe the lion&apos;s share of
-              their profits to advertising — and the price of that &quot;free&quot; content is your
+              their profits to advertising, and the price of that &quot;free&quot; content is your
               attention, your data, and a constant nudge toward whatever the buyer wants you to feel.
             </p>
             <p>
-              <strong>Canary Cry doesn&apos;t run that play.</strong> The show is built on producers —
+              <strong>Canary Cry doesn&apos;t run that play.</strong> The show is built on producers:
               listeners who return value for the value they got. There are three currencies producers
               use to do that:
             </p>
@@ -241,7 +241,7 @@ export default function Support(): React.ReactNode {
             </div>
             <p>
               Make art. Edit clips. Translate. Code something useful. Design a flyer. The Producer
-              Art Wall is a few clicks away — and there&apos;s room for whatever skill you&apos;ve
+              Art Wall is a few clicks away, and there&apos;s room for whatever skill you&apos;ve
               got.
             </p>
             <p className="ttt-card__cta">
@@ -295,7 +295,7 @@ export default function Support(): React.ReactNode {
             title={"Pockets\nfull of 7s"}
             cta="PayPal →"
           >
-            The perfect producership. A set of 7s — the Biblical number of perfection.
+            The perfect producership. A set of 7s, the Biblical number of perfection.
           </Tier>
           <Tier
             href="https://www.paypal.com/donate/?hosted_button_id=L39EGRV9YQJWN"
@@ -400,7 +400,7 @@ export default function Support(): React.ReactNode {
             <span className="eyebrow">Anonymous, no fees</span>
             <h3>Cryptocurrency</h3>
             <p>
-              Consider yourself a Crypto Chad? Crypto producerships arrive anonymously — please
+              Consider yourself a Crypto Chad? Crypto producerships arrive anonymously. Please
               email for show credit.
             </p>
             <p>
@@ -414,8 +414,8 @@ export default function Support(): React.ReactNode {
             <span className="eyebrow">Card · no PayPal</span>
             <h3>Stripe direct (V4V)</h3>
             <p>
-              One-time gift via Stripe checkout — for producers who&apos;d rather skip PayPal
-              entirely. Set your own amount and pay by credit or debit card. Notes above $7.77
+              One-time gift via Stripe checkout (for producers who&apos;d rather skip PayPal
+              entirely). Set your own amount and pay by credit or debit card. Notes above $7.77
               are read live on air.
             </p>
             <span className="other-path__cta">Give via Stripe →</span>
@@ -445,8 +445,8 @@ export default function Support(): React.ReactNode {
         </div>
         <p className="dispatch__text" style={{ maxWidth: "44rem" }}>
           Canary Cry News Talk grows and thrives thanks to the participation and skills of
-          producers. Want to help out the show in ways that money can&apos;t buy — clip editing,
-          art, transcripts, translation, code, design? Reach out and tell us what you&apos;ve got.
+          producers. Want to help out the show in ways that money can&apos;t buy (clip editing,
+          art, transcripts, translation, code, design)? Reach out and tell us what you&apos;ve got.
         </p>
         <Buttons>
           <ButtonLink

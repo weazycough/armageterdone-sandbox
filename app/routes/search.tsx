@@ -371,8 +371,8 @@ export default function SearchPage(): React.ReactNode {
             <h2 className="search-topics__title">Topic Index</h2>
             <span className="page-intro__rule" aria-hidden="true" />
             <p className="search-topics__lede">
-              Once Canary Cry transcripts are in, you&apos;ll be able to pick a topic — Antarctica,
-              Nephilim, and so on — and see every episode that covers it.
+              Once Canary Cry transcripts are in, you&apos;ll be able to pick a topic (Antarctica,
+              Nephilim, and so on) and see every episode that covers it.
             </p>
           </div>
         </div>

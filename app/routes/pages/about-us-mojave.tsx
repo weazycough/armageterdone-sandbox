@@ -42,22 +42,22 @@ export default function About(): React.ReactNode {
         maxWidth="56rem"
         eyebrow="Think Outside the Cage"
         title="Think outside the cage"
-        lede="Canary Cry News Talk is a podcast and streaming show that analyzes and deconstructs news and current events as reported by Legacy Corporate Media and Alternative Media — all from a Biblical worldview."
+        lede="Canary Cry News Talk is a podcast and streaming show that analyzes and deconstructs news and current events as reported by Legacy Corporate Media and Alternative Media, all from a Biblical worldview."
       />
 
       <ProseSection>
         <span className="eyebrow">About the show</span>
         <h2>Contrarian Canarian?</h2>
         <p>
-          If you find yourself perpetually skeptical of the front-page narrative — whether it comes
-          from CNN or from the loudest &quot;independent&quot; pundit on YouTube — you&apos;re in
+          If you find yourself perpetually skeptical of the front-page narrative, whether it comes
+          from CNN or from the loudest &quot;independent&quot; pundit on YouTube, you&apos;re in
           the right place. Canary Cry News Talk holds the news up to the lamp of Scripture and asks:
           what&apos;s actually going on, who benefits, and what should a believer do about it?
         </p>
         <p>
           The show isn&apos;t politics-as-team-sport. It&apos;s discernment. Healthy skepticism,
           careful sourcing, theological clarity, and a willingness to follow the thread wherever it
-          leads — even when it&apos;s uncomfortable.
+          leads, even when it&apos;s uncomfortable.
         </p>
       </ProseSection>
 
@@ -97,7 +97,7 @@ export default function About(): React.ReactNode {
         <h2>Value for Value</h2>
         <p>
           No advertisements. No affiliate codes. No vitamin-male-enhancement supplements. Canary Cry
-          runs on listeners — producers — who return value for the value they got, in{" "}
+          runs on listeners (producers) who return value for the value they got, in{" "}
           <strong>time, talent, or treasure</strong>.
         </p>
         <p>
@@ -116,7 +116,7 @@ export default function About(): React.ReactNode {
         <span className="eyebrow">Listen</span>
         <h2>Catch the show wherever you listen</h2>
         <p>
-          Daily News Talk, long-form Radio interviews, and live Clubhouse conversations — all from
+          Daily News Talk, long-form Radio interviews, and live Clubhouse conversations, all from
           one feed.
         </p>
         <div style={{ marginTop: "var(--space-4)" }}>

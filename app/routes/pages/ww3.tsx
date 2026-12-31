@@ -27,7 +27,7 @@ const TEAMS: {
     title: "YUAN bloc",
     desc: "Centered on China and the digital renminbi. Resource-and-currency-based alignment.",
     entries: [
-      { nation: "China", note: "(Yuan, Digital Renminbi — bloc anchor)" },
+      { nation: "China", note: "(Yuan, Digital Renminbi: bloc anchor)" },
       { nation: "Russia" },
       { nation: "Iran" },
       { nation: "Saudi Arabia" },
@@ -114,7 +114,7 @@ export default function Ww3(): React.ReactNode {
         maxWidth="56rem"
         eyebrow="Tracker · world war 3"
         title="WW3 Nation Tracker"
-        lede="Who's lined up with whom — and who's still in play. Updated as the board moves."
+        lede="Who's lined up with whom, and who's still in play. Updated as the board moves."
       />
 
       <Section>
@@ -156,7 +156,7 @@ export default function Ww3(): React.ReactNode {
         <h2>Alignments shift. The frame doesn&apos;t</h2>
         <p>
           This tracker exists so producers and listeners can see the moves in one place. As nations
-          re-align — and they do — the board updates.
+          re-align (and they do), the board updates.
         </p>
         <p>
           The discernment work happens on the episodes themselves. The board is just the scorecard.

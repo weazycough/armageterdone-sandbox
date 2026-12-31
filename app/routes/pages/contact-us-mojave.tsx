@@ -13,7 +13,7 @@ const PATHS = [
     href: "mailto:canarycryradio@gmail.com",
     eyebrow: "If you like it easy",
     title: "canarycryradio@gmail.com",
-    text: "Standard email — fine for most things. The team checks it regularly.",
+    text: "Standard email, fine for most things. The team checks it regularly.",
   },
   {
     href: "mailto:canarycryradio@protonmail.com",
@@ -25,7 +25,7 @@ const PATHS = [
     href: "https://discord.gg/qRcTvUUqtr",
     eyebrow: "Real-time chat",
     title: "Discord",
-    text: "Hop into the producer community Discord — fastest way to reach other Canarians.",
+    text: "Hop into the producer community Discord: fastest way to reach other Canarians.",
   },
   {
     href: "http://canarycry.community/",
@@ -42,7 +42,7 @@ export default function Contact(): React.ReactNode {
         maxWidth="48rem"
         eyebrow="Get in touch"
         title="We'd love to hear from you"
-        lede="Tips, questions, art, prayer requests, episode feedback, producer stories — pick whichever inbox feels right."
+        lede="Tips, questions, art, prayer requests, episode feedback, producer stories: pick whichever inbox feels right."
       />
 
       <Section>
@@ -76,7 +76,7 @@ export default function Contact(): React.ReactNode {
             Bonsall, CA 92003
           </address>
           <p className="muted" style={{ marginTop: "var(--space-3)" }}>
-            Checks payable to &quot;Gonzo Shimura&quot;. A new mailing address is on the way — this
+            Checks payable to &quot;Gonzo Shimura&quot;. A new mailing address is on the way. This
             one still works in the meantime.
           </p>
         </Prose>

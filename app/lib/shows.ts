@@ -108,14 +108,14 @@ export const NETWORK_SHOWS: NetworkShow[] = [
   {
     slug: "joyspiracy",
     title: "The Joyspiracy Theory",
-    desc: "Basil's joy-focused interviews and conversations — a separate Libsyn show outside the main CCNT feed.",
+    desc: "Basil's joy-focused interviews and conversations: a separate Libsyn show outside the main CCNT feed.",
     href: "https://thejoyspiracytheory.libsyn.com/",
     art: "images/show-joyspiracy.webp",
   },
   {
     slug: "burning-man-research",
     title: "Burning Man Research",
-    desc: "The show has covered Burning Man for over a decade — annual fieldwork, theological analysis, and producer-funded ground-truthing.",
+    desc: "The show has covered Burning Man for over a decade: annual fieldwork, theological analysis, and producer-funded ground-truthing.",
     href: "/burningmanresearch/",
     art: "content/images/e2f8d5c0-83360211-6a87-d7bf-6741-59b8ca567492.jpg",
   },

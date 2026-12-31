@@ -46,7 +46,7 @@ export default function ArtSubmission(): React.ReactNode {
               includes art
             </h2>
             <p>
-              We love profiling the talents of our producers — it&apos;s a core resource for the
+              We love profiling the talents of our producers. It&apos;s a core resource for the
               ever-growing Canary Cry culture. While we make every attempt to credit and present all
               art submitted, submissions are not guaranteed to appear on the next episode.
             </p>
@@ -59,7 +59,7 @@ export default function ArtSubmission(): React.ReactNode {
           </div>
           <aside className="artsub-cta__form">
             <p className="muted" style={{ marginBottom: "var(--space-3)" }}>
-              Google Form — opens in a new tab
+              Google Form (opens in a new tab)
             </p>
             {/* Ghost: .artsub-cta__form .btn, full width and larger. */}
             <ButtonLink href={FORM} newTab className="w-full px-[1.2rem] py-4 text-[0.95rem]">

@@ -19,14 +19,14 @@ export default function TechnologyOfTheFallen(): React.ReactNode {
         maxWidth="52rem"
         eyebrow="Long-form essay"
         title="Technology of the Fallen"
-        lede="A long-running theme on the show — collected into a single document."
+        lede="A long-running theme on the show, collected into a single document."
       />
 
       <Section>
         <Prose>
           <p>
             The PDF linked below is a working draft from April 2024. It connects threads that the
-            show has pulled at across years of episodes — the spiritual dimension of modern
+            show has pulled at across years of episodes: the spiritual dimension of modern
             technology, the question of who is building what, and a Biblical frame for it.
           </p>
         </Prose>

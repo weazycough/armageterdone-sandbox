@@ -68,7 +68,7 @@ export default function Home({ loaderData }: Route.ComponentProps): React.ReactN
             </h2>
             <p>
               Canary Cry has always been a producer-driven show. Sketches, edits, memes, and full
-              pieces — submit yours below and it lands here.
+              pieces. Submit yours below and it lands here.
             </p>
             <Link className="art-ribbon__submit" to="/artsubmission/">
               Submit your art

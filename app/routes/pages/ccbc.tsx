@@ -13,7 +13,7 @@ export default function Ccbc(): React.ReactNode {
         maxWidth="56rem"
         eyebrow="Canary Cry · CCBC"
         title="Babysitters Club"
-        lede="The Children are our Future — and somebody has to watch them so Gonz can get to the mic."
+        lede="The Children are our Future, and somebody has to watch them so Gonz can get to the mic."
       />
 
       <ProseSection>
@@ -29,18 +29,18 @@ export default function Ccbc(): React.ReactNode {
           Unfortunately, due to Gonz&apos;s residence in Commiefornia, this has presented a serious
           burden to the Shimura family budget. So we&apos;re reaching out to the Canary Cry family
           of producers to help carry the load. The cost of a sitter, multiplied by a recording
-          schedule, is non-trivial — and the producers are the reason the show survives that math.
+          schedule, is non-trivial, and the producers are the reason the show survives that math.
         </p>
         <p>
           Previously the plan was that we&apos;d only need <strong>42 producers</strong> to join the
-          Babysitters Club. Turns out that was foolishly optimistic — professional baby-sitters live
+          Babysitters Club. Turns out that was foolishly optimistic: professional baby-sitters live
           in the same economy as the rest of us. So we were laughed out of the kingdom and had to
           refresh the model.
         </p>
         <p>
           This is one of those rare opportunities where producers can know <em>exactly</em> what
           their support is being used for. It may be one of the most important parts of the
-          show&apos;s budget. <strong>Join the Club</strong> — and as a thank-you, you start
+          show&apos;s budget. <strong>Join the Club</strong>, and as a thank-you, you start
           receiving Supply Drops and on-air recognition along with the satisfaction of knowing
           exactly where the dollars went.
         </p>
@@ -58,7 +58,7 @@ export default function Ccbc(): React.ReactNode {
             title="Recurring Producer (Supply Drop tier)"
             cta="Stripe checkout →"
           >
-            The Babysitters Club share rides on the Supply Drop recurring tier — $33.33/mo. You get
+            The Babysitters Club share rides on the Supply Drop recurring tier ($33.33/mo). You get
             the quarterly box, the Shimura kids get a sitter.
           </Tier>
           <Tier
@@ -74,7 +74,7 @@ export default function Ccbc(): React.ReactNode {
 
         <p className="muted" style={{ textAlign: "center", marginTop: "var(--space-7)" }}>
           Sir Dove of Rustbeltia maintains a fundraising thermometer that updates as the club grows
-          — to be re-embedded here once migrated.
+          (to be re-embedded here once migrated).
         </p>
       </Section>
 

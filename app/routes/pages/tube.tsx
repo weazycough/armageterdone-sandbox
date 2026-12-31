@@ -25,7 +25,7 @@ export default function Tube(): React.ReactNode {
         lede={
           <>
             Secure your streaming sovereignty. Replace Netflix / Hulu / Disney+ with decentralized,
-            producer-funded video hosting — and get early access to <em>Age of Deceit 4</em> as a
+            producer-funded video hosting, and get early access to <em>Age of Deceit 4</em> as a
             Focus Group member.
           </>
         }
@@ -36,7 +36,7 @@ export default function Tube(): React.ReactNode {
         <h2>Big streaming is the cage. Build your own</h2>
         <p>
           Every major streamer is a cage with a remote control. CanaryCry.Tube is the Canarian
-          alternative — independent, producer-funded video that you can actually own, share, and
+          alternative: independent, producer-funded video that you can actually own, share, and
           re-watch without an algorithm steering you somewhere you didn&apos;t ask to go.
         </p>
         <p>
@@ -57,7 +57,7 @@ export default function Tube(): React.ReactNode {
             title="Join via Stripe"
             cta="Go to Support →"
           >
-            Pick a monthly producer tier — Tube access included. The recurring producer flow lives
+            Pick a monthly producer tier (Tube access included). The recurring producer flow lives
             on the Support page.
           </Tier>
           <Tier
