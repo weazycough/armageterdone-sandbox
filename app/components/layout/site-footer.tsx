@@ -45,21 +45,22 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="site-footer__brand">
-          <div className="site-footer__brand-stack">
-            <SiteBrand className="site-brand--footer" />
-          </div>
-          <div className="site-footer__socials" aria-label="Social channels">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} rel="noopener" aria-label={s.label} title={s.label}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  {s.icon}
-                </svg>
-              </a>
-            ))}
-          </div>
-        </div>
         <div className="site-footer__cols">
+          <div>
+            <div className="site-footer__brand-stack">
+              <SiteBrand className="site-brand--footer" />
+              <p className="site-footer__motto">THINK OUTSIDE THE CAGE</p>
+            </div>
+            <div className="site-footer__socials" aria-label="Social channels">
+              {SOCIALS.map((s) => (
+                <a key={s.label} href={s.href} rel="noopener" aria-label={s.label} title={s.label}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    {s.icon}
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.heading}>
               <h4>{col.heading}</h4>
@@ -75,7 +76,6 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
         </div>
         <div className="site-footer__legal">
           <span>&copy; {year} Canary Cry News Talk.</span>
-          <p className="site-footer__motto">Think outside the cage</p>
           <span>
             <Link to="/textprivacy/">Privacy</Link> · <Link to="/contact-us-mojave/">Contact</Link>
           </span>
