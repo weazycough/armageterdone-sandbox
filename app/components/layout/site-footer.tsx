@@ -52,7 +52,7 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
         </div>
         <div className="site-footer__cols">
           <div>
-            <p className="site-footer__motto">THINK OUTSIDE<br />THE CAGE</p>
+            <p className="site-footer__motto">THINK OUTSIDE THE CAGE</p>
             <div className="site-footer__socials" aria-label="Social channels">
               {SOCIALS.map((s) => (
                 <a key={s.label} href={s.href} rel="noopener" aria-label={s.label} title={s.label}>

@@ -1938,6 +1938,19 @@ main:has(.episode-page) + .site-footer {
   white-space: nowrap;
   color: #fff; /* dark footer */
 }
+/* Below desktop, the tagline and its buttons span both columns. */
+@media (max-width: 1023px) {
+  .site-footer__cols {
+    container-type: inline-size;
+    container-name: footer-columns;
+  }
+  .site-footer__cols > :first-child {
+    grid-column: 1 / -1;
+  }
+  .site-footer__motto {
+    font-size: min(2.25rem, calc((100cqi - 2px) / 8.16));
+  }
+}
 :root[data-theme="light"] .site-footer__motto {
   color: #14110a; /* readable on cream --bg-deep */
 }
