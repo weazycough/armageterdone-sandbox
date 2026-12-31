@@ -3,6 +3,7 @@
 
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
+import { CcWordmark } from "../../components/cc-wordmark";
 import { ButtonLink, Buttons, Section } from "../../components/page-parts";
 import { asset } from "../../lib/asset";
 import { pageTitle } from "../../lib/meta";
@@ -21,7 +22,10 @@ export default function Roundtable(): React.ReactNode {
               <div style={{ padding: "var(--space-2) var(--space-4)" }}>
                 {/* The description under the title is removed (Weazy's request). */}
                 <h1>
-                  The Canary Cry{" "}
+                  <span className="sr-only">The Canary Cry{" "}</span>
+                  <span className="roundtable-hero__wordmark" aria-hidden="true">
+                    <CcWordmark />
+                  </span>
                   <span className="roundtable-hero__title-main">Roundtable</span>
                 </h1>
                 <Buttons>

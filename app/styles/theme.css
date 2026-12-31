@@ -9357,3 +9357,41 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     font-size: min(calc(2.25rem * 1.1), calc((100vw - 65px) * 0.1517));
   }
 }
+
+/* Roundtable hero: the site's white wordmark matches the visible width of
+   ROUNDTABLE. Subtract the unused space above the stretched Bebas letters
+   so the gap between visible glyphs matches Knighthood and Damehood. */
+.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+  display: block;
+  width: 5.296em;
+  max-width: 100%;
+  margin: 0 0 0 0.05em;
+  color: #fff;
+}
+.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.page.roundtable-page .roundtable-hero h1 .roundtable-hero__title-main {
+  --roundtable-knight-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  /* Desktop knight lines: 1.05 line-height less 0.72em of letter height. */
+  margin-top: calc(var(--roundtable-knight-size) * 0.33 - 0.117em);
+}
+@media (max-width: 767px) {
+  .page.roundtable-page .roundtable-hero h1 .roundtable-hero__title-main {
+    --roundtable-knight-size: clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem);
+    /* Phone knight lines have a line-height of 1. */
+    margin-top: calc(var(--roundtable-knight-size) * 0.28 - 0.117em);
+  }
+}
+
+/* Keep the heading legible on the light theme, as with the other wordmarks. */
+:root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+  color: var(--fg-primary);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+    color: var(--fg-primary);
+  }
+}
