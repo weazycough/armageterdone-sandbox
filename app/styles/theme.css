@@ -9206,3 +9206,92 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     margin-bottom: 6px;
   }
 }
+
+/* Phones: tighter, consistent spacing between content sections.
+   Hero artwork that overlaps the following section keeps its clearance. */
+@media (max-width: 767px) {
+  main#main :is(.section, .episode-notes, .episode-v4v),
+  main#main .mission-hero--v4v .mission-hero__v4v,
+  main#main .dispatch:not(.section) > .dispatch__inner {
+    padding-top: 2.5rem;
+    padding-bottom: 1rem;
+  }
+
+  main#main .shows-v4v__inner {
+    padding-bottom: 1rem;
+  }
+
+  main#main .roundtable-tier-head {
+    padding-top: 0;
+  }
+  main#main .section > .container > .product-features:first-child {
+    margin-top: 0;
+  }
+  main#main .section .shows-strip:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Remove trailing paragraph margins so they do not add to section padding. */
+  main#main :is(.section, .episode-notes) > .container > p:last-child,
+  main#main
+    :is(.section, .episode-notes)
+    > .container
+    > :is(.prose, div:not([class])):last-child
+    > p:last-child,
+  main#main
+    .section
+    > .container
+    > .roundtable-thanks-layout:last-child
+    > .prose:last-child
+    > p:last-child {
+    margin-bottom: 0;
+  }
+
+  main#main .art-ribbon {
+    padding-bottom: 1rem !important;
+  }
+  /* Move the leading art wall content up without changing its title styling. */
+  main#main .art-ribbon__rule {
+    margin-top: 0.5rem;
+  }
+  main#main .art-ribbon:has(+ .dispatch:not(.dispatch--search)) {
+    /* Leave room for the newsletter portraits that overlap the art wall. */
+    padding-bottom: 4rem !important;
+  }
+
+  /* Preserve clearance below artwork that extends out of the Support hero. */
+  main#main .support-page > .support-mission + .section {
+    padding-top: calc(var(--support-art-spill) + var(--space-5));
+  }
+
+  /* Search filters and Topic Index already have deliberately compact spacing. */
+  main#main .search-page > .section {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-4);
+  }
+  main#main .search-page > #topic-index {
+    padding-top: 0;
+  }
+
+  /* Restore the alignment of section titles that were originally centered. */
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) {
+    text-align: center;
+  }
+  main#main .roundtable-tier-head--centered {
+    justify-items: center;
+  }
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > h2 {
+    text-align: center !important;
+    margin-inline: auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > h2::after {
+    margin-inline: auto !important;
+  }
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > .eyebrow {
+    text-align: center;
+    justify-self: center;
+    align-self: center;
+  }
+}

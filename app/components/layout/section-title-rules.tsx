@@ -31,8 +31,23 @@ export function SectionTitleRules(): null {
       }
 
       let right = -Infinity;
+      const centered = getComputedStyle(heading).textAlign === "center";
+      const lines: { left: number; right: number; middle: number }[] = [];
+      const record = (rect: DOMRect) => {
+        const middle = (rect.top + rect.bottom) / 2;
+        const line = lines.find((item) => Math.abs(item.middle - middle) < fontSize / 2);
+        if (line) {
+          line.left = Math.min(line.left, rect.left);
+          line.right = Math.max(line.right, rect.right);
+        } else {
+          lines.push({ left: rect.left, right: rect.right, middle });
+        }
+      };
       const range = document.createRange();
-      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      const walker = document.createTreeWalker(
+        heading,
+        NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+      );
       let node = walker.nextNode();
       while (node) {
         if (node.nodeType === Node.TEXT_NODE) {
@@ -43,12 +58,21 @@ export function SectionTitleRules(): null {
             range.setStart(node, start);
             range.setEnd(node, end);
             for (const rect of range.getClientRects()) {
-              if (rect.width > 0 && rect.height > 0) right = Math.max(right, rect.right);
+              if (rect.width > 0 && rect.height > 0) {
+                right = Math.max(right, rect.right);
+                if (centered) record(rect);
+              }
             }
           }
-        } else if (node instanceof Element && (node.tagName.toLowerCase() === "svg" || node.tagName === "IMG")) {
+        } else if (
+          node instanceof Element &&
+          (node.tagName.toLowerCase() === "svg" || node.tagName === "IMG")
+        ) {
           const rect = node.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) right = Math.max(right, rect.right);
+          if (rect.width > 0 && rect.height > 0) {
+            right = Math.max(right, rect.right);
+            if (centered) record(rect);
+          }
         }
         node = walker.nextNode();
       }
@@ -57,7 +81,10 @@ export function SectionTitleRules(): null {
         clear(heading);
         return;
       }
-      const width = Math.min(box.width, right - box.left);
+      const measured = centered
+        ? Math.max(...lines.map((line) => line.right - line.left))
+        : right - box.left;
+      const width = Math.min(box.width, measured);
       const value = width.toFixed(2) + "px";
       if (heading.style.getPropertyValue(PROPERTY) !== value) {
         heading.style.setProperty(PROPERTY, value);
