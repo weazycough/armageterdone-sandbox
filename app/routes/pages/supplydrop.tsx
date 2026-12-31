@@ -26,11 +26,15 @@ export default function SupplyDrop(): React.ReactNode {
             {/* No corner brackets on this hero (Weazy's request). */}
             <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                {/* The yellow CANARYCRY wordmark replaces the "Producer tier ·
-                    monthly mailer" eyebrow; the lockup sizes it to the h1's width. */}
+                {/* White wordmark above the yellow title, matching the Roundtable hero. */}
                 <div className="supply-hero-lockup">
-                  <CcWordmark className="supply-hero-lockup__mark" title="Canary Cry" />
-                  <h1>Supply Drop</h1>
+                  <h1>
+                    <span className="sr-only">Canary Cry{" "}</span>
+                    <span className="roundtable-hero__wordmark" aria-hidden="true">
+                      <CcWordmark />
+                    </span>
+                    <span className="supply-hero__title-main">Supply Drop</span>
+                  </h1>
                 </div>
                 <p className="product-hero__lede">
                   A thank-you campaign for producers of Canary Cry News Talk, by far the most

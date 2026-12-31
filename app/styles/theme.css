@@ -9358,17 +9358,20 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   }
 }
 
-/* Roundtable hero: the site's white wordmark matches the visible width of
-   ROUNDTABLE. Subtract the unused space above the stretched Bebas letters
+/* Roundtable and Supply Drop heroes: the site's white wordmark matches the
+   visible width of the yellow title below it. Subtract the unused space
+   above the Bebas letters
    so the gap between visible glyphs matches Knighthood and Damehood. */
-.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
   display: block;
   width: 5.296em;
   max-width: 100%;
   margin: 0 0 0 0.05em;
   color: #fff;
 }
-.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg {
+.page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg,
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark svg {
   display: block;
   width: 100%;
   height: auto;
@@ -9387,11 +9390,52 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 }
 
 /* Keep the heading legible on the light theme, as with the other wordmarks. */
-:root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+:root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
+:root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
   color: var(--fg-primary);
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark {
+  :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
+  :root:not([data-theme]) .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
     color: var(--fg-primary);
+  }
+}
+
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup {
+  padding-top: 0;
+}
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
+  /* Existing Supply Drop alignment with the visible edges of SUPPLY DROP. */
+  width: 4.2126em;
+  margin-left: 0.02em;
+}
+.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .supply-hero__title-main {
+  --roundtable-knight-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  display: block;
+  width: fit-content;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--accent);
+  margin: calc(var(--roundtable-knight-size) * 0.33 - 0.115em) 0 0;
+}
+@media (max-width: 767px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .supply-hero__title-main {
+    --roundtable-knight-size: clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem);
+    margin-top: calc(var(--roundtable-knight-size) * 0.28 - 0.115em);
+  }
+}
+
+/* Keep the desktop bird and the top of the title in their previous positions
+   by reserving the removed height below the text column's buttons. */
+@media (min-width: 900px) {
+  .product-page:has(img[src*="images/supplydrop/"]) .product-hero__inner > div:first-child {
+    --supply-title-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18);
+    padding-bottom: max(
+      0px,
+      calc(
+        var(--supply-title-size) * (0.78 - 4.2126 * 53.04 / 376.56 + 0.115)
+        - clamp(1.75rem, 2.6vw, 2.25rem) * 0.33
+      )
+    );
   }
 }
