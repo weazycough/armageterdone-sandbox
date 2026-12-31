@@ -58,7 +58,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update FaceLikeTheSun search catalog from the channel RSS feed."
           git fetch origin main
-          if ! git pull --rebase origin main; then
+          # Preserve generated episode-video mappings during rebase; only the catalog is committed.
+          if ! git pull --rebase --autostash origin main; then
             git rebase --abort || true
             echo "::warning::Could not rebase the FaceLikeTheSun catalog commit; deploying this run's update without pushing."
             exit 0
@@ -67,7 +68,7 @@ jobs:
             exit 0
           fi
           git fetch origin main
-          if git pull --rebase origin main && git push origin HEAD:main; then
+          if git pull --rebase --autostash origin main && git push origin HEAD:main; then
             exit 0
           fi
           git rebase --abort || true
