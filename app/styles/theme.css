@@ -312,7 +312,7 @@ p {
 }
 .site-brand--footer {
   width: 100%;
-  margin-bottom: 0; /* tight gap to the tagline is owned by .site-footer__motto */
+  margin-bottom: 0;
 }
 .site-brand--footer .site-brand__mark {
   width: 100%;
@@ -1910,34 +1910,31 @@ main:has(.episode-page) + .site-footer {
   }
 }
 .site-footer__brand-stack {
-  /* Wordmark viewBox 376.56 × 53.04; motto advance measured on
-     "THINK OUTSIDE THE CAGE" in Bebas 400 with 0.03em tracking
-     (trailing spacing cancelled). Stack is a container sized to the
-     mark so the tagline scales to the same left/right edges. */
-  --footer-mark-height: 1.45rem;
-  --footer-mark-width: calc(var(--footer-mark-height) * 376.56 / 53.04);
-  --footer-motto-advance: 8.135;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: var(--footer-mark-width);
+  width: 100%;
   max-width: 100%;
-  container-type: inline-size;
-  container-name: footer-brand;
+}
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 .site-footer__motto {
-  margin: 0.3rem 0 0; /* ~5px under the wordmark */
-  margin-inline-end: -0.03em; /* cancel trailing letter-spacing so ink, not the box, matches the mark */
+  margin: 0;
   padding: 0;
-  width: 100%;
   font-family: var(--font-title); /* Bebas Neue, unstretched */
   font-weight: 400;
   font-style: normal;
-  font-size: calc(100cqi / var(--footer-motto-advance));
+  font-size: 2.25rem; /* Larger than the 1.2rem section titles */
   letter-spacing: 0.03em;
-  line-height: 1;
+  line-height: 0.95;
   text-transform: uppercase;
-  text-align: center;
+  text-align: left;
   white-space: nowrap;
   color: #fff; /* dark footer */
 }
@@ -1975,23 +1972,43 @@ main:has(.episode-page) + .site-footer {
   flex: 0 0 auto;
   width: 38px;
   height: 38px;
-  border: 1px solid var(--accent-on-bg);
+  border: 1px solid #b8b8b8;
   border-radius: 0.6rem;
   background: transparent;
-  color: var(--accent-on-bg);
+  color: #d0d0d0;
   box-shadow: 0 0 14px rgba(58, 106, 212, 0.3);
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 .site-footer__socials a:hover,
 .site-footer__socials a:focus-visible {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #000;
+  background: transparent;
+  border-color: var(--accent-on-bg);
+  color: var(--accent-on-bg);
   box-shadow: 0 0 18px rgba(58, 106, 212, 0.45);
 }
 .site-footer__socials a:focus-visible {
   outline: 2px solid var(--accent-on-bg);
   outline-offset: 3px;
+}
+:root[data-theme="light"] .site-footer__socials a {
+  border-color: #777;
+  color: #4a3f33;
+}
+:root[data-theme="light"] .site-footer__socials a:hover,
+:root[data-theme="light"] .site-footer__socials a:focus-visible {
+  border-color: var(--accent-on-bg);
+  color: var(--accent-on-bg);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .site-footer__socials a {
+    border-color: #777;
+    color: #4a3f33;
+  }
+  :root:not([data-theme]) .site-footer__socials a:hover,
+  :root:not([data-theme]) .site-footer__socials a:focus-visible {
+    border-color: var(--accent-on-bg);
+    color: var(--accent-on-bg);
+  }
 }
 .site-footer__socials svg {
   width: 18px;
