@@ -28,7 +28,7 @@ export function NewsletterDispatch({ variant }: NewsletterDispatchProps = {}): R
   const copy = (
     <div className="dispatch__copy">
       <span className="dispatch__eyebrow">Canary Cry Newsletter</span>
-      <h2 className="dispatch__heading">Straight to your inbox</h2>
+      <h2 className="dispatch__heading ep-wall__heading--no-rule">Straight to your inbox</h2>
       <p className="dispatch__text">
         New episode notes, deeper-cut research, and dispatches from the news cycle worth your
         attention. No spam, unsubscribe any time.

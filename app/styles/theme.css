@@ -9439,3 +9439,40 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     );
   }
 }
+
+/* Home, phones: View all sits to the right of the Recent episodes underline.
+   Only narrow screens reduce this title slightly so the two do not overlap. */
+@media (max-width: 767px) {
+  main#main section.home-recent .ep-wall__head {
+    position: relative;
+    container-type: inline-size;
+    padding-bottom: 8px !important;
+  }
+  main#main section.home-recent .ep-wall__head > h2.ep-wall__heading {
+    font-size: min(
+      clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem),
+      calc((100cqi - 82px) / 5.78)
+    ) !important;
+  }
+  main#main section.home-recent .ep-wall__head > .ep-wall__action {
+    position: absolute !important;
+    right: 0;
+    bottom: calc(8px + var(--hero-accent-rule-height, 4px) / 2);
+    transform: translateY(50%);
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    line-height: 1;
+  }
+}
+
+/* Home latest episode: keep the title cream (dark ink in the light theme).
+   The global link hover color applies only to devices that can hover. */
+main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
+  color: var(--fg-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  main#main .home-recent .ep-wall__feature:hover .ep-wall__ftitle {
+    color: var(--accent-2);
+  }
+}
