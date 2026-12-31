@@ -8748,13 +8748,13 @@ h2 {
       "Newsletter"). Radius stays the page's 0.6rem, same as Home. */
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a:first-child {
   background: var(--shield) !important;
-  border-color: #fff !important;
+  border-color: transparent !important;
   color: #fff !important;
 }
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a:first-child:hover,
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a:first-child[data-hovered] {
   background: #2a5fd6 !important;
-  border-color: #fff !important;
+  border-color: transparent !important;
   color: #fff !important;
 }
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a:nth-child(2) {
@@ -8866,11 +8866,10 @@ h2 {
   }
 }
 
-/* ===== Site-wide buttons (Weazy's request): Home hero's 0.6rem corners and a
-   thin outline on buttons that are solid blue or yellow at rest: white for blue,
-   black for yellow. The art wall Submit button keeps its original pill shape.
-   Existing 1px borders change colour; buttons without a border get an inset
-   shadow, so outer sizes and existing glows stay the same. ===== */
+/* ===== Site-wide buttons (Weazy's request): Home hero's 0.6rem corners.
+   Solid blue and yellow buttons have no visible outline; their borders remain
+   transparent to preserve button sizes. The art wall Submit button keeps its
+   original pill shape. ===== */
 :is(a, button)[class*="rounded-[2px]"][class*="font-display"],
 .btn,
 .pagination__btn:not(.search-page__pill),
@@ -8881,29 +8880,21 @@ h2 {
 :is(a, button)[class*="rounded-[2px]"][class*="font-display"][class*="bg-shield"],
 .mission-hero__patreon,
 .btn--blue {
-  border-color: #fff !important;
+  border-color: transparent !important;
 }
 :is(a, button)[class*="rounded-[2px]"][class*="font-display"][class*="bg-(--accent)"],
 .mission-hero__give,
 .btn--primary,
 .pagination__btn:not(.search-page__pill):not(.newer-posts):not(.pagination__btn--disabled):not([aria-disabled="true"]),
 .search-page__pill[aria-pressed="true"]:not(.search-page__pill--sort) {
-  border-color: #000 !important;
+  border-color: transparent !important;
 }
 /* These buttons are blue at rest even though some reuse a primary class. */
 .meetups-hero .page-buttons a:first-child,
 .roundtable-hero .page-buttons a:first-child,
 .product-page:has(img[src*="images/supplydrop/"]) .product-hero .page-buttons a:first-child,
 .search-page__pill--sort[aria-pressed="true"] {
-  border-color: #fff !important;
-}
-.mission-hero__latest {
-  box-shadow: inset 0 0 0 1px #fff;
-}
-.dispatch__btn {
-  box-shadow:
-    inset 0 0 0 1px #000,
-    0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: transparent !important;
 }
 
 /* Support: the one-year Knighthood and Executive Producer cards use the light blue glow from the
