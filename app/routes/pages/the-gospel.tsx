@@ -19,7 +19,7 @@ export default function Gospel(): React.ReactNode {
       />
 
       <Section>
-        <Prose>
+        <Prose className="gospel-page__short-version">
           <p
             className="muted"
             style={{

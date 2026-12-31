@@ -9295,3 +9295,13 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     align-self: center;
   }
 }
+
+/* Gospel "The short version": Jost subheadings, matching other content subheadings. */
+.gospel-page .gospel-page__short-version h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
