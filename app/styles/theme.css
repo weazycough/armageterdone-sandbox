@@ -8929,49 +8929,114 @@ h2 {
   }
 }
 
-/* Support section titles and Shows "Other Projects" on phones: one larger size, with the same
+/* Section titles on phones: one larger size, with the same
    underline as the Value for Value wordmark in place of the side lines.
-   The hero, wordmark and full-width closing title keep their own designs. */
+   Keep hero titles, cards, wordmarks and imported show-note headings. */
 @media (max-width: 767px) {
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__head,
-  .shows-page .shows-catalog__works .ep-wall__head {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__rule,
-  .shows-page .shows-catalog__works .ep-wall__rule {
-    display: none;
-  }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways, #skills) .ep-wall__heading,
-  .shows-page .shows-catalog__works .ep-wall__heading {
-    display: block;
-    box-sizing: border-box;
-    flex: 0 0 auto;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0;
-    font-family: var(--font-title);
-    font-size: clamp(3rem, 2rem + 5vw, 4.25rem);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+  main :is(.ep-wall__head, .section__head, .episode-notes__head):has(> h2) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
     text-align: left;
-    white-space: normal;
-    text-wrap: balance;
-    overflow-wrap: break-word;
   }
-  .support-page :is(#one-time, #monthly, #executive, #other-ways) .ep-wall__heading::after,
-  .shows-page .shows-catalog__works .ep-wall__heading::after {
-    content: "";
-    display: block;
-    width: min(100%, var(--support-title-rule, 100%));
-    height: var(--hero-accent-rule-height, 4px);
-    margin: 0.85rem 0 0;
-    background: var(--accent-on-bg);
-    border-radius: var(--hero-accent-rule-radius, 2px);
+  main .ep-wall__head:has(> h2) > .ep-wall__rule,
+  main .episode-notes__head > .episode-notes__rule,
+  main .art-ribbon__head > .art-ribbon__rule,
+  main .search-topics > .page-intro__rule {
+    display: none !important;
+  }
+  main h2:not(
+    .mission-hero__v4v-heading,
+    .shows-v4v__heading,
+    .support-model__heading,
+    .search-hit__title,
+    .ww3-team *,
+    .episode-notes .prose *,
+    dialog *
+  ) {
+    display: block !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+    font-family: var(--font-title) !important;
+    font-size: clamp(3rem, 2rem + 5vw, 4.25rem) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    text-align: left !important;
+    white-space: normal !important;
+    text-wrap: balance !important;
+    overflow-wrap: break-word !important;
+    align-self: flex-start !important;
+    justify-self: start !important;
+    transform: none !important;
+    border: 0 !important;
+  }
+  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .ww3-team *, .episode-notes .prose *, dialog *)::before {
+    content: none !important;
+    display: none !important;
+  }
+  main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .ww3-team *, .episode-notes .prose *, dialog *)::after {
+    content: "" !important;
+    display: block !important;
+    width: min(100%, var(--support-title-rule, 100%)) !important;
+    height: var(--hero-accent-rule-height, 4px) !important;
+    margin: 0.15rem 0 0 !important;
+    background: var(--accent-on-bg) !important;
+    border-radius: var(--hero-accent-rule-radius, 2px) !important;
+  }
+
+  main .art-ribbon__head {
+    align-items: flex-start !important;
+    text-align: left;
+  }
+  main .art-ribbon__head h2.art-ribbon__title {
+    color: #f5efe2 !important;
+    text-shadow: none !important;
+  }
+  main .art-ribbon__title > :is(.art-ribbon__script, .art-ribbon__big),
+  main .support-page #thanks .support-thanks__line,
+  main #thanks .support-closing__accent {
+    display: inline !important;
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    text-transform: inherit !important;
+    white-space: inherit !important;
+    margin-inline-end: 0 !important;
+    text-shadow: none !important;
+  }
+  main .art-ribbon__title > :is(.art-ribbon__script, .art-ribbon__big) {
+    color: inherit !important;
+  }
+  main .art-ribbon__title > .art-ribbon__script::after {
+    content: " ";
+    white-space: pre;
+  }
+  main .signal-head__line {
+    white-space: normal !important;
+  }
+  main :is(.section__head, .ep-wall__head) > :is(.muted, .ep-wall__action) {
+    margin-top: 0.5rem;
+  }
+  main .roundtable-tier-head--centered {
+    justify-items: start;
+    text-align: left;
+    border-bottom: 0;
+  }
+  main .roundtable-tier-head {
+    border-bottom: 0;
+  }
+  main .search-topics {
+    text-align: left;
   }
 }
 
