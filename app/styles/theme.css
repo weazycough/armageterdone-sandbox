@@ -9305,3 +9305,55 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   text-transform: uppercase;
   text-wrap: balance;
 }
+
+/* Selected page hero titles on phones: about 10% larger.
+   Long titles are capped where needed to preserve their line breaks. */
+@media (max-width: 767px) {
+  main#main :is(
+    .meetups-page .meetups-hero,
+    .artsubmission-page .artsub-hero,
+    .speakpipe-page .page-intro,
+    .roundtable-page .roundtable-hero,
+    .product-page .product-hero,
+    .gospel-page .page-intro,
+    .about-page .page-intro
+  ) h1 {
+    font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1);
+  }
+
+  main#main :is(
+    .meetups-page .meetups-hero,
+    .artsubmission-page .artsub-hero,
+    .roundtable-page .roundtable-hero,
+    .product-page:not(:has(.supply-hero-lockup)) .product-hero,
+    .about-page .page-intro
+  ) h1,
+  main#main .meetups-page .meetups-hero .meetups-hero__title-line {
+    line-height: 1;
+  }
+
+  main#main .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup,
+  main#main .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 {
+    font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18 * 1.1);
+  }
+
+  main#main .meetups-page .meetups-hero .page-intro__title {
+    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 33px) * 0.1525));
+  }
+  main#main .artsubmission-page .artsub-hero h1 {
+    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) * 0.1517));
+  }
+  main#main .roundtable-page .roundtable-hero h1 {
+    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) * 0.1836));
+  }
+}
+@media (max-width: 329px) {
+  main#main .meetups-page .meetups-hero .page-intro__title {
+    font-size: min(calc(2.5rem * 1.1), calc((100vw - 33px) * 0.1525));
+  }
+}
+@media (max-width: 359px) {
+  main#main .artsubmission-page .artsub-hero h1 {
+    font-size: min(calc(2.25rem * 1.1), calc((100vw - 65px) * 0.1517));
+  }
+}
