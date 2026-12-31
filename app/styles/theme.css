@@ -9123,3 +9123,33 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 .page .roundtable-hero .roundtable-hero__knighthood p {
   margin-top: 0.75rem;
 }
+
+/* Phones: center the brand stack above the link grid and tighten its spacing. */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-top: 28px;
+  }
+  .site-footer__brand {
+    margin-bottom: 11px;
+  }
+  .site-footer__cols > :first-child {
+    width: 100%;
+  }
+  .site-footer__motto {
+    text-align: center;
+    /* Balance the letter-spacing after the final letter. */
+    padding-left: 0.03em;
+    /* Remove the unused line space below the cap-height Bebas Neue letters. */
+    padding-bottom: 0;
+    margin-bottom: -0.2em;
+  }
+  .site-footer__socials {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 639px) {
+  .site-footer__cols > :first-child {
+    /* With the existing 24px grid gap, leave 30px before the link columns. */
+    margin-bottom: 6px;
+  }
+}
