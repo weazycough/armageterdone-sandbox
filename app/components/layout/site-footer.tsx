@@ -48,7 +48,6 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
         <div className="site-footer__brand">
           <div className="site-footer__brand-stack">
             <SiteBrand className="site-brand--footer" />
-            <p className="site-footer__motto">THINK OUTSIDE THE CAGE</p>
           </div>
           <div className="site-footer__socials" aria-label="Social channels">
             {SOCIALS.map((s) => (
@@ -76,6 +75,7 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
         </div>
         <div className="site-footer__legal">
           <span>&copy; {year} Canary Cry News Talk.</span>
+          <p className="site-footer__motto">Think outside the cage</p>
           <span>
             <Link to="/textprivacy/">Privacy</Link> · <Link to="/contact-us-mojave/">Contact</Link>
           </span>
