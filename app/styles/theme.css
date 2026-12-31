@@ -1951,15 +1951,32 @@ main:has(.episode-page) + .site-footer {
   color: var(--fg-tertiary);
   opacity: 0.4;
 }
+@media (min-width: 600px) {
+  .site-footer__legal {
+    container-type: inline-size;
+  }
+  .site-footer__motto {
+    /* Fill most of the space below the divider without increasing the bar height. */
+    --motto-size: clamp(16px, calc((100cqi - 278px) / 10.15), 64px);
+    font-size: var(--motto-size);
+    line-height: 1;
+    padding: 0;
+    margin-block: calc((20.8px - var(--motto-size)) / 2);
+    transform: translateY(calc(8px - 0.1 * var(--motto-size)));
+  }
+}
 @media (max-width: 599px) {
   .site-footer__legal {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
   .site-footer__motto {
-    white-space: normal;
+    font-size: min(36px, calc((100vw - 48px) / 10.15));
+    line-height: 1.15;
+    padding: 0;
+    white-space: nowrap;
   }
 }
 .site-footer__socials {
