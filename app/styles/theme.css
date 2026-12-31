@@ -8966,7 +8966,7 @@ h2 {
     margin-inline: 0 !important;
     padding: 0 !important;
     font-family: var(--font-title) !important;
-    font-size: clamp(3rem, 2rem + 5vw, 4.25rem) !important;
+    font-size: clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) !important;
     font-weight: 400 !important;
     font-style: normal !important;
     line-height: 1 !important;
