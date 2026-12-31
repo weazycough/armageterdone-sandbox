@@ -8988,7 +8988,7 @@ h2 {
   main h2:not(.mission-hero__v4v-heading, .shows-v4v__heading, .support-model__heading, .search-hit__title, .art-ribbon__title, .ww3-team *, .episode-notes .prose *, dialog *)::after {
     content: "" !important;
     display: block !important;
-    width: min(100%, var(--support-title-rule, 100%)) !important;
+    width: min(100%, var(--section-title-rule, var(--support-title-rule, 100%))) !important;
     height: var(--hero-accent-rule-height, 4px) !important;
     margin: 0.15rem 0 0 !important;
     background: var(--accent-on-bg) !important;

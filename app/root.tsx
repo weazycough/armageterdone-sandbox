@@ -16,6 +16,7 @@ import {
 import type * as React from "react";
 import type { Route } from "./+types/root";
 import { SiteFooter } from "./components/layout/site-footer";
+import { SectionTitleRules } from "./components/layout/section-title-rules";
 import { SiteHeader } from "./components/layout/site-header";
 import { asset } from "./lib/asset";
 import { THEME_BOOT_SCRIPT } from "./lib/theme";
@@ -43,6 +44,7 @@ export function Layout({ children }: { children: React.ReactNode }): React.React
         </a>
         <SiteHeader latest={__SITE__.latest} />
         <main id="main">{children}</main>
+        <SectionTitleRules />
         <SiteFooter year={__SITE__.year} />
         <ScrollRestoration />
         <Scripts />
