@@ -1623,6 +1623,72 @@ main#main .episode-page .pagination.episode-pager .pagination__btn {
     --episode-pill-gap: 4.5rem;
   }
 }
+/* Align episode navigation with the video or audio player edges.
+   Equal outer columns keep the watch links centered. */
+@media (min-width: 768px) {
+  main#main .episode-page .pagination.episode-pager.episode-hero__watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content minmax(0, 1fr);
+    width: min(86.2%, 60rem);
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+
+    & > *,
+    & > a:not(.pagination__btn) + .older-posts {
+      grid-row: 1;
+      align-self: center;
+      margin-inline: 0;
+    }
+    & > .newer-posts {
+      grid-column: 1;
+      justify-self: start;
+    }
+    & > .older-posts {
+      grid-column: 4;
+      justify-self: end;
+    }
+    & > a:not(.pagination__btn) {
+      grid-column: 2 / 4;
+      justify-self: center;
+    }
+    &.episode-pager--both > a:not(.pagination__btn) {
+      grid-column: 2;
+    }
+    & > a:not(.pagination__btn) + a:not(.pagination__btn) {
+      grid-column: 3;
+      margin-left: 0.65rem;
+    }
+  }
+}
+/* Narrow tablets with both watch links: keep the original centered row
+   when aligning to the media edges would leave less than 40px on either side. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .episode-hero__inner {
+    container: episode-navigation / inline-size;
+  }
+  @container episode-navigation not (min-width: 806.34px) {
+    main#main .episode-page .pagination.episode-pager.episode-hero__watch.episode-pager--both {
+      display: flex;
+      width: 100%;
+      gap: 0.65rem;
+
+      & > .newer-posts,
+      & > a:not(.pagination__btn) + .older-posts {
+        margin-inline: 0;
+      }
+      & > .newer-posts {
+        margin-right: calc(var(--episode-pill-gap) - 0.65rem);
+      }
+      & > a:not(.pagination__btn) + .older-posts {
+        margin-left: calc(var(--episode-pill-gap) - 0.65rem);
+      }
+      & > a:not(.pagination__btn) + a:not(.pagination__btn) {
+        margin-left: 0;
+      }
+    }
+  }
+}
 @media (max-width: 767px) {
   .pagination.episode-pager.episode-hero__watch {
     display: grid;
