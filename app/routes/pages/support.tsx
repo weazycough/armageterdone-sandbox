@@ -421,76 +421,78 @@ export default function Support(): React.ReactNode {
         </div>
       </Section>
 
-      <Section id="other-ways" className="support-other-ways">
-        <WallHead title="Other Ways to Produce" />
-        <div className="other-paths">
-          {OTHER_PATHS.map((p) => (
-            <SmartLink className="other-path" href={p.href} key={p.href}>
-              <OtherWayMark icon={p.icon} />
-              <span className="eyebrow">{p.eyebrow}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
+      <div className="support-closing-merge">
+        <Section id="other-ways" className="support-other-ways">
+          <WallHead title="Other Ways to Produce" />
+          <div className="other-paths">
+            {OTHER_PATHS.map((p) => (
+              <SmartLink className="other-path" href={p.href} key={p.href}>
+                <OtherWayMark icon={p.icon} />
+                <span className="eyebrow">{p.eyebrow}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </SmartLink>
+            ))}
+          </div>
+          <div className="other-paths">
+            <div className="other-path other-path--info">
+              <OtherWayMark icon="crypto" linked={false} />
+              <span className="eyebrow">Anonymous, no fees</span>
+              <h3>Cryptocurrency</h3>
+              <p>
+                Consider yourself a Crypto Chad? Crypto producerships arrive anonymously. Please
+                email for show credit.
+              </p>
+              <p>
+                <a href="mailto:canarycryradio@protonmail.com">
+                  Email for wallets &amp; show credit →
+                </a>
+              </p>
+            </div>
+            <SmartLink className="other-path" href="https://donate.stripe.com/aEU8y7fDw3PCfhC4gh">
+              <OtherWayMark icon="card" linked={false} />
+              <span className="eyebrow">Card · no PayPal</span>
+              <h3>Stripe direct (V4V)</h3>
+              <p>
+                One-time gift via Stripe checkout (for producers who&apos;d rather skip PayPal
+                entirely). Set your own amount and pay by credit or debit card. Notes above $7.77
+                are read live on air.
+              </p>
+              <span className="other-path__cta">Give via Stripe →</span>
             </SmartLink>
-          ))}
-        </div>
-        <div className="other-paths">
-          <div className="other-path other-path--info">
-            <OtherWayMark icon="crypto" linked={false} />
-            <span className="eyebrow">Anonymous, no fees</span>
-            <h3>Cryptocurrency</h3>
-            <p>
-              Consider yourself a Crypto Chad? Crypto producerships arrive anonymously. Please
-              email for show credit.
-            </p>
-            <p>
-              <a href="mailto:canarycryradio@protonmail.com">
-                Email for wallets &amp; show credit →
-              </a>
-            </p>
+            <div className="other-path other-path--info">
+              <OtherWayMark icon="mail" linked={false} />
+              <span className="eyebrow">Snail mail</span>
+              <h3>Cash, check, or postcard</h3>
+              <address>
+                Canary Cry Radio (or News Talk)
+                <br />
+                P.O. BOX 1026
+                <br />
+                Bonsall, CA 92003
+              </address>
+              <p className="muted">
+                Checks to &quot;Gonzo Shimura&quot;. New mailing address coming.
+              </p>
+            </div>
           </div>
-          <SmartLink className="other-path" href="https://donate.stripe.com/aEU8y7fDw3PCfhC4gh">
-            <OtherWayMark icon="card" linked={false} />
-            <span className="eyebrow">Card · no PayPal</span>
-            <h3>Stripe direct (V4V)</h3>
-            <p>
-              One-time gift via Stripe checkout (for producers who&apos;d rather skip PayPal
-              entirely). Set your own amount and pay by credit or debit card. Notes above $7.77
-              are read live on air.
-            </p>
-            <span className="other-path__cta">Give via Stripe →</span>
-          </SmartLink>
-          <div className="other-path other-path--info">
-            <OtherWayMark icon="mail" linked={false} />
-            <span className="eyebrow">Snail mail</span>
-            <h3>Cash, check, or postcard</h3>
-            <address>
-              Canary Cry Radio (or News Talk)
-              <br />
-              P.O. BOX 1026
-              <br />
-              Bonsall, CA 92003
-            </address>
-            <p className="muted">
-              Checks to &quot;Gonzo Shimura&quot;. New mailing address coming.
-            </p>
-          </div>
-        </div>
-      </Section>
+        </Section>
 
-      <Section id="thanks" className="hero-bottom-glow">
-        <div className="ep-wall__head">
-          <h2 className="ep-wall__heading">
-            <span className="support-thanks__line">Thank you for keeping</span>{" "}
-            <span className="support-thanks__line">
-              the <span className="support-closing__accent">canary singing</span>
-            </span>
-          </h2>
-        </div>
-        <p className="support-thanks__text">
-          Every producer, at every tier, is the reason this show exists outside the cage of
-          corporate media. <strong>Soli Deo Gloria</strong>.
-        </p>
-      </Section>
+        <Section id="thanks" className="hero-bottom-glow">
+          <div className="ep-wall__head">
+            <h2 className="ep-wall__heading">
+              <span className="support-thanks__line">Thank you for keeping</span>{" "}
+              <span className="support-thanks__line">
+                the <span className="support-closing__accent">canary singing</span>
+              </span>
+            </h2>
+          </div>
+          <p className="support-thanks__text">
+            Every producer, at every tier, is the reason this show exists outside the cage of
+            corporate media. <strong>Soli Deo Gloria</strong>.
+          </p>
+        </Section>
+      </div>
     </article>
   );
 }

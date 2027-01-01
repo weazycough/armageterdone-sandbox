@@ -7763,7 +7763,7 @@ h2 {
 
 /* Other Ways to Produce: dedicated blue-lit stage. The shared Art Wall
    band is intentionally not used here. */
-#other-ways.support-other-ways {
+.support-closing-merge {
   --ow-base: var(--bg-canvas);
   --ow-blue: var(--hero-top-glow-blue);
   --ow-aura: 0.507;
@@ -7798,8 +7798,6 @@ h2 {
   position: relative;
   isolation: isolate;
   overflow: visible;
-  border-top: 0;
-  padding: 4.5rem 0 5rem;
   /* Blend the preceding section's neutral background into this section. */
   background: linear-gradient(
     to bottom,
@@ -7812,7 +7810,7 @@ h2 {
   );
 }
 
-:root[data-theme="light"] #other-ways.support-other-ways {
+:root[data-theme="light"] .support-closing-merge {
   --ow-base: #fdf8eb;
   --ow-blue: 70, 125, 235;
   --ow-aura: 0.143;
@@ -7841,7 +7839,7 @@ h2 {
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) #other-ways.support-other-ways {
+  :root:not([data-theme]) .support-closing-merge {
     --ow-base: #fdf8eb;
     --ow-blue: 70, 125, 235;
     --ow-aura: 0.143;
@@ -7870,8 +7868,16 @@ h2 {
   }
 }
 
+#other-ways.support-other-ways {
+  position: relative;
+  overflow: visible;
+  border-top: 0;
+  padding: 4.5rem 0 5rem;
+  background: none;
+}
+
 /* Broadcast rings radiating from behind the cards. */
-#other-ways.support-other-ways::before {
+.support-closing-merge::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -7896,7 +7902,7 @@ h2 {
 }
 
 /* The glow fades in gradually below the top edge of this section. */
-#other-ways.support-other-ways::after {
+.support-closing-merge::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -8198,8 +8204,10 @@ h2 {
 }
 
 @media (max-width: 699px) {
-  #other-ways.support-other-ways {
+  .support-closing-merge {
     --ow-fade: 7rem;
+  }
+  #other-ways.support-other-ways {
     padding: 3rem 0 3.5rem;
   }
 }
@@ -8383,6 +8391,8 @@ h2 {
    The paragraph keeps a 1rem bottom margin, counted here for balance. */
 .support-page #thanks {
   position: relative;
+  border-top: 0;
+  background: none;
   isolation: isolate;
   overflow: hidden;
   /* Move the content down without changing the section's height. */
