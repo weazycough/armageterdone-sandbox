@@ -18,6 +18,7 @@ import { formatCardDate, isoDay } from "../lib/dates";
 import { formatDuration } from "../lib/duration";
 import { episodePath, tagPath } from "../lib/paths";
 import { cleanShowNotes } from "../lib/show-notes";
+import { groupShowNotes } from "../lib/show-note-sections";
 import { findShow, showOf } from "../lib/shows";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -50,6 +51,7 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
   const { episode, show, newer, older, youtubeHref, rumbleHref } = loaderData;
   const art = episode.artUrl ?? asset("images/cc-logo.webp");
   const notes = cleanShowNotes(episode.notesHtml);
+  const groupedNotes = groupShowNotes(notes);
   return (
     <div className="episode-page">
       <article>
@@ -127,7 +129,22 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
                 <h2>Show notes</h2>
                 <span className="episode-notes__rule" aria-hidden="true" />
               </div>
-              <section className="prose" dangerouslySetInnerHTML={{ __html: notes }} />
+              {groupedNotes.intro.trim() !== "" && (
+                <section className="prose" dangerouslySetInnerHTML={{ __html: groupedNotes.intro }} />
+              )}
+              {groupedNotes.sections.length > 0 && (
+                <div className="episode-notes__sections">
+                  {groupedNotes.sections.map((section, index) => (
+                    <details className="episode-notes__section" key={index}>
+                      <summary>{section.title}</summary>
+                      <div
+                        className="prose episode-notes__section-body"
+                        dangerouslySetInnerHTML={{ __html: section.html }}
+                      />
+                    </details>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

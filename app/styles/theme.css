@@ -9558,3 +9558,65 @@ main#main .roundtable-page .roundtable-tier-head--centered {
 main#main .roundtable-page .roundtable-tier-head--centered h2 {
   margin-bottom: 0;
 }
+
+/* Episode show notes: native disclosures stay usable without JavaScript. */
+.episode-notes__sections {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--max-w-prose);
+  margin: var(--space-5) auto 0;
+}
+.episode-notes__section {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--bg-surface);
+  overflow: clip;
+}
+.episode-notes__section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg-primary);
+}
+.episode-notes__section > summary::-webkit-details-marker {
+  display: none;
+}
+.episode-notes__section > summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+.episode-notes__section[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+.episode-notes__section > summary:hover,
+.episode-notes__section[open] > summary {
+  color: var(--accent-on-bg);
+}
+.episode-notes__section > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.episode-notes .episode-notes__section-body {
+  padding: 0 1.1rem 1rem;
+  margin: 0;
+  max-width: none;
+}
+
+/* Long source URLs must wrap on narrow screens. */
+.episode-notes .prose a {
+  overflow-wrap: anywhere;
+}
