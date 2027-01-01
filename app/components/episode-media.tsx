@@ -12,7 +12,9 @@
 import * as React from "react";
 import { AudioPlayer } from "./audio-player";
 import {
+  type EpisodeMediaState,
   initialEpisodeMediaState,
+  isEpisodeVideoShown,
   isValidYoutubeId,
   reduceEpisodeMediaState,
   youtubeEmbedUrl,
@@ -100,6 +102,7 @@ export interface EpisodeMediaProps {
   artSrc: string;
   audioSrc: string;
   audioType: string;
+  renderWatchButtons?: (state: EpisodeMediaState) => React.ReactNode;
 }
 
 export function EpisodeMedia({
@@ -108,6 +111,7 @@ export function EpisodeMedia({
   artSrc,
   audioSrc,
   audioType,
+  renderWatchButtons,
 }: EpisodeMediaProps): React.ReactNode {
   const validId = isValidYoutubeId(youtubeId) ? youtubeId : null;
   const [state, dispatch] = React.useReducer(
@@ -202,12 +206,12 @@ export function EpisodeMedia({
     };
   }, [state, validId]);
 
-  const showVideo = validId !== null && state !== "fallback";
+  const showVideo = isEpisodeVideoShown(validId, state);
   const origin = typeof window !== "undefined" ? window.location.origin : undefined;
 
   return (
     <>
-      {showVideo && (
+      {showVideo && validId !== null && (
         <div className="episode-video">
           {state === "facade" ? (
             <button
@@ -262,6 +266,7 @@ export function EpisodeMedia({
           <AudioPlayer src={audioSrc} type={audioType} title={title} />
         </div>
       </div>
+      {renderWatchButtons?.(state)}
     </>
   );
 }

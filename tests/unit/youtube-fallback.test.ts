@@ -8,6 +8,7 @@ import {
   isUnavailableThumbnail,
   isValidYoutubeId,
   reduceEpisodeMediaState,
+  showYoutubeWatchButton,
   youtubeEmbedUrl,
   youtubeThumbnailUrl,
 } from "../../app/lib/youtube-fallback";
@@ -99,5 +100,41 @@ describe("youtube-fallback", () => {
     expect(reduceEpisodeMediaState(playing, { type: "player_error" })).toBe("fallback");
     expect(reduceEpisodeMediaState(playing, { type: "player_timeout" })).toBe("fallback");
     expect(reduceEpisodeMediaState(playing, { type: "reset" })).toBe("fallback");
+  });
+  it("hides Watch on YouTube only while the video is shown and restores it on fallback", () => {
+    const href = "https://www.youtube.com/watch?v=r50Q2vtGAy8";
+    const id = "r50Q2vtGAy8";
+    const visible = (state: ReturnType<typeof initialEpisodeMediaState>) =>
+      showYoutubeWatchButton(href, id, state);
+
+    expect(visible(initialEpisodeMediaState())).toBe(true);
+    const facade = reduceEpisodeMediaState("fallback", {
+      type: "thumbnail_loaded",
+      naturalWidth: 480,
+      naturalHeight: 360,
+    });
+    expect(visible(facade)).toBe(false);
+    const playing = reduceEpisodeMediaState(facade, { type: "play_clicked" });
+    expect(visible(playing)).toBe(false);
+
+    for (const event of [
+      { type: "thumbnail_error" },
+      { type: "thumbnail_loaded", naturalWidth: 120, naturalHeight: 90 },
+      { type: "reset" },
+    ] as const) {
+      expect(visible(reduceEpisodeMediaState(facade, event))).toBe(true);
+    }
+    for (const event of [
+      { type: "player_error", code: 150 },
+      { type: "player_error" },
+      { type: "player_timeout" },
+    ] as const) {
+      expect(visible(reduceEpisodeMediaState(playing, event))).toBe(true);
+    }
+
+    expect(showYoutubeWatchButton(href, null, "facade")).toBe(true);
+    expect(showYoutubeWatchButton(href, "invalid", "fallback")).toBe(true);
+    expect(showYoutubeWatchButton(null, null, "fallback")).toBe(false);
+    expect(showYoutubeWatchButton(null, id, "facade")).toBe(false);
   });
 });

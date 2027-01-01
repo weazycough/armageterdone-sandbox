@@ -14,6 +14,7 @@ import { asset } from "../lib/asset";
 import { loadEpisodes } from "../lib/content.server";
 import { youtubeWatchUrl } from "../lib/episode-videos";
 import { episodeVideoOf } from "../lib/episode-videos.server";
+import { showYoutubeWatchButton } from "../lib/youtube-fallback";
 import { formatCardDate, isoDay } from "../lib/dates";
 import { formatDuration } from "../lib/duration";
 import { episodePath, tagPath } from "../lib/paths";
@@ -93,21 +94,24 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
               artSrc={art}
               audioSrc={episode.audioUrl}
               audioType={episode.audioType}
+              renderWatchButtons={(mediaState) => {
+                const showYoutube = showYoutubeWatchButton(youtubeHref, youtubeId, mediaState);
+                return showYoutube || rumbleHref !== null ? (
+                  <div className="episode-hero__watch">
+                    {showYoutube && youtubeHref !== null && (
+                      <ButtonLink href={youtubeHref} variant="blue" newTab>
+                        Watch on YouTube
+                      </ButtonLink>
+                    )}
+                    {rumbleHref !== null && (
+                      <ButtonLink href={rumbleHref} variant="blue" newTab>
+                        Watch on Rumble
+                      </ButtonLink>
+                    )}
+                  </div>
+                ) : null;
+              }}
             />
-            {(youtubeHref !== null || rumbleHref !== null) && (
-              <div className="episode-hero__watch">
-                {youtubeHref !== null && (
-                  <ButtonLink href={youtubeHref} variant="blue" newTab>
-                    Watch on YouTube
-                  </ButtonLink>
-                )}
-                {rumbleHref !== null && (
-                  <ButtonLink href={rumbleHref} variant="blue" newTab>
-                    Watch on Rumble
-                  </ButtonLink>
-                )}
-              </div>
-            )}
             <nav className="pagination episode-pager" aria-label="Nearby episodes">
               <PagerButton
                 className="pagination__btn newer-posts"
