@@ -22,12 +22,12 @@ export default function ArtSubmission(): React.ReactNode {
           <div className="product-hero__inner artsub-hero__inner">
             <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <h1>
+                <h1 className="hero-wordmark-title">
                   <span className="sr-only">Canary Cry{" "}</span>
                   <span className="roundtable-hero__wordmark" aria-hidden="true">
                     <CcWordmark />
                   </span>
-                  <span className="artsub-hero__title-main">Art Submissions</span>
+                  <span className="artsub-hero__title-main hero-wordmark-title__text">Art Submissions</span>
                 </h1>
                 <p className="product-hero__lede artsub-hero__lede">
                   Canary Cry News Talk is a podcast offering therapeutic reflection on our troubling

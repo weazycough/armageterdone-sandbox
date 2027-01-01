@@ -22,12 +22,12 @@ export default function Roundtable(): React.ReactNode {
             <div className="roundtable-hero__copy">
               <div style={{ padding: "var(--space-2) var(--space-4)" }}>
                 {/* The description under the title is removed (Weazy's request). */}
-                <h1>
+                <h1 className="hero-wordmark-title">
                   <span className="sr-only">The Canary Cry{" "}</span>
                   <span className="roundtable-hero__wordmark" aria-hidden="true">
                     <CcWordmark />
                   </span>
-                  <span className="roundtable-hero__title-main">Roundtable</span>
+                  <span className="roundtable-hero__title-main hero-wordmark-title__text">Roundtable</span>
                 </h1>
                 <Buttons>
                   <ButtonLink href="/support/">Produce the show →</ButtonLink>

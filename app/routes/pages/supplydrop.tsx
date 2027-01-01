@@ -28,12 +28,12 @@ export default function SupplyDrop(): React.ReactNode {
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
                 {/* White wordmark above the yellow title, matching the Roundtable hero. */}
                 <div className="supply-hero-lockup">
-                  <h1>
+                  <h1 className="hero-wordmark-title">
                     <span className="sr-only">Canary Cry{" "}</span>
                     <span className="roundtable-hero__wordmark" aria-hidden="true">
                       <CcWordmark />
                     </span>
-                    <span className="supply-hero__title-main">Supply Drop</span>
+                    <span className="supply-hero__title-main hero-wordmark-title__text">Supply Drop</span>
                   </h1>
                 </div>
                 <p className="product-hero__lede">

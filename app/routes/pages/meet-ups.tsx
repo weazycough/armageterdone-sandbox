@@ -175,12 +175,12 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
               height={600}
             />
             <div className="page-intro__inner" style={{ maxWidth: "56rem", margin: "0 auto" }}>
-              <h1>
+              <h1 className="hero-wordmark-title">
                 <span className="sr-only">Canary Cry </span>
                 <span className="roundtable-hero__wordmark" aria-hidden="true">
                   <CcWordmark />
                 </span>
-                <span className="meetups-hero__title-main">Meet-Ups</span>
+                <span className="meetups-hero__title-main hero-wordmark-title__text">Meet-Ups</span>
               </h1>
               <h2 className="meetups-hero__subheading">Birds of a feather flock together</h2>
               <p className="product-hero__lede">

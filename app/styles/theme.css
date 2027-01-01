@@ -8347,20 +8347,15 @@ h2 {
    Roundtable" becomes a yellow outline; "Roundtable" in the title is larger,
    and yellow, in its natural proportions. */
 
-/* Title: "ROUNDTABLE" on its own line, yellow, in the same Bebas Neue
-   proportions as the other wordmark heroes. Its larger font size matches
-   the width of the wordmark above it. */
+/* Title: "ROUNDTABLE" on its own line, yellow. */
 .roundtable-hero h1 .roundtable-hero__title-main {
   display: block;
   width: fit-content;
   font: inherit;
   letter-spacing: inherit;
   text-transform: uppercase;
-  font-size: 1.3em;
-  line-height: 1;
   color: var(--accent);
   transform: none;
-  margin-top: 0.06em;
   margin-bottom: 0.75rem;
 }
 
@@ -8823,14 +8818,6 @@ main#main .product-page .section:has(> .container > .tshirt-gallery) + .section 
 
 /* ===== Supply Drop hero (Weazy's request): bigger title, Home's soft blue
    top glow, Home hero button styles. Supply Drop only. ===== */
-/* 1) "SUPPLY DROP" ~18% larger at every breakpoint. The lockup gets the same
-      size so its padding-top (the wordmark's room) scales with the title. The
-      wordmark insets are percentages of the title width, so the edge
-      alignment scales too. */
-.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup,
-.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 {
-  font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18);
-}
 /* 2) Top glow: the yellowish --hero-glow goes; the hero shares the Home /
       Shows / Search top wash rule (.hero-top-glow::before, .mission-hero::before
       above), so it is identical to Home's in dark and light themes. */
@@ -9440,19 +9427,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     line-height: 1;
   }
 
-  main#main .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup,
-  main#main .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 {
-    font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18 * 1.1);
-  }
-
   main#main .meetups-page .meetups-hero .page-intro__title {
     font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 33px) * 0.1525));
-  }
-  main#main .artsubmission-page .artsub-hero h1 {
-    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) / 5.82));
-  }
-  main#main .roundtable-page .roundtable-hero h1 {
-    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) * 0.1836));
   }
 }
 @media (max-width: 329px) {
@@ -9470,7 +9446,6 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
 .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
   display: block;
-  width: 5.296em;
   max-width: 100%;
   margin: 0 0 0 0.05em;
   color: #fff;
@@ -9484,11 +9459,6 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   width: 100%;
   height: auto;
 }
-.page.roundtable-page .roundtable-hero h1 .roundtable-hero__title-main {
-  /* 12px between the visible letters of the wordmark and the title. */
-  margin-top: calc(0.75rem - 0.082em);
-}
-
 /* Keep the heading legible on the light theme, as with the other wordmarks. */
 :root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
 :root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
@@ -9510,25 +9480,13 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup {
   padding-top: 0;
 }
-.product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark {
-  /* Existing Supply Drop alignment with the visible edges of SUPPLY DROP. */
-  width: 4.2126em;
-  margin-left: 0.02em;
-}
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .supply-hero__title-main {
-  --roundtable-knight-size: clamp(1.75rem, 2.6vw, 2.25rem);
   display: block;
   width: fit-content;
   font: inherit;
   letter-spacing: inherit;
   color: var(--accent);
-  margin: calc(var(--roundtable-knight-size) * 0.33 - 0.115em) 0 0;
-}
-@media (max-width: 767px) {
-  .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .supply-hero__title-main {
-    --roundtable-knight-size: clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem);
-    margin-top: calc(var(--roundtable-knight-size) * 0.28 - 0.115em);
-  }
+  margin: 0;
 }
 
 /* Keep the desktop bird and the top of the title in their previous positions
@@ -9583,64 +9541,66 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   }
 }
 
-/* T-Shirt Council hero: match the wordmark to the T-Shirt Council title. */
-.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
-  /* Cap to the phone content width, where only 320–327px wraps the title. */
-  width: 5.4215em;
-  margin-left: 0;
+/* Art Submissions, Meet-Ups, Roundtable, T-Shirt Council and Supply Drop share
+   one hero title size. The wordmark width matches the width of the
+   Art Submissions title at that font size. */
+main#main h1.hero-wordmark-title {
+  --hero-wordmark-title-size: clamp(2.75rem, 6.5vw, 4.5rem);
+  --hero-wordmark-title-line: 1.05;
+  --hero-wordmark-title-gap: calc(clamp(1.75rem, 2.6vw, 2.25rem) * 0.33);
+  font-size: var(--hero-wordmark-title-size);
+  line-height: var(--hero-wordmark-title-line);
+  letter-spacing: 0.03em;
 }
-.product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
-.artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
-.meetups-page .meetups-hero h1 .meetups-hero__title-main {
+@media (max-width: 767px) {
+  main#main h1.hero-wordmark-title {
+    --hero-wordmark-title-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) / 5.82));
+    --hero-wordmark-title-line: 1;
+    --hero-wordmark-title-gap: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28);
+  }
+}
+main#main h1.hero-wordmark-title > .roundtable-hero__wordmark {
+  display: block;
+  width: calc(var(--hero-wordmark-title-size) * 5.787);
+  max-width: 100%;
+  margin: 0;
+}
+main#main h1.hero-wordmark-title > .hero-wordmark-title__text {
   display: block;
   width: fit-content;
   max-width: 100%;
   font: inherit;
-  letter-spacing: inherit;
+  font-size: var(--hero-wordmark-title-size);
+  line-height: var(--hero-wordmark-title-line);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--accent);
-  margin: calc(clamp(1.75rem, 2.6vw, 2.25rem) * 0.33 - 0.115em) 0 0;
+  margin-top: calc(var(--hero-wordmark-title-gap) - 0.115em);
+  margin-right: 0;
+  margin-left: 0;
+  white-space: nowrap;
+  transform: none;
 }
 @media (max-width: 767px) {
-  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
-  .artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
-  .meetups-page .meetups-hero h1 .meetups-hero__title-main {
-    margin-top: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28 - 0.09em);
+  main#main h1.hero-wordmark-title > .hero-wordmark-title__text {
+    margin-top: calc(var(--hero-wordmark-title-gap) - 0.09em);
   }
 }
-@media (max-width: 767px) {
-  .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
-    /* The block heading can otherwise grow with its content inside the grid. */
-    max-width: calc(100vw - 64px);
-  }
+main#main .meetups-page h1.hero-wordmark-title > .hero-wordmark-title__text {
+  margin-inline: auto;
 }
-@media (max-width: 327px) {
-  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
-    --tshirt-line-gap: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28);
-    line-height: calc(var(--tshirt-line-gap) + 0.72em);
-    margin-top: calc(var(--tshirt-line-gap) * 0.5 + 0.05em);
-  }
-}
-/* Art Submissions hero: match the wordmark to the single-line title. */
+
 .artsubmission-page .artsub-hero h1 {
   margin: 0;
-}
-.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
-.meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
-  width: 5.787em;
-  margin-left: 0;
-}
-.artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
-.meetups-page .meetups-hero h1 .meetups-hero__title-main {
-  white-space: nowrap;
 }
 
 /* Desktop T-Shirt Council hero is right-aligned toward the artwork. */
 @media (min-width: 900px) {
-  .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+  main#main .product-page:has(.tshirt-gallery) .product-hero h1.hero-wordmark-title > .roundtable-hero__wordmark {
     /* Account for the letter-spacing after the final letter. */
     margin-inline: auto 0.03em;
   }
-  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+  main#main .product-page:has(.tshirt-gallery) .product-hero h1.hero-wordmark-title > .hero-wordmark-title__text {
     margin-inline: auto 0;
   }
 }
@@ -9891,16 +9851,12 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
 
 /* Meet-Ups hero: wordmark title in the original centered layout, with a canary on either side. */
 .meetups-page .meetups-hero h1 {
-  /* Same size as the shorter Supply Drop wordmark title. */
-  font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18);
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
   text-align: left;
 }
 .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
-  width: 3.137em;
-  margin-left: 0.04em;
   color: #fff;
 }
 :root[data-theme="light"] .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
@@ -9909,14 +9865,6 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
     color: var(--fg-primary);
-  }
-}
-.meetups-page .meetups-hero h1 .meetups-hero__title-main {
-  white-space: nowrap;
-}
-@media (max-width: 767px) {
-  main#main .meetups-page .meetups-hero h1 {
-    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18 * 1.1), calc((100vw - 65px) / 3.23));
   }
 }
 .meetups-page .meetups-hero .meetups-hero__subheading {

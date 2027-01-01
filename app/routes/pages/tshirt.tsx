@@ -44,12 +44,12 @@ export default function TShirt(): React.ReactNode {
             {/* No eyebrow and no corner brackets on this hero (Weazy's request). */}
             <div>
               <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <h1>
+                <h1 className="hero-wordmark-title">
                   <span className="sr-only">Canary Cry{" "}</span>
                   <span className="roundtable-hero__wordmark" aria-hidden="true">
                     <CcWordmark />
                   </span>
-                  <span className="tshirt-hero__title-main">T-Shirt Council</span>
+                  <span className="tshirt-hero__title-main hero-wordmark-title__text">T-Shirt Council</span>
                 </h1>
                 <p className="product-hero__lede">
                   In the smokey back rooms of the Canarium, an elite group of producers gather to
