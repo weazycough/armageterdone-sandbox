@@ -9,12 +9,13 @@ export const SMS_LABEL = "Text the word CANARY to 877-740-3226 for live show upd
 export function HomeSmsLine(): React.ReactNode {
   return (
     <div className="home-sms">
-      <a className="home-sms__link" href={SMS_HREF} aria-label={SMS_LABEL}>
-        <span className="home-sms__text" aria-hidden="true">
+      <div className="home-sms__link">
+        <span className="home-sms__text">
           {/* Groups are display: contents on desktop; on phones each is one row. */}
           <span className="home-sms__group">
             <span className="home-sms__plain">Text the word</span>
             <CcCanaryMark className="home-sms__canary" />
+            <span className="sr-only">CANARY</span>
           </span>
           <span className="home-sms__group">
             <span className="home-sms__plain">to</span>
@@ -26,7 +27,7 @@ export function HomeSmsLine(): React.ReactNode {
             <span className="home-sms__plain">for live show updates</span>
           </span>
         </span>
-      </a>
+      </div>
     </div>
   );
 }

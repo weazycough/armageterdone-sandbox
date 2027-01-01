@@ -3,7 +3,7 @@
 
 import type * as React from "react";
 import { Link } from "react-router";
-import { SiteBrand } from "./site-header";
+import { CcWordmark } from "../cc-wordmark";
 import { FOOTER_COLUMNS } from "../../lib/nav";
 import { SmartLink } from "../smart-link";
 
@@ -47,7 +47,9 @@ export function SiteFooter({ year }: { year: number }): React.ReactNode {
       <div className="container">
         <div className="site-footer__brand">
           <div className="site-footer__brand-stack">
-            <SiteBrand className="site-brand--footer" />
+            <div className="site-brand site-brand--footer">
+              <CcWordmark className="site-brand__mark" />
+            </div>
           </div>
         </div>
         <div className="site-footer__cols">
