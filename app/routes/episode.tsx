@@ -125,9 +125,8 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
         {notes.length > 0 && (
           <div className="episode-notes">
             <div className="container">
-              <div className="episode-notes__head">
+              <div className="sr-only">
                 <h2>Show notes</h2>
-                <span className="episode-notes__rule" aria-hidden="true" />
               </div>
               {groupedNotes.intro.trim() !== "" && (
                 <section className="prose" dangerouslySetInnerHTML={{ __html: groupedNotes.intro }} />
