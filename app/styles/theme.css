@@ -5920,7 +5920,7 @@ h2 {
 .home-sms__number-wrap {
   display: inline-flex;
   align-items: center;
-  /* Unstretched painted height (with 0.06em stroke) matches CANARY. */
+  /* Keep the number larger than the surrounding text, near the CANARY mark's height. */
   font-size: 1.52em;
   line-height: 1cap;
   letter-spacing: 0.06em;
@@ -5929,23 +5929,13 @@ h2 {
   display: inline-block;
   color: var(--accent);
   white-space: nowrap;
-  font-size: 1em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  /* Jost is wider than Bebas Neue; keep the line and phone rows compact. */
+  font-size: 0.92em;
   line-height: 1cap;
-  letter-spacing: 0.06em;
-  /* Optical: drop Bebas ink onto the shared centerline. */
-  transform: translateY(0.055em);
-  /* Bebas Neue ships only 400; fake-bold this number. */
-  -webkit-text-stroke: 0.06em currentColor;
-  paint-order: stroke fill;
-}
-@supports not (-webkit-text-stroke: 0.06em currentColor) {
-  .home-sms__number {
-    text-shadow:
-      0.038em 0 0 currentColor,
-      -0.038em 0 0 currentColor,
-      0 0.038em 0 currentColor,
-      0 -0.038em 0 currentColor;
-  }
+  letter-spacing: 0.015em;
+  transform: translateY(0.02em);
 }
 .home-sms__canary {
   display: block;
@@ -5980,9 +5970,6 @@ h2 {
   }
   .mission-hero--home .mission-hero__shows .shows-strip {
     padding-bottom: 1.5rem;
-  }
-  .home-sms__number {
-    -webkit-text-stroke-width: 0.045em;
   }
 }
 
