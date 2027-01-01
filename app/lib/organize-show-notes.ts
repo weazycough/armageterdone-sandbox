@@ -24,6 +24,7 @@ interface Line {
   label?: string;
   annotation?: string;
   group?: string;
+  citations?: Line[];
 }
 
 const BLOCKS = new Set(["div", "p", "ul", "ol", "li", "h2", "h3", "h4", "h5", "h6", "blockquote"]);
@@ -508,6 +509,202 @@ function subheading(text: string): string {
   return '<p class="episode-notes__heading">' + serializeNotes(textNode(text)) + "</p>";
 }
 
+type CitationKind = "document" | "archive" | "generic" | "labeled" | "url";
+
+const CITATION_PROMO =
+  /(?:^|[/.:])(?:canarycry(?:newstalk|radio)?\.|cagerattlercoffee\.|bestpodcastinthemetaverse\.|patreon\.com|paypal\.com)/i;
+
+function citationNodes(nodes: NoteNode[]): NoteNode[] {
+  const t = nodeText(nodes);
+  const m = /^[\s→➤►▶•●◦▪‣\-–—↳—]+/u.exec(t);
+  return m ? trim(slice(nodes, m[0].length)) : trim(nodes);
+}
+
+function citationKind(l: Line): CitationKind | null {
+  if (l.kind === "hr" || timestamp(l) || isProducer(l) || l.label || l.ordinal !== undefined)
+    return null;
+  const links = anchors(l.nodes);
+  if (links.length === 0) return null;
+  if (links.some((a) => CITATION_PROMO.test(a.attrs["href"] ?? ""))) return null;
+  const nodes = citationNodes(l.nodes);
+  const t = nodeText(nodes).replace(/\s+/g, " ").trim();
+  const m = masked(nodes).replace(/\s+/g, " ").trim();
+
+  const document = links.every((a) => /(?:\.pdf|\.docx?)(?:$|[?#&])/i.test(a.attrs["href"] ?? ""));
+  const archive = links.every((a) =>
+    /(?:web\.archive\.org|archive\.(?:ph|is|today)|perma\.cc)/i.test(a.attrs["href"] ?? ""),
+  );
+  const punctuationOnly = /^[\s,;|/&.()[\]<>-]*$/u.test(m.replaceAll(MARK, ""));
+  if (links.every((a) => isRawNoteUrl(nodeText(a))) && punctuationOnly) {
+    if (document) return "document";
+    if (archive) return "archive";
+    return "url";
+  }
+
+  const unwrapped = t
+    .replace(/^[[(]\s*/, "")
+    .replace(/\s*[\])]$/, "")
+    .trim();
+  if (
+    /^(?:(?:the|full|original|actual|official|download|read|view)\s+)*(?:pdfs?|documents?|docs?|sources?|archive[ds]?(?:\s+(?:copy|version|link))?|paper|full text|link|here|download|article)$/i.test(
+      unwrapped,
+    ) &&
+    !/^(?:article|paper)$/i.test(unwrapped)
+  )
+    return "generic";
+
+  // "Full PDF: p. 46", including a second publication link on the same line.
+  if (
+    /^(?:full\s+)?pdf$/i.test(nodeText(links[0]!).trim()) &&
+    /^(?:full\s+)?pdf\s*(?:\||:|,|\s*$)/i.test(t) &&
+    t.length <= 180
+  ) {
+    const outside = m.replaceAll(MARK, "").trim();
+    if (
+      !outside ||
+      /^(?:[|:,]\s*)*(?:(?:particularly|see)\s+)?(?:pp?\.|pages?)[\s\d,–—-]*(?:,?\s*(?:particularly|especially)\s+(?:pp?\.|pages?)[\s\d,–—-]*)?\.?$/i.test(
+        outside,
+      )
+    )
+      return "generic";
+  }
+
+  if (
+    t.length <= 100 &&
+    /^(?:archive(?:d)?\s+(?:version|copy)(?:\s+of\b.*)?|original\s+article(?:\s+from\b.*)?|archived\s+clip(?:\s+of\b.*)?)$/i.test(
+      unwrapped,
+    )
+  )
+    return "generic";
+
+  if (
+    /^(?:(?:sources?|via|see also|citations?|references?|pdfs?|study|report|documents?)\s*:|via\s+\S|\(\s*pdf\s*\)|\[\s*pdf\s*\]|(?:source|document)\s+(?:from|for)\s+|(?:note\s*:\s*)?(?:the\s+)?(?:actual|original)\s+(?:report|document|pdf|paper|study|source)\b)/iu.test(
+      t,
+    )
+  )
+    return "labeled";
+
+  return null;
+}
+
+const CITATION_STOPWORDS = new Set(
+  (
+    "the and for with from that this these those about into after before over under are was were has have " +
+    "had its their they them his her she him you your our not but how why what when who which will would " +
+    "can could says said say new news clip clips note notes source sources via see also pdf full original " +
+    "actual official document documents doc docs article report reports study studies paper link links " +
+    "archive archived version copy read more http https www com org gov net edition year first second"
+  ).split(" "),
+);
+
+function citationWords(text: string): Set<string> {
+  return new Set(
+    (text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [])
+      .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w))
+      .filter((w) => !CITATION_STOPWORDS.has(w)),
+  );
+}
+
+function sharedCitationWords(a: string, b: string): number {
+  const left = citationWords(a);
+  return [...citationWords(b)].filter((w) => left.has(w)).length;
+}
+
+function citationEligibleParent(p: Line): boolean {
+  if (p.kind === "hr" || /^h[2-6]$/.test(p.kind)) return false;
+  if (p.section === "Transcript" || timestamp(p) || isProducer(p)) return false;
+  const t = nodeText(citationNodes(p.nodes)).trim();
+  if (!t || !/\p{L}{2,}/u.test(t)) return false;
+  const h = cleanHeading(t);
+  if (LINKS_HEADING.test(h) || TIMESTAMP_HEADING.test(h)) return false;
+  if (/^(?:links?|sources?|resources?|more links|more sources)$/i.test(h)) return false;
+
+  const links = anchors(p.nodes);
+  if (links.length > 0) {
+    // A list of bare URLs contains independent links, not citations of one another.
+    if (!p.label && links.every((a) => isRawNoteUrl(nodeText(a))) && onlyLinks(masked(p.nodes)))
+      return false;
+  } else {
+    if (p.section === "Producers") return false;
+    if (t.endsWith(":") || upper(t)) return false;
+  }
+  if (links.some((a) => CITATION_PROMO.test(a.attrs["href"] ?? ""))) return false;
+  return true;
+}
+
+function citationMatches(p: Line, c: Line, kind: CitationKind): boolean {
+  const parentLinks = anchors(p.nodes);
+  const parentText = [p.label ?? "", p.text].join(" ");
+  const childLinks = anchors(c.nodes);
+  if (
+    childLinks.every((a) =>
+      parentLinks.some((b) => urlKey(a.attrs["href"] ?? "") === urlKey(b.attrs["href"] ?? "")),
+    )
+  )
+    return false;
+
+  if (kind === "generic") return true;
+  if (kind === "archive") return true;
+  if (kind === "url") {
+    // Ordinary URLs are ambiguous after another linked story. Only attach one
+    // to an unlinked description that clearly is an item rather than a heading.
+    return (
+      parentLinks.length === 0 &&
+      (p.kind === "li" || /^[\s]*[→•●◦▪‣\-–—]/u.test(p.text)) &&
+      p.text.split(/\s+/).length >= 3
+    );
+  }
+  if (kind === "document") {
+    if (childLinks.every((a) => isRawNoteUrl(nodeText(a)))) return true;
+    return false;
+  }
+
+  const t = nodeText(citationNodes(c.nodes));
+  const shared = sharedCitationWords(parentText, c.text);
+  // "Study:", "Report:" and similar prefixes often introduce an independent
+  // headline. Require a stronger connection for those labels.
+  const ambiguous = /^(?:study|report|documents?)\s*:/i.test(t);
+  if (shared >= (ambiguous ? 2 : 1)) return true;
+
+  // Explicit attribution to a primary document can refer back to the preceding
+  // story even when the document has a different title.
+  if (
+    /^(?:note\s*:\s*)?(?:the\s+)?(?:actual|original)\s+(?:report|document|pdf|paper|study|source)\b/i.test(
+      t,
+    )
+  )
+    return true;
+  return false;
+}
+
+function renderCitations(citations: Line[] | undefined): string {
+  if (!citations || citations.length === 0) return "";
+  return (
+    '<ul class="episode-notes__citations">' +
+    citations
+      .map((c) => {
+        const nodes = citationNodes(c.nodes);
+        const t = nodeText(nodes);
+        const explicit =
+          /^(?:sources?|via|see also|citations?|references?)\b/i.test(t) || /^notes?\s*:/i.test(t);
+        return (
+          "<li>" +
+          (explicit ? "" : '<span class="episode-notes__citation-label">Source:</span> ') +
+          serializeNotes(plainNodes(nodes)) +
+          "</li>"
+        );
+      })
+      .join("") +
+    "</ul>"
+  );
+}
+
+function appendLinkNote(item: string, extra: string): string {
+  const nested = item.indexOf('<ul class="episode-notes__citations">');
+  if (nested >= 0) return item.slice(0, nested) + extra + item.slice(nested);
+  return item.replace("</li>", extra + "</li>");
+}
+
 function renderList(category: Category, lines: Line[]): string {
   let html = "";
   let items = "";
@@ -545,7 +742,9 @@ function renderList(category: Category, lines: Line[]): string {
             ? plainNodes(time.topic)
             : [textNode(l.annotation)],
         ) +
-        "</span></li>";
+        "</span>" +
+        renderCitations(l.citations) +
+        "</li>";
       continue;
     }
     const isHead =
@@ -557,11 +756,12 @@ function renderList(category: Category, lines: Line[]): string {
     if (isHead) {
       flush();
       html += '<p class="episode-notes__heading">' + serializeNotes(plainNodes(l.nodes)) + "</p>";
+      html += renderCitations(l.citations);
       continue;
     }
     if ((category === "More" || category === "Transcript") && l.text.length > 180) {
       flush();
-      html += "<p>" + serializeNotes(l.nodes) + "</p>";
+      html += "<p>" + serializeNotes(l.nodes) + "</p>" + renderCitations(l.citations);
       continue;
     }
     const content =
@@ -569,7 +769,13 @@ function renderList(category: Category, lines: Line[]): string {
         ? stripBullet(l.nodes)
         : [textNode(String(l.ordinal) + ". "), ...l.nodes];
     const cls = category === "Timestamps" ? ' class="episode-notes__detail"' : "";
-    items += "<li" + cls + ">" + serializeNotes(plainNodes(content)) + "</li>";
+    items +=
+      "<li" +
+      cls +
+      ">" +
+      serializeNotes(plainNodes(content)) +
+      renderCitations(l.citations) +
+      "</li>";
   }
   flush();
   return html;
@@ -811,9 +1017,81 @@ export function organizeShowNotes(html: string, episodeTitle = ""): GroupedShowN
     }
   }
 
+  // Attach only immediately adjacent citations, using the original note order.
+  // Each citation is rendered once, beneath its parent, wherever that parent
+  // is rendered.
+  const collectedLines = new Set(groups.flatMap((g) => g.entries.map((e) => e.line)));
+  const attachedCitations = new Set<Line>();
+  let citationParent: Line | undefined;
+  for (const l of remaining) {
+    const visible =
+      collectedLines.has(l) || (!l.removed && l.kind !== "hr" && l.section !== "Transcript");
+    const kind = visible ? citationKind(l) : null;
+    if (kind && citationParent) {
+      const p = citationParent;
+      const continuation =
+        kind === "labeled" &&
+        /^sources?\s*:/i.test(nodeText(citationNodes(l.nodes))) &&
+        (p.citations ?? []).some(
+          (previous) =>
+            /^sources?\s*:/i.test(nodeText(citationNodes(previous.nodes))) &&
+            sharedCitationWords(previous.text, l.text) > 0,
+        );
+      if (
+        (l.section === p.section || collectedLines.has(l) || collectedLines.has(p)) &&
+        l.section !== "Transcript" &&
+        (citationMatches(p, l, kind) || continuation)
+      ) {
+        (p.citations ??= []).push(l);
+        attachedCitations.add(l);
+        l.removed = true;
+        continue;
+      }
+    }
+    // Leave introductory prose unchanged; it is not displayed as a bullet list.
+    citationParent =
+      visible &&
+      !kind &&
+      citationEligibleParent(l) &&
+      (collectedLines.has(l) || l.section !== "intro")
+        ? l
+        : undefined;
+    if (citationParent && !collectedLines.has(l)) {
+      const p = citationParent;
+      // A plain-text heading is a section label, not a parent item.
+      if (
+        anchors(p.nodes).length === 0 &&
+        heading(p) &&
+        p.section !== "intro" &&
+        !/[.!?]$/.test(p.text)
+      )
+        citationParent = undefined;
+    }
+  }
+  if (attachedCitations.size > 0) {
+    for (const g of groups) {
+      g.entries = g.entries.filter((e) => !attachedCitations.has(e.line));
+    }
+  }
+
   // Deduplicate collected URLs. Preserve distinct descriptive labels when the
   // same destination was named differently.
   const seen = new Map<string, string>();
+  const collectedLocations = new Map<string, { items: string[]; index: number }>();
+
+  const takeCitations = (l: Line): Line[] => {
+    const result: Line[] = [];
+    for (const c of l.citations ?? []) {
+      const links = anchors(c.nodes);
+      if (links.length > 0 && links.every((a) => seen.has(urlKey(a.attrs["href"] ?? "")))) continue;
+      for (const a of links) {
+        const key = urlKey(a.attrs["href"] ?? "");
+        if (!seen.has(key)) seen.set(key, nodeText(a));
+      }
+      result.push(c);
+    }
+    return result;
+  };
   let linksHtml = "";
   const renderedGroups: { title: string; items: string[] }[] = [];
 
@@ -857,13 +1135,37 @@ export function organizeShowNotes(html: string, episodeTitle = ""): GroupedShowN
               if (index >= 0) {
                 const extra = serializeNotes(textNode(description));
                 if (!rg.items[index]!.includes(extra)) {
-                  rg.items[index] = rg.items[index]!.replace(
-                    "</li>",
-                    '<span class="episode-notes__link-note">' + extra + "</span></li>",
+                  rg.items[index] = appendLinkNote(
+                    rg.items[index]!,
+                    '<span class="episode-notes__link-note">' + extra + "</span>",
                   );
                 }
                 break;
               }
+            }
+          }
+        }
+        if (line.citations?.length) {
+          const citations = takeCitations(line);
+          if (citations.length > 0) {
+            const location = links
+              .map((a) => collectedLocations.get(urlKey(a.attrs["href"] ?? "")))
+              .find((x) => x !== undefined);
+            if (location && location.items[location.index] !== undefined) {
+              const old = location.items[location.index]!;
+              const nested = renderCitations(citations);
+              const end = "</li></ul></li>";
+              if (old.includes('<ul class="episode-notes__citations">') && old.endsWith(end)) {
+                const inner = nested.slice(nested.indexOf(">") + 1, nested.lastIndexOf("</ul>"));
+                location.items[location.index] =
+                  old.slice(0, -"</ul></li>".length) + inner + "</ul></li>";
+              } else {
+                location.items[location.index] =
+                  old.slice(0, old.lastIndexOf("</li>")) + nested + "</li>";
+              }
+            } else {
+              for (const c of citations)
+                items.push("<li>" + serializeNotes(plainNodes(citationNodes(c.nodes))) + "</li>");
             }
           }
         }
@@ -898,9 +1200,25 @@ export function organizeShowNotes(html: string, episodeTitle = ""): GroupedShowN
           serializeNotes(textNode(line.annotation)) +
           "</span>";
       const markers = uniqueLinks.map((a) => markerFor(urlKey(a.attrs["href"] ?? ""))).join("");
-      items.push("<li>" + body + markers + "</li>");
+      const citations = takeCitations(line);
+      if (line.citations !== undefined || attachedCitations.size > 0) {
+        for (const a of uniqueLinks) {
+          collectedLocations.set(urlKey(a.attrs["href"] ?? ""), {
+            items,
+            index: items.length,
+          });
+        }
+      }
+      items.push("<li>" + body + markers + renderCitations(citations) + "</li>");
     }
   }
+  // Citations beneath text in other sections are deduplicated as well.
+  for (const l of remaining) {
+    if (l.citations?.length && !collectedLines.has(l)) {
+      l.citations = takeCitations(l);
+    }
+  }
+
   // Adjacent untitled groups are one continuous list.
   for (let i = renderedGroups.length - 1; i > 0; i--) {
     const current = renderedGroups[i]!;
@@ -960,7 +1278,7 @@ export function organizeShowNotes(html: string, episodeTitle = ""): GroupedShowN
       .map((l) => {
         const content =
           l.ordinal === undefined ? l.nodes : [textNode(String(l.ordinal) + ". "), ...l.nodes];
-        return "<p>" + serializeNotes(content) + "</p>";
+        return "<p>" + serializeNotes(content) + "</p>" + renderCitations(l.citations);
       })
       .join("");
 

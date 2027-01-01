@@ -9814,6 +9814,32 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
 .episode-notes .episode-notes__link-label::after {
   content: " —";
 }
+/* Citations sit beneath the show-note item they support. */
+.episode-notes .prose .episode-notes__citations {
+  margin: 0.2rem 0 0.1rem 0.35rem;
+  padding: 0 0 0 1rem;
+  list-style: circle;
+  color: var(--fg-secondary, var(--fg-primary));
+  font-size: 0.88em;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.episode-notes .prose .episode-notes__timeline > .episode-notes__citations {
+  grid-column: 1 / -1;
+}
+.episode-notes .prose .episode-notes__citations > li {
+  margin: 0;
+  padding: 0.1rem 0;
+}
+.episode-notes .episode-notes__citation-label {
+  color: var(--fg-secondary, var(--fg-primary));
+}
+.episode-page .episode-notes .prose .episode-notes__citations a[href],
+.episode-page .episode-notes .prose .episode-notes__citations a[href] * {
+  color: var(--accent-on-bg);
+}
+
 .episode-notes .episode-notes__link-note {
   display: block;
   margin-top: 0.1rem;
