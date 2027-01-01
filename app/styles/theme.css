@@ -9655,14 +9655,9 @@ main#main .roundtable-page .roundtable-tier-head--centered > .eyebrow {
   text-wrap: balance;
   white-space: normal;
   overflow-wrap: break-word;
-  /* Offset unused space within the eyebrow and title lines. */
-  margin-bottom: calc(-2.3px - 0.09 * clamp(2rem, 10.4vw, 6.5rem));
 }
-@media (max-width: 767px) {
-  main#main .roundtable-page .roundtable-tier-head--centered > .eyebrow {
-    margin-bottom: calc(-2.3px - 0.09 * clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem));
-  }
-}
+
+/* Use the standard eyebrow padding instead of the tier header's grid gap. */
 main#main .roundtable-page .roundtable-tier-head--centered {
   row-gap: 0;
 }
