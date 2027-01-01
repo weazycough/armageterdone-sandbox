@@ -3546,39 +3546,196 @@ main:has(.episode-page) + .site-footer {
 }
 
 .roundtable-take-seat {
-  display: grid;
-  gap: var(--space-6);
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  text-align: center;
 }
-@media (min-width: 900px) {
-  .roundtable-take-seat {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: start;
+.roundtable-take-seat__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.roundtable-take-seat .roundtable-take-seat__intro {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  color: var(--fg-secondary);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.roundtable-decree {
+  --decree-accent: var(--accent-on-bg);
+  --decree-text: #fff;
+  position: relative;
+  width: 100%;
+  padding: 3rem 4.5rem 2.75rem;
+  border: 1px solid var(--decree-accent);
+  border-radius: 2px;
+  color: var(--decree-text);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(30, 74, 173, 0.2), transparent 62%),
+    #0d0d0d;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+}
+.roundtable-decree::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 3px double color-mix(in srgb, var(--decree-accent) 55%, transparent);
+  pointer-events: none;
+}
+.roundtable-decree__corner {
+  position: absolute;
+  z-index: 1;
+  color: var(--decree-accent);
+  pointer-events: none;
+}
+.roundtable-decree__corner--tl { top: 13px; left: 13px; }
+.roundtable-decree__corner--tr { top: 13px; right: 13px; transform: scaleX(-1); }
+.roundtable-decree__corner--bl { bottom: 13px; left: 13px; transform: scaleY(-1); }
+.roundtable-decree__corner--br { bottom: 13px; right: 13px; transform: rotate(180deg); }
+.roundtable-decree__amount {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+.roundtable-decree__amount::after {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  margin-top: 0.65rem;
+  background: color-mix(in srgb, var(--decree-accent) 65%, transparent);
+}
+.roundtable-decree__number {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(4.25rem, 9vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 0.025em;
+  color: var(--decree-accent);
+}
+.roundtable-decree__label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  color: var(--fg-secondary);
+}
+.roundtable-decree__text {
+  position: relative;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+  text-align: center;
+}
+.roundtable-decree__text p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #e6e0d2;
+  text-wrap: pretty;
+}
+.roundtable-decree__text strong {
+  font-weight: 600;
+  color: var(--decree-text);
+}
+.roundtable-decree__text strong:last-of-type {
+  color: var(--decree-accent);
+}
+:root[data-theme="light"] .roundtable-decree {
+  --decree-text: var(--fg-primary);
+  background: var(--bg-canvas);
+  box-shadow: 0 12px 28px -24px rgba(60, 45, 10, 0.4);
+}
+:root[data-theme="light"] .roundtable-decree__text p {
+  color: var(--fg-primary);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .roundtable-decree {
+    --decree-text: var(--fg-primary);
+    background: var(--bg-canvas);
+    box-shadow: 0 12px 28px -24px rgba(60, 45, 10, 0.4);
+  }
+  :root:not([data-theme]) .roundtable-decree__text p {
+    color: var(--fg-primary);
   }
 }
-.roundtable-take-seat blockquote {
-  border-left: 3px solid var(--accent-on-bg);
-  background: var(--bg-elevated);
-  padding: var(--space-4) var(--space-5);
-  margin: var(--space-4) 0 0;
-  font-style: italic;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-}
-.roundtable-cta {
-  background: var(--bg-elevated);
-  border: 1px solid var(--accent-on-bg);
-  padding: var(--space-5);
-  border-radius: var(--radius-md);
-  position: sticky;
-  top: calc(64px + var(--space-4));
-}
-.roundtable-cta h3 {
-  margin-top: 0;
-}
-.roundtable-cta .btn {
+.roundtable-take-seat__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  justify-content: center;
-  margin-top: var(--space-3);
+  max-width: 38rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.roundtable-page .roundtable-take-seat__cta h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.roundtable-take-seat__cta p {
+  margin: 0 0 1.25rem;
+  color: var(--fg-secondary);
+  line-height: 1.6;
+}
+.roundtable-take-seat__cta > a {
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .roundtable-decree {
+    padding: 3rem 1.65rem;
+  }
+  .roundtable-decree__corner {
+    width: 28px;
+    height: 28px;
+  }
+  .roundtable-decree__corner--tl { top: 11px; left: 11px; }
+  .roundtable-decree__corner--tr { top: 11px; right: 11px; }
+  .roundtable-decree__corner--bl { bottom: 11px; left: 11px; }
+  .roundtable-decree__corner--br { bottom: 11px; right: 11px; }
+  .roundtable-decree__text p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .roundtable-take-seat .roundtable-take-seat__intro {
+    margin-top: 1.25rem;
+  }
+  .roundtable-take-seat__cta {
+    margin-top: 2rem;
+  }
+}
+@media (max-width: 359px) {
+  .roundtable-decree {
+    padding-inline: 1.25rem;
+  }
+  .roundtable-decree__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    padding-left: 0.13em;
+  }
 }
 
 .roundtable-tier-head {
@@ -8247,17 +8404,16 @@ h2 {
 /* Roundtable: every button on the page gets the home hero buttons' rounded
    corners (0.6rem) instead of the default 2px button radius. */
 .roundtable-page .page-buttons a,
-.roundtable-page .roundtable-cta a,
+.roundtable-page .roundtable-take-seat__cta a,
 .roundtable-page .support-row a {
   border-radius: 0.6rem !important;
 }
 
-/* Roundtable: the "Begin your journey, today" CTA heading and the closing
-   "The Roundtable is open" heading use Jost 600 uppercase, matching the Shows
-   Other Projects and meet-up card titles. Both may wrap to two balanced lines
+/* Roundtable: the closing
+   "The Roundtable is open" heading uses Jost 600 uppercase, matching the Shows
+   Other Projects and meet-up card titles. It may wrap to two balanced lines
    in narrow boxes; the closing heading steps down on the smallest phones so
    "THE ROUNDTABLE" never breaks into three lines. */
-.roundtable-page .roundtable-cta h3,
 .roundtable-page .support-row h3 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -8265,9 +8421,6 @@ h2 {
   letter-spacing: 0.015em;
   text-transform: uppercase;
   text-wrap: balance;
-}
-.roundtable-page .roundtable-cta h3 {
-  font-size: 1.5rem;
 }
 .roundtable-page .support-row h3 {
   font-size: 1.75rem;
@@ -9295,22 +9448,22 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   }
 
   /* Restore the alignment of section titles that were originally centered. */
-  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) {
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .roundtable-take-seat__head, .search-topics) {
     text-align: center;
   }
   main#main .roundtable-tier-head--centered {
     justify-items: center;
   }
-  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > h2 {
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .roundtable-take-seat__head, .search-topics) > h2 {
     text-align: center !important;
     margin-inline: auto !important;
     align-self: center !important;
     justify-self: center !important;
   }
-  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > h2::after {
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .roundtable-take-seat__head, .search-topics) > h2::after {
     margin-inline: auto !important;
   }
-  main#main :is(.prose--center, .roundtable-tier-head--centered, .search-topics) > .eyebrow {
+  main#main :is(.prose--center, .roundtable-tier-head--centered, .roundtable-take-seat__head, .search-topics) > .eyebrow {
     text-align: center;
     justify-self: center;
     align-self: center;
