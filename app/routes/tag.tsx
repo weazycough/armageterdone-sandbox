@@ -7,6 +7,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/tag";
 import { EpisodeWall } from "../components/episode-wall";
 import { Pagination } from "../components/pagination";
+import { HomeSmsLine } from "../components/home-sms-line";
 import { loadEpisodes } from "../lib/content.server";
 import { listPage } from "../lib/episode-list.server";
 import { asset } from "../lib/asset";
@@ -50,7 +51,7 @@ export default function Tag({ loaderData }: Route.ComponentProps): React.ReactNo
   const { show, page, pages, episodes } = loaderData;
   return (
     <>
-      <section className="section">
+      <section className="section show-episodes">
         <div className="container">
           <div className="ep-wall__head">
             <ShowTitleLogo show={show} />
@@ -65,6 +66,9 @@ export default function Tag({ loaderData }: Route.ComponentProps): React.ReactNo
             showTitles
           />
           <Pagination page={page} pages={pages} pathFor={(n) => tagPath(show.slug, n)} />
+        </div>
+        <div className="show-episodes__sms">
+          <HomeSmsLine />
         </div>
       </section>
     </>

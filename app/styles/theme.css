@@ -1593,13 +1593,96 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   text-transform: uppercase;
   color: var(--accent-on-bg);
 }
-.episode-pager {
+.pagination.episode-pager.episode-hero__watch {
   width: 100%;
-  padding: var(--space-5) 0 0;
-  gap: var(--space-3);
+  padding: 0;
+  gap: 0.65rem;
 }
-.episode-pager-wrap {
-  padding: 0 0 var(--space-7);
+.episode-page .pagination.episode-pager .pagination__btn {
+  min-height: 50px;
+  min-width: 6.25rem;
+  padding: 0.55rem 1.25rem;
+  white-space: nowrap;
+}
+@media (max-width: 704px) {
+  .pagination.episode-pager.episode-hero__watch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 28rem;
+  }
+  .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) {
+    grid-column: 1 / -1;
+    order: 0;
+    justify-self: stretch;
+  }
+  .pagination.episode-pager.episode-hero__watch > .newer-posts {
+    grid-column: 1;
+    order: 1;
+  }
+  .pagination.episode-pager.episode-hero__watch > .older-posts {
+    grid-column: 2;
+    order: 1;
+  }
+}
+@media (min-width: 450px) and (max-width: 704px) {
+  .pagination.episode-pager--both.episode-hero__watch > a:not(.pagination__btn) {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+}
+
+/* SMS line at the bottom of episode and show sections, spaced like the home page. */
+main#main .episode-page .episode-notes {
+  padding-bottom: 0;
+}
+.episode-sms,
+.show-episodes__sms {
+  padding-top: 5.5rem;
+  padding-bottom: 2.5rem;
+}
+.episode-hero + .episode-sms {
+  padding-top: 3.5rem;
+}
+main#main .show-episodes {
+  padding-bottom: 0;
+}
+main#main .show-episodes > .container > .pagination {
+  padding-bottom: 0;
+}
+@media (max-width: 767px) {
+  .episode-sms,
+  .show-episodes__sms {
+    padding-top: 2.75rem;
+    padding-bottom: 1.5rem;
+  }
+  .episode-hero + .episode-sms {
+    padding-top: 0.75rem;
+  }
+}
+@media (max-width: 599px) {
+  .episode-hero + .episode-sms {
+    padding-top: 1.25rem;
+  }
+}
+
+/* The home line sits on the always-dark home hero; keep it readable on light pages. */
+:root[data-theme="light"] :is(.episode-sms, .show-episodes__sms) :is(.home-sms__link, .home-sms__plain) {
+  color: var(--fg-primary);
+}
+:root[data-theme="light"] :is(.episode-sms, .show-episodes__sms) .home-sms__number {
+  color: var(--accent-on-bg);
+}
+:root[data-theme="light"] :is(.episode-sms, .show-episodes__sms) .home-sms__canary {
+  color: var(--accent-on-bg);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) :is(.episode-sms, .show-episodes__sms) :is(.home-sms__link, .home-sms__plain) {
+    color: var(--fg-primary);
+  }
+  :root:not([data-theme]) :is(.episode-sms, .show-episodes__sms) :is(.home-sms__number, .home-sms__canary) {
+    color: var(--accent-on-bg);
+  }
 }
 .episode-notes {
   padding: 1rem 0 var(--space-8);
@@ -1656,9 +1739,6 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   }
   .episode-hero__title {
     max-width: 100%;
-  }
-  .episode-pager .pagination__btn {
-    flex: 1 1 auto;
   }
 }
 main:has(.episode-page) + .site-footer {

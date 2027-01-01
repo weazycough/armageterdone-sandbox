@@ -7,6 +7,7 @@ import { data, Link } from "react-router";
 import type { Route } from "./+types/episode";
 import { EpisodeMedia } from "../components/episode-media";
 import { PagerButton } from "../components/pagination";
+import { HomeSmsLine } from "../components/home-sms-line";
 import { ButtonLink } from "../components/page-parts";
 import { ShowsV4v } from "../components/shows-v4v";
 import { asset } from "../lib/asset";
@@ -93,20 +94,38 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
               audioSrc={episode.audioUrl}
               audioType={episode.audioType}
             />
-            {(youtubeHref !== null || rumbleHref !== null) && (
-              <div className="episode-hero__watch">
-                {rumbleHref !== null && (
-                  <ButtonLink href={rumbleHref} variant="blue" newTab>
-                    Watch on Rumble
-                  </ButtonLink>
-                )}
-                {youtubeHref !== null && (
-                  <ButtonLink href={youtubeHref} variant="ghost" className="episode-hero__youtube" newTab>
-                    Watch on YouTube
-                  </ButtonLink>
-                )}
-              </div>
-            )}
+            <div
+              className={
+                youtubeHref !== null && rumbleHref !== null
+                  ? "pagination episode-pager episode-hero__watch episode-pager--both"
+                  : "pagination episode-pager episode-hero__watch"
+              }
+              role="group"
+              aria-label="Watch links and nearby episodes"
+            >
+              <PagerButton
+                className="pagination__btn newer-posts"
+                to={newer ? episodePath(newer.slug) : null}
+              >
+                ← Newer
+              </PagerButton>
+              {rumbleHref !== null && (
+                <ButtonLink href={rumbleHref} variant="blue" newTab>
+                  Watch on Rumble
+                </ButtonLink>
+              )}
+              {youtubeHref !== null && (
+                <ButtonLink href={youtubeHref} variant="ghost" className="episode-hero__youtube" newTab>
+                  Watch on YouTube
+                </ButtonLink>
+              )}
+              <PagerButton
+                className="pagination__btn older-posts"
+                to={older ? episodePath(older.slug) : null}
+              >
+                Older →
+              </PagerButton>
+            </div>
           </div>
         </header>
         {notes.length > 0 && (
@@ -134,21 +153,8 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
             </div>
           </div>
         )}
-        <div className="container episode-pager-wrap">
-            <nav className="pagination episode-pager" aria-label="Nearby episodes">
-              <PagerButton
-                className="pagination__btn newer-posts"
-                to={newer ? episodePath(newer.slug) : null}
-              >
-                ← Newer
-              </PagerButton>
-              <PagerButton
-                className="pagination__btn older-posts"
-                to={older ? episodePath(older.slug) : null}
-              >
-                Older →
-              </PagerButton>
-            </nav>
+        <div className="episode-sms">
+          <HomeSmsLine />
         </div>
       </article>
       <ShowsV4v />
