@@ -7526,9 +7526,9 @@ h2 {
 #other-ways.support-other-ways {
   --ow-base: var(--bg-canvas);
   --ow-blue: var(--hero-top-glow-blue);
-  --ow-aura: 0.78;
-  --ow-side: 0.4;
-  --ow-teal: 0.2;
+  --ow-aura: 0.507;
+  --ow-side: 0.26;
+  --ow-teal: 0.13;
   --ow-ring: rgba(105, 151, 255, 0.25);
   --ow-heading: #f5efe2;
   --ow-heading-glow: 0 0 28px rgba(90, 140, 255, 0.35);
@@ -7554,21 +7554,30 @@ h2 {
   --ow-icon-glow: 0 0 22px rgba(58, 106, 212, 0.28);
   --ow-link: var(--accent);
 
-  --ow-spill: 11rem;
+  --ow-fade: 11rem;
   position: relative;
   isolation: isolate;
   overflow: visible;
   border-top: 0;
   padding: 4.5rem 0 5rem;
-  background: transparent;
+  /* Blend the preceding section's neutral background into this section. */
+  background: linear-gradient(
+    to bottom,
+    var(--bg-surface) 0,
+    color-mix(in srgb, var(--bg-surface) 75%, var(--ow-base)) calc(var(--ow-fade) * 0.25),
+    color-mix(in srgb, var(--bg-surface) 50%, var(--ow-base)) calc(var(--ow-fade) * 0.5),
+    color-mix(in srgb, var(--bg-surface) 25%, var(--ow-base)) calc(var(--ow-fade) * 0.75),
+    var(--ow-base) var(--ow-fade),
+    var(--ow-base) 100%
+  );
 }
 
 :root[data-theme="light"] #other-ways.support-other-ways {
   --ow-base: #fdf8eb;
   --ow-blue: 70, 125, 235;
-  --ow-aura: 0.22;
-  --ow-side: 0.12;
-  --ow-teal: 0.10;
+  --ow-aura: 0.143;
+  --ow-side: 0.078;
+  --ow-teal: 0.065;
   --ow-ring: rgba(30, 74, 173, 0.22);
   --ow-heading: #14110a;
   --ow-heading-glow: none;
@@ -7595,9 +7604,9 @@ h2 {
   :root:not([data-theme]) #other-ways.support-other-ways {
     --ow-base: #fdf8eb;
     --ow-blue: 70, 125, 235;
-    --ow-aura: 0.22;
-    --ow-side: 0.12;
-    --ow-teal: 0.10;
+    --ow-aura: 0.143;
+    --ow-side: 0.078;
+    --ow-teal: 0.065;
     --ow-ring: rgba(30, 74, 173, 0.22);
     --ow-heading: #14110a;
     --ow-heading-glow: none;
@@ -7646,12 +7655,12 @@ h2 {
   mask-composite: intersect;
 }
 
-/* One continuous glow extends upward into the section above. */
+/* The glow fades in gradually below the top edge of this section. */
 #other-ways.support-other-ways::after {
   content: "";
   position: absolute;
   z-index: -1;
-  top: calc(-1 * var(--ow-spill));
+  top: 0;
   right: 0;
   bottom: 0;
   left: 0;
@@ -7676,21 +7685,21 @@ h2 {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    rgba(0, 0, 0, 0.08) calc(var(--ow-spill) * 0.2),
-    rgba(0, 0, 0, 0.28) calc(var(--ow-spill) * 0.4),
-    rgba(0, 0, 0, 0.58) calc(var(--ow-spill) * 0.6),
-    rgba(0, 0, 0, 0.86) calc(var(--ow-spill) * 0.8),
-    #000 var(--ow-spill),
+    rgba(0, 0, 0, 0.08) calc(var(--ow-fade) * 0.2),
+    rgba(0, 0, 0, 0.28) calc(var(--ow-fade) * 0.4),
+    rgba(0, 0, 0, 0.58) calc(var(--ow-fade) * 0.6),
+    rgba(0, 0, 0, 0.86) calc(var(--ow-fade) * 0.8),
+    #000 var(--ow-fade),
     #000 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    rgba(0, 0, 0, 0.08) calc(var(--ow-spill) * 0.2),
-    rgba(0, 0, 0, 0.28) calc(var(--ow-spill) * 0.4),
-    rgba(0, 0, 0, 0.58) calc(var(--ow-spill) * 0.6),
-    rgba(0, 0, 0, 0.86) calc(var(--ow-spill) * 0.8),
-    #000 var(--ow-spill),
+    rgba(0, 0, 0, 0.08) calc(var(--ow-fade) * 0.2),
+    rgba(0, 0, 0, 0.28) calc(var(--ow-fade) * 0.4),
+    rgba(0, 0, 0, 0.58) calc(var(--ow-fade) * 0.6),
+    rgba(0, 0, 0, 0.86) calc(var(--ow-fade) * 0.8),
+    #000 var(--ow-fade),
     #000 100%
   );
 }
@@ -7950,7 +7959,7 @@ h2 {
 
 @media (max-width: 699px) {
   #other-ways.support-other-ways {
-    --ow-spill: 7rem;
+    --ow-fade: 7rem;
     padding: 3rem 0 3.5rem;
   }
 }
