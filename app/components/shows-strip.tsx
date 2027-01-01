@@ -3,6 +3,7 @@
 // Shows page for The Main Shows (default SHOWS) and Other Works (passed in).
 
 import type * as React from "react";
+import { Fragment } from "react";
 import { Link } from "react-router";
 import { asset } from "../lib/asset";
 import { tagPath } from "../lib/paths";
@@ -89,11 +90,14 @@ export function ShowsStrip({
   blank = false,
   shows,
   append,
+  swapAppendWith,
 }: {
   blank?: boolean;
   shows?: ShowsStripItem[];
   /** Extra node after the cards (Other Works FaceLikeTheSun card). */
   append?: React.ReactNode;
+  /** Swap the extra node with this show's card. */
+  swapAppendWith?: string;
 } = {}): React.ReactNode {
   const items: ShowsStripItem[] =
     shows ??
@@ -108,49 +112,54 @@ export function ShowsStrip({
       href: tagPath(s.slug),
     }));
 
-  return (
-    <div className="shows-strip">
-      {items.map((item) => {
-        const body = <ShowCardBody item={item} blank={blank} />;
+  const cards = items.map((item): React.ReactNode => {
+    const body = <ShowCardBody item={item} blank={blank} />;
 
-        // Same .show-card grid either way; blank uses <a> without navigation so
-        // UA/default anchor + .show-card rules match home Link(<a>) geometry.
-        if (blank) {
-          return (
-            <a key={item.slug} className="show-card" aria-hidden="true" tabIndex={-1}>
-              {body}
-            </a>
-          );
-        }
+    // Same .show-card grid either way; blank uses <a> without navigation so
+    // UA/default anchor + .show-card rules match home Link(<a>) geometry.
+    if (blank) {
+      return (
+        <a key={item.slug} className="show-card" aria-hidden="true" tabIndex={-1}>
+          {body}
+        </a>
+      );
+    }
 
-        if (!item.href) {
-          return (
-            <div
-              key={item.slug}
-              className="show-card show-card--soon"
-              aria-label={`${item.title}: destination to come`}
-            >
-              {body}
-            </div>
-          );
-        }
+    if (!item.href) {
+      return (
+        <div
+          key={item.slug}
+          className="show-card show-card--soon"
+          aria-label={`${item.title}: destination to come`}
+        >
+          {body}
+        </div>
+      );
+    }
 
-        // Default Big Three path keeps <Link> so home/about markup is unchanged.
-        if (!shows) {
-          return (
-            <Link className="show-card" to={item.href} key={item.slug}>
-              {body}
-            </Link>
-          );
-        }
+    // Default Big Three path keeps <Link> so home/about markup is unchanged.
+    if (!shows) {
+      return (
+        <Link className="show-card" to={item.href} key={item.slug}>
+          {body}
+        </Link>
+      );
+    }
 
-        return (
-          <SmartLink className="show-card" href={item.href} key={item.slug}>
-            {body}
-          </SmartLink>
-        );
-      })}
-      {append}
-    </div>
-  );
+    return (
+      <SmartLink className="show-card" href={item.href} key={item.slug}>
+        {body}
+      </SmartLink>
+    );
+  });
+  const swapIndex = append != null ? items.findIndex((item) => item.slug === swapAppendWith) : -1;
+  if (swapIndex >= 0) {
+    const card = cards[swapIndex];
+    cards[swapIndex] = <Fragment key="appended">{append}</Fragment>;
+    cards.push(card);
+  } else {
+    cards.push(<Fragment key="appended">{append}</Fragment>);
+  }
+
+  return <div className="shows-strip">{cards}</div>;
 }

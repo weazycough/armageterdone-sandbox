@@ -63,7 +63,11 @@ export default function ShowsPage({ loaderData }: Route.ComponentProps): React.R
         <div className="shows-catalog">
           <div className="shows-catalog__block shows-catalog__works">
             <WallHead title="Other Projects" />
-            <ShowsStrip shows={otherWorks} append={<FaceLikeTheSunCard />} />
+            <ShowsStrip
+              shows={otherWorks}
+              append={<FaceLikeTheSunCard />}
+              swapAppendWith="joyspiracy"
+            />
           </div>
         </div>
       </Section>
