@@ -64,22 +64,6 @@ export function initialEpisodeMediaState(): EpisodeMediaState {
   return "fallback";
 }
 
-/** Video is shown only after the client verifies the thumbnail. */
-export function isEpisodeVideoShown(
-  youtubeId: string | null | undefined,
-  state: EpisodeMediaState,
-): boolean {
-  return isValidYoutubeId(youtubeId) && state !== "fallback";
-}
-
-export function showYoutubeWatchButton(
-  youtubeHref: string | null | undefined,
-  youtubeId: string | null | undefined,
-  state: EpisodeMediaState,
-): boolean {
-  return youtubeHref != null && !isEpisodeVideoShown(youtubeId, state);
-}
-
 export function reduceEpisodeMediaState(
   state: EpisodeMediaState,
   event: EpisodeMediaEvent,
