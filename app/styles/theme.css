@@ -6290,6 +6290,16 @@ h2 {
   background: var(--hero-bottom-glow) !important;
 }
 
+/* Show pages reuse the shared bottom glow; keep their content above it. */
+.show-episodes.hero-bottom-glow {
+  position: relative;
+  isolation: isolate;
+}
+.show-episodes.hero-bottom-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* Search newsletter only: copy and form on the left, host art on the right
    (desktop). Vertical padding, column width, art size, and Basil's head
    overlap match the home newsletter. Mobile stays text-first. */

@@ -47,11 +47,19 @@ function ShowTitleLogo({ show }: { show: Show }): React.ReactNode {
   );
 }
 
+const BOTTOM_GLOW_SHOWS: readonly string[] = ["news-talk", "radio", "clubhouse"];
+
 export default function Tag({ loaderData }: Route.ComponentProps): React.ReactNode {
   const { show, page, pages, episodes } = loaderData;
   return (
     <>
-      <section className="section show-episodes">
+      <section
+        className={
+          BOTTOM_GLOW_SHOWS.includes(show.slug)
+            ? "section show-episodes hero-bottom-glow"
+            : "section show-episodes"
+        }
+      >
         <div className="container">
           <div className="ep-wall__head">
             <ShowTitleLogo show={show} />

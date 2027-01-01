@@ -5,6 +5,7 @@ import type * as React from "react";
 import type { Route } from "./+types/episodes";
 import { EpisodeWall, WallHead } from "../components/episode-wall";
 import { Pagination } from "../components/pagination";
+import { HomeSmsLine } from "../components/home-sms-line";
 import { loadEpisodes } from "../lib/content.server";
 import { listPage } from "../lib/episode-list.server";
 import { pageTitle } from "../lib/meta";
@@ -23,7 +24,7 @@ export default function Episodes({ loaderData }: Route.ComponentProps): React.Re
   const { page, pages, episodes } = loaderData;
   return (
     <>
-      <section className="section">
+      <section className="section show-episodes hero-bottom-glow">
         <div className="container">
           <WallHead title="Episodes" as="h1" />
           <p className="muted ep-wall__count">
@@ -35,6 +36,9 @@ export default function Episodes({ loaderData }: Route.ComponentProps): React.Re
             showTitles
           />
           <Pagination page={page} pages={pages} pathFor={episodeListPath} />
+        </div>
+        <div className="show-episodes__sms">
+          <HomeSmsLine compact />
         </div>
       </section>
     </>
