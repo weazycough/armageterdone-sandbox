@@ -462,7 +462,7 @@ export default function Support(): React.ReactNode {
         </Buttons>
       </Section>
 
-      <Section id="thanks">
+      <Section id="thanks" className="hero-bottom-glow">
         <div className="ep-wall__head">
           <h2 className="ep-wall__heading">
             <span className="support-thanks__line">Thank you for keeping</span>{" "}

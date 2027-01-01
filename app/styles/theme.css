@@ -3298,7 +3298,8 @@ main:has(.episode-page) + .site-footer {
     gap: var(--space-7);
   }
 }
-.product-hero__lede {
+.product-hero__lede,
+#thanks .support-thanks__text {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
@@ -6094,8 +6095,11 @@ h2 {
 @media (max-width: 767px) { .dispatch__art--hosts { margin-top: -3.5rem; } }
 
 /* V4V: blue wash along the bottom edge, fading upward (shared --hero-bottom-glow). */
-.mission-hero--v4v::after {
+.mission-hero--v4v::after,
+.hero-bottom-glow::after {
   display: block !important;
+  content: "";
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
@@ -8133,18 +8137,22 @@ h2 {
 /* Support closing thank-you section: about half the vertical space.
    The paragraph keeps a 1rem bottom margin, counted here for balance. */
 .support-page #thanks {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: var(--space-6) calc(var(--space-6) - var(--space-4));
+}
+.support-page #thanks > .container {
+  position: relative;
+  z-index: 1;
 }
 .support-page #thanks .support-thanks__text {
   max-width: none;
+  margin-inline: 0;
+  margin-top: 0;
   text-align: center;
   white-space: normal;
-}
-@media (min-width: 768px) {
-  .support-page #thanks .support-thanks__text {
-    font-size: min(1rem, calc(100cqi / 53.6));
-    white-space: nowrap;
-  }
+  text-wrap: balance;
 }
 
 /* Meet-ups: every button on the page gets the home hero buttons' rounded
