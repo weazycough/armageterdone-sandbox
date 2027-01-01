@@ -3520,6 +3520,10 @@ main:has(.episode-page) + .site-footer {
   line-height: 1.45;
   color: var(--fg-secondary);
 }
+.roundtable-hero__art {
+  width: 87%;
+  margin-inline: auto;
+}
 .roundtable-hero__art img {
   width: 100%;
   height: auto;
@@ -8406,13 +8410,15 @@ h2 {
 .roundtable-hero__knighthood p:last-child {
   margin-bottom: 0;
 }
-/* Desktop: line the artwork's top up with the top of the title. */
+/* Desktop: center the smaller artwork vertically against the text column. */
 @media (min-width: 900px) {
   .roundtable-hero__grid {
     align-items: start;
   }
   .roundtable-hero__art {
-    margin-top: var(--space-2);
+    align-self: center;
+    margin-top: 0;
+    margin-right: 0;
   }
 }
 
@@ -9261,7 +9267,12 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
   row-gap: 0.75rem;
 }
 .page .roundtable-hero .roundtable-hero__knighthood {
-  margin-top: 1.5rem;
+  margin-top: 2.75rem;
+}
+@media (max-width: 767px) {
+  .page .roundtable-hero .roundtable-hero__knighthood {
+    margin-top: calc(1.5rem + 10px);
+  }
 }
 .page .roundtable-hero .roundtable-hero__knighthood h2 {
   margin-bottom: 0;
