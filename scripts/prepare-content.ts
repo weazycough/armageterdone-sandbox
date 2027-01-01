@@ -175,6 +175,13 @@ try {
 }
 
 try {
+  const { updateEpisodeRumbleFromChannel } = await import("./update-episode-rumble.ts");
+  await updateEpisodeRumbleFromChannel();
+} catch (err) {
+  console.warn(`episode-rumble: update skipped (${err instanceof Error ? err.message : String(err)})`);
+}
+
+try {
   const { pruneFltsAgainstEpisodes } = await import("./update-flts.ts");
   await pruneFltsAgainstEpisodes();
 } catch (err) {
