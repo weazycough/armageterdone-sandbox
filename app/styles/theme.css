@@ -8682,6 +8682,26 @@ h2 {
   text-transform: uppercase;
 }
 
+/* T-Shirt Council: join the gallery note and the following feature cards
+   with normal in-section spacing instead of two adjacent section paddings. */
+main#main .product-page .section:has(> .container > .tshirt-gallery) {
+  padding-bottom: 0;
+}
+main#main .product-page .section:has(> .container > .tshirt-gallery) > .container > p:last-child {
+  margin-bottom: 0;
+}
+main#main .product-page .section:has(> .container > .tshirt-gallery) + .section {
+  padding-top: var(--space-6);
+}
+main#main .product-page .section:has(> .container > .tshirt-gallery) + .section > .container > .product-features {
+  margin-top: 0;
+}
+@media (max-width: 767px) {
+  main#main .product-page .section:has(> .container > .tshirt-gallery) + .section {
+    padding-top: var(--space-5);
+  }
+}
+
 /* T-Shirt Council closing "Submit producer art" box (Weazy's request), scoped
    away from Supply Drop, which shares .product-page.
    1) Bigger title (Bebas Neue, same case): 24px -> 32px on desktop, 20px ->
