@@ -10262,3 +10262,25 @@ main#main .support-page > #skills.dispatch {
     font-size: min(2.75rem, calc((100vw - 2rem - 6.25rem) / 5.85)) !important;
   }
 }
+
+/* Support thank-you heading on phones: centered, without the yellow rule. */
+@media (max-width: 767px) {
+  main .support-page #thanks .ep-wall__head {
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  main .support-page #thanks .ep-wall__head h2.ep-wall__heading {
+    align-self: center !important;
+    justify-self: center !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  main .support-page #thanks .ep-wall__head h2.ep-wall__heading .support-thanks__line {
+    text-align: center !important;
+  }
+  main .support-page #thanks .ep-wall__head h2.ep-wall__heading::after {
+    content: none !important;
+    display: none !important;
+  }
+}
