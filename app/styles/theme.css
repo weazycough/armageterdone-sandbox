@@ -1598,6 +1598,9 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   padding: var(--space-5) 0 0;
   gap: var(--space-3);
 }
+.episode-pager-wrap {
+  padding: 0 0 var(--space-7);
+}
 .episode-notes {
   padding: 1rem 0 var(--space-8);
 }

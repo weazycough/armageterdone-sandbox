@@ -107,20 +107,6 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
                 )}
               </div>
             )}
-            <nav className="pagination episode-pager" aria-label="Nearby episodes">
-              <PagerButton
-                className="pagination__btn newer-posts"
-                to={newer ? episodePath(newer.slug) : null}
-              >
-                ← Newer
-              </PagerButton>
-              <PagerButton
-                className="pagination__btn older-posts"
-                to={older ? episodePath(older.slug) : null}
-              >
-                Older →
-              </PagerButton>
-            </nav>
           </div>
         </header>
         {notes.length > 0 && (
@@ -148,6 +134,22 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
             </div>
           </div>
         )}
+        <div className="container episode-pager-wrap">
+            <nav className="pagination episode-pager" aria-label="Nearby episodes">
+              <PagerButton
+                className="pagination__btn newer-posts"
+                to={newer ? episodePath(newer.slug) : null}
+              >
+                ← Newer
+              </PagerButton>
+              <PagerButton
+                className="pagination__btn older-posts"
+                to={older ? episodePath(older.slug) : null}
+              >
+                Older →
+              </PagerButton>
+            </nav>
+        </div>
       </article>
       <ShowsV4v />
     </div>
