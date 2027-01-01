@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="360" viewBox="17 7 435 360" fill="none" aria-hidden="true">
+  <defs>
+    <g id="bird" transform="translate(339 142) rotate(-14) scale(.73)">
+      <path d="M158 -10 L134 -20 C130 -40 113 -51 94 -48 C78 -46 67 -36 61 -23 C58 -70 34 -112 -16 -139 C-8 -111 -7 -94 -9 -82 C-25 -88 -39 -91 -54 -90 C-40 -72 -31 -59 -28 -47 C-44 -48 -57 -46 -68 -40 C-49 -23 -38 -6 -32 15 L-119 43 C-124 45 -124 50 -119 53 L-88 65 L-106 91 C-108 96 -103 99 -98 97 L-24 66 C6 84 48 86 79 68 C111 50 132 25 134 1 Z"/>
+    </g>
+    <mask id="bird-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="380">
+      <rect width="480" height="380" fill="#fff"/>
+      <use href="#bird" fill="#000" stroke="#000" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+    <mask id="bird-detail" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="380">
+      <rect width="480" height="380" fill="#fff"/>
+      <g transform="translate(339 142) rotate(-14) scale(.73)">
+        <circle cx="110" cy="-21" r="8.5" fill="#000"/>
+        <path d="M-15 40C18 46 41 26 45 -6" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </mask>
+    <mask id="doorway" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="380">
+      <rect width="480" height="380" fill="#fff"/>
+      <path d="M136 338V160H244V338Z" fill="#000"/>
+    </mask>
+    <path id="door" d="M144 212C144 187 121 174 96 172C60 169 25 195 25 222V318L144 318Z"/>
+    <clipPath id="door-clip"><use href="#door"/></clipPath>
+    <mask id="door-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="380">
+      <rect width="480" height="380" fill="#fff"/>
+      <use href="#door" fill="#000" stroke="#000" stroke-width="17" stroke-linejoin="round"/>
+      <rect x="16" y="300" width="121" height="39" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#bird-gap)" fill="#000">
+    <g mask="url(#door-gap)">
+      <g fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="190" cy="32" r="17"/>
+        <path d="M190 49v22"/>
+        <path d="M88 340V163C88 107 133 69 190 69s102 38 102 94v177"/>
+        <path d="M122 340V160C122 114 147 81 190 69"/>
+        <path d="M258 340V160c0-46-25-79-68-91"/>
+        <g mask="url(#doorway)">
+          <path d="M156 340V158C156 112 169 82 190 69"/>
+          <path d="M190 340V69"/>
+          <path d="M224 340V158c0-46-13-76-34-89"/>
+        </g>
+        <path d="M144 340V214C144 191 164 178 190 178s46 13 46 36v126"/>
+      </g>
+      <rect x="82" y="151" width="216" height="15" rx="4"/>
+    </g>
+
+    <rect x="82" y="327" width="216" height="13" rx="3"/>
+    <rect x="73" y="337" width="234" height="28" rx="7"/>
+
+    <path d="M143 222h5M143 302h5" stroke="#000" stroke-width="12"/>
+    <g stroke="#000" stroke-linejoin="round" stroke-linecap="round">
+      <g clip-path="url(#door-clip)" fill="none">
+        <path d="M65 177V345M105 168V338" stroke-width="12"/>
+        <path d="M25 259L144 253" stroke-width="11"/>
+      </g>
+      <use href="#door" fill="none" stroke-width="12"/>
+    </g>
+  </g>
+
+  <g fill="#000" mask="url(#bird-detail)">
+    <use href="#bird"/>
+  </g>
+</svg>

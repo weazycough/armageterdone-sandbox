@@ -443,11 +443,11 @@ export default function Support(): React.ReactNode {
         <div className="support-currency">
           <img
             className="support-currency__bird"
-            src={asset("images/support-currency-bird.webp")}
+            src={asset("images/support-currency-cage.svg")}
             alt=""
             aria-hidden="true"
-            width={287}
-            height={316}
+            width={435}
+            height={360}
             loading="lazy"
             decoding="async"
           />
