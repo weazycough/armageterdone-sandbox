@@ -40,7 +40,7 @@ export const PRIMARY_NAV: NavItem[] = [
     menu: [
       { label: "The Roundtable", href: "/roundtable/", meta: "Knights, Dames, Barons" },
       { label: "T-Shirt Council", href: "/tshirt/", meta: "Wear the crest" },
-      { label: "Supply Box", href: "/supplydrop/", meta: "Monthly producer mailer" },
+      { label: "Supply Drop", href: "/supplydrop/", meta: "Monthly producer mailer" },
       {
         label: "Cage Rattler Coffee",
         href: "https://cagerattlercoffee.com/",
