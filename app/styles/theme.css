@@ -9467,7 +9467,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
 .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
-.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
+.meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
   display: block;
   width: 5.296em;
   max-width: 100%;
@@ -9477,7 +9478,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg,
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark svg,
 .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark svg,
-.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark svg {
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark svg,
+.meetups-page .meetups-hero h1 .roundtable-hero__wordmark svg {
   display: block;
   width: 100%;
   height: auto;
@@ -9491,14 +9493,16 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 :root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
 :root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
 :root[data-theme="light"] .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
-:root[data-theme="light"] .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
+:root[data-theme="light"] .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
+:root[data-theme="light"] .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
   color: var(--fg-primary);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
   :root:not([data-theme]) .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
   :root:not([data-theme]) .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
-  :root:not([data-theme]) .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
+  :root:not([data-theme]) .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
+  :root:not([data-theme]) .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
     color: var(--fg-primary);
   }
 }
@@ -9586,7 +9590,8 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   margin-left: 0;
 }
 .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
-.artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
+.artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
+.meetups-page .meetups-hero h1 .meetups-hero__title-main {
   display: block;
   width: fit-content;
   max-width: 100%;
@@ -9597,7 +9602,8 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
 }
 @media (max-width: 767px) {
   .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
-  .artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
+  .artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
+  .meetups-page .meetups-hero h1 .meetups-hero__title-main {
     margin-top: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28 - 0.09em);
   }
 }
@@ -9618,11 +9624,13 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
 .artsubmission-page .artsub-hero h1 {
   margin: 0;
 }
-.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark,
+.meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
   width: 5.787em;
   margin-left: 0;
 }
-.artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
+.artsubmission-page .artsub-hero h1 .artsub-hero__title-main,
+.meetups-page .meetups-hero h1 .meetups-hero__title-main {
   white-space: nowrap;
 }
 
@@ -9878,5 +9886,68 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
   }
   .episode-notes .episode-notes__section-body {
     padding-inline: 0.85rem;
+  }
+}
+
+/* Meet-Ups hero: shared wordmark title with both existing canaries. */
+main#main .meetups-page .meetups-hero.product-hero {
+  padding: var(--space-8) 0 var(--space-7);
+  background-color: var(--bg-canvas);
+  background-image: none;
+}
+.meetups-page .meetups-hero h1 {
+  /* Same size as the shorter Supply Drop wordmark title. */
+  font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18);
+  margin: 0;
+  text-align: left;
+}
+.meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
+  width: 3.137em;
+  margin-left: 0.04em;
+  color: #fff;
+}
+:root[data-theme="light"] .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
+  color: var(--fg-primary);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
+    color: var(--fg-primary);
+  }
+}
+.meetups-page .meetups-hero h1 .meetups-hero__title-main {
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  main#main .meetups-page .meetups-hero h1 {
+    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18 * 1.1), calc((100vw - 65px) / 3.23));
+  }
+}
+.meetups-page .meetups-hero .meetups-hero__art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin: 0;
+}
+.meetups-page .meetups-hero .meetups-hero__art .meetups-hero__canary {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .meetups-page .meetups-hero .product-hero__inner {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .meetups-page .meetups-hero .product-hero__inner > figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .meetups-page .meetups-hero .product-hero__inner > div:first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 899px) {
+  .meetups-page .meetups-hero .product-hero__inner > figure {
+    order: -1;
   }
 }

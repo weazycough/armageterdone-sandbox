@@ -8,7 +8,8 @@
 
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
-import { BracketHero, ButtonLink, Section } from "../../components/page-parts";
+import { CcWordmark } from "../../components/cc-wordmark";
+import { ButtonLink, Buttons, Section } from "../../components/page-parts";
 import { asset } from "../../lib/asset";
 import { loadPages } from "../../lib/content.server";
 import { pageTitle } from "../../lib/meta";
@@ -162,50 +163,51 @@ export function loader() {
 export default function MeetUps({ loaderData }: Route.ComponentProps): React.ReactNode {
   return (
     <article className="page meetups-page">
-      <BracketHero
-        variant="meetups"
-        art={
-          <img
-            className="meetups-hero__canary"
-            src={asset("images/meetups-canary.png")}
-            alt=""
-            aria-hidden="true"
-            width={596}
-            height={600}
-          />
-        }
-        artEnd={
-          <img
-            className="meetups-hero__canary meetups-hero__canary--blue"
-            src={asset("images/meetups-canary-blue.png")}
-            alt=""
-            aria-hidden="true"
-            width={590}
-            height={600}
-          />
-        }
-        maxWidth="56rem"
-        eyebrow="Canary Cry Meet-Ups"
-        title={
-          <>
-            <span className="meetups-hero__title-line">Birds of a feather</span>{" "}
-            <span className="meetups-hero__title-line">flock together</span>
-          </>
-        }
-        lede={
-          <>
-            It&apos;s important to find people in your local community who think outside the cage,
-            just like you do. Over the years, the most common question we get is, &quot;Do you know
-            someone in <em>[insert location]</em> who talks about the stuff you guys do?&quot; So we
-            know it&apos;s something everyone wants. Attend a meet-up, or host your own.
-          </>
-        }
-      >
-        <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>
-        <ButtonLink href="#host-your-own" variant="ghost">
-          Host your own →
-        </ButtonLink>
-      </BracketHero>
+      <header className="meetups-hero product-hero">
+        <div className="container">
+          <div className="product-hero__inner">
+            <div>
+              <div style={{ padding: "var(--space-3) var(--space-4)" }}>
+                <h1>
+                  <span className="sr-only">Canary Cry </span>
+                  <span className="roundtable-hero__wordmark" aria-hidden="true">
+                    <CcWordmark />
+                  </span>
+                  <span className="meetups-hero__title-main">Meet-Ups</span>
+                </h1>
+                <p className="product-hero__lede">
+                  It&apos;s important to find people in your local community who think outside the
+                  cage, just like you do. Attend a meet-up, or host your own.
+                </p>
+                <Buttons>
+                  <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>
+                  <ButtonLink href="#host-your-own" variant="ghost">
+                    Host your own →
+                  </ButtonLink>
+                </Buttons>
+              </div>
+            </div>
+            <figure className="meetups-hero__art">
+              <img
+                className="meetups-hero__canary"
+                src={asset("images/meetups-canary.png")}
+                alt=""
+                aria-hidden="true"
+                width={596}
+                height={600}
+              />
+              <img
+                className="meetups-hero__canary meetups-hero__canary--blue"
+                src={asset("images/meetups-canary-blue.png")}
+                alt=""
+                aria-hidden="true"
+                width={590}
+                height={600}
+              />
+            </figure>
+          </div>
+        </div>
+      </header>
 
       <Section id="upcoming">
         <div className="section__head">
