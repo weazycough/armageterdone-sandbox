@@ -23,7 +23,9 @@ function loadRumbleItems(path = EPISODE_RUMBLE): EpisodeVideoItem[] {
 
 export function loadEpisodeVideos(path = EPISODE_VIDEOS): EpisodeVideos {
   if (cached !== undefined && path === EPISODE_VIDEOS) return cached;
-  const videos = episodeVideosSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+  const videos: EpisodeVideos = existsSync(path)
+    ? episodeVideosSchema.parse(JSON.parse(readFileSync(path, "utf8")))
+    : { meta: { generatedAt: "", youtube: 0, rumble: 0 }, items: [] };
   const rumble = path === EPISODE_VIDEOS ? loadRumbleItems() : [];
   const items = rumble.length === 0 ? videos.items : mergeVideoItems(videos.items, rumble);
   const data: EpisodeVideos = {

@@ -1463,6 +1463,80 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   text-transform: uppercase;
   color: var(--accent-on-bg);
 }
+.episode-media__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.episode-media__fallback[hidden] {
+  display: none;
+}
+.episode-video {
+  position: relative;
+  margin-top: var(--space-6);
+  width: min(100%, 40rem);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow-md, 0 12px 32px rgba(0, 0, 0, 0.35));
+}
+.episode-video__facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  overflow: hidden;
+}
+.episode-video__facade:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.episode-video__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.episode-video__facade:hover .episode-video__thumb,
+.episode-video__facade:focus-visible .episode-video__thumb {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+.episode-video__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4.25rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: rgba(10, 10, 10, 0.82);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.episode-video__facade:hover .episode-video__play,
+.episode-video__facade:focus-visible .episode-video__play {
+  background: var(--accent);
+  color: #0a0a0a;
+  transform: scale(1.06);
+}
+.episode-video__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
 .episode-hero__art {
   margin-top: var(--space-6);
   width: min(100%, 22rem);
@@ -1484,6 +1558,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
 .episode-hero__watch {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
   margin-top: var(--space-4);
 }

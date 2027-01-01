@@ -5,7 +5,7 @@
 import type * as React from "react";
 import { data, Link } from "react-router";
 import type { Route } from "./+types/episode";
-import { AudioPlayer } from "../components/audio-player";
+import { EpisodeMedia } from "../components/episode-media";
 import { PagerButton } from "../components/pagination";
 import { ButtonLink } from "../components/page-parts";
 import { V4vActions } from "../components/v4v-copy";
@@ -38,6 +38,7 @@ export function loader({ params }: Route.LoaderArgs) {
         : null,
     newer: index > 0 ? neighbor(episodes[index - 1]!) : null,
     older: index < episodes.length - 1 ? neighbor(episodes[index + 1]!) : null,
+    youtubeId: video?.youtubeId ?? null,
     youtubeHref: video?.youtubeId !== undefined ? youtubeWatchUrl(video.youtubeId) : null,
     rumbleHref: video?.rumbleUrl ?? null,
   };
@@ -48,7 +49,7 @@ export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 export default function Episode({ loaderData }: Route.ComponentProps): React.ReactNode {
-  const { episode, show, newer, older, youtubeHref, rumbleHref } = loaderData;
+  const { episode, show, newer, older, youtubeId, youtubeHref, rumbleHref } = loaderData;
   const art = episode.artUrl ?? asset("images/cc-logo.webp");
   const notes = cleanShowNotes(episode.notesHtml);
   const groupedNotes = groupShowNotes(notes);
@@ -86,12 +87,13 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
                 </>
               )}
             </p>
-            <div className="episode-hero__art">
-              <img src={art} alt={`Episode artwork for ${episode.title}`} width={600} height={600} />
-            </div>
-            <div className="episode-player">
-              <AudioPlayer src={episode.audioUrl} type={episode.audioType} title={episode.title} />
-            </div>
+            <EpisodeMedia
+              youtubeId={youtubeId}
+              title={episode.title}
+              artSrc={art}
+              audioSrc={episode.audioUrl}
+              audioType={episode.audioType}
+            />
             {(youtubeHref !== null || rumbleHref !== null) && (
               <div className="episode-hero__watch">
                 {youtubeHref !== null && (
@@ -100,7 +102,7 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
                   </ButtonLink>
                 )}
                 {rumbleHref !== null && (
-                  <ButtonLink href={rumbleHref} variant="ghost" newTab>
+                  <ButtonLink href={rumbleHref} variant="blue" newTab>
                     Watch on Rumble
                   </ButtonLink>
                 )}
