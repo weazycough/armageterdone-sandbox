@@ -3338,19 +3338,13 @@ main:has(.episode-page) + .site-footer {
   background: var(--hero-glow), var(--bg-canvas);
   border-bottom: 1px solid var(--line);
 }
-.artsub-hero__inner {
-  max-width: 56rem;
-  margin: 0 auto;
-  text-align: center;
+.artsubmission-page .artsub-hero .artsub-hero__inner {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
 }
-.artsub-hero__lede {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.55;
-  color: var(--fg-secondary);
+.artsub-hero .artsub-hero__lede {
   max-width: 40rem;
-  margin: var(--space-4) auto 0;
+  margin-bottom: 0;
 }
 .artsub-cta {
   display: grid;
@@ -8390,14 +8384,6 @@ h2 {
   }
 }
 
-/* Art submission hero on narrow phones: with the explicit break, "Submission Portal"
-   (about 290px at 44px) must fit the ~256px title width at 320px, so scale it down. */
-@media (max-width: 359px) {
-  .artsub-hero h1 {
-    font-size: 2.25rem;
-  }
-}
-
 /* Roundtable: every button on the page gets the home hero buttons' rounded
    corners (0.6rem) instead of the default 2px button radius. */
 .roundtable-page .page-buttons a,
@@ -9532,7 +9518,7 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 33px) * 0.1525));
   }
   main#main .artsubmission-page .artsub-hero h1 {
-    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) * 0.1517));
+    font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) / 5.82));
   }
   main#main .roundtable-page .roundtable-hero h1 {
     font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.1), calc((100vw - 65px) * 0.1836));
@@ -9543,19 +9529,14 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     font-size: min(calc(2.5rem * 1.1), calc((100vw - 33px) * 0.1525));
   }
 }
-@media (max-width: 359px) {
-  main#main .artsubmission-page .artsub-hero h1 {
-    font-size: min(calc(2.25rem * 1.1), calc((100vw - 65px) * 0.1517));
-  }
-}
-
 /* Roundtable and Supply Drop heroes: the site's white wordmark matches the
    visible width of the yellow title below it. Subtract the unused space
    above the Bebas letters
    so the gap between visible glyphs matches Knighthood and Damehood. */
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
-.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
   display: block;
   width: 5.296em;
   max-width: 100%;
@@ -9564,7 +9545,8 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 }
 .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark svg,
 .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark svg,
-.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark svg {
+.product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark svg,
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark svg {
   display: block;
   width: 100%;
   height: auto;
@@ -9585,13 +9567,15 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 /* Keep the heading legible on the light theme, as with the other wordmarks. */
 :root[data-theme="light"] .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
 :root[data-theme="light"] .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
-:root[data-theme="light"] .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+:root[data-theme="light"] .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
+:root[data-theme="light"] .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
   color: var(--fg-primary);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .page.roundtable-page .roundtable-hero h1 .roundtable-hero__wordmark,
   :root:not([data-theme]) .product-page:has(img[src*="images/supplydrop/"]) .supply-hero-lockup h1 .roundtable-hero__wordmark,
-  :root:not([data-theme]) .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {
+  :root:not([data-theme]) .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark,
+  :root:not([data-theme]) .artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
     color: var(--fg-primary);
   }
 }
@@ -9678,7 +9662,8 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   width: 5.4215em;
   margin-left: 0;
 }
-.product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+.product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
+.artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
   display: block;
   width: fit-content;
   max-width: 100%;
@@ -9688,7 +9673,8 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   margin: calc(clamp(1.75rem, 2.6vw, 2.25rem) * 0.33 - 0.115em) 0 0;
 }
 @media (max-width: 767px) {
-  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
+  .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main,
+  .artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
     margin-top: calc(clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) * 0.28 - 0.09em);
   }
 }
@@ -9705,6 +9691,18 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
     margin-top: calc(var(--tshirt-line-gap) * 0.5 + 0.05em);
   }
 }
+/* Art Submissions hero: match the wordmark to the single-line title. */
+.artsubmission-page .artsub-hero h1 {
+  margin: 0;
+}
+.artsubmission-page .artsub-hero h1 .roundtable-hero__wordmark {
+  width: 5.787em;
+  margin-left: 0;
+}
+.artsubmission-page .artsub-hero h1 .artsub-hero__title-main {
+  white-space: nowrap;
+}
+
 /* Desktop T-Shirt Council hero is right-aligned toward the artwork. */
 @media (min-width: 900px) {
   .product-page:has(.tshirt-gallery) .product-hero h1 .roundtable-hero__wordmark {

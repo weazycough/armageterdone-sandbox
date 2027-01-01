@@ -3,6 +3,7 @@
 
 import type * as React from "react";
 import { ArtGallery } from "../../components/art-gallery";
+import { CcWordmark } from "../../components/cc-wordmark";
 import { ButtonLink, Section } from "../../components/page-parts";
 import { ART_RIBBON } from "../../lib/fan-art";
 import { pageTitle } from "../../lib/meta";
@@ -15,22 +16,25 @@ const FORM =
 export default function ArtSubmission(): React.ReactNode {
   return (
     <article className="page artsubmission-page">
-      <header className="artsub-hero">
+      <header className="artsub-hero product-hero">
         <div className="container">
           {/* No corner brackets on this hero (Weazy's request). */}
-          <div className="artsub-hero__inner">
-            <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-              <span className="eyebrow">From the producers</span>
-              <h1>
-                CanaryCry Art
-                <br />
-                Submission Portal
-              </h1>
-              <p className="artsub-hero__lede">
-                Canary Cry News Talk is a podcast that provides therapeutic reflection and
-                processing of our troubling world. Producers express the themes, moments, and even
-                the jokes from the show through art.
-              </p>
+          <div className="product-hero__inner artsub-hero__inner">
+            <div>
+              <div style={{ padding: "var(--space-3) var(--space-4)" }}>
+                <h1>
+                  <span className="sr-only">Canary Cry{" "}</span>
+                  <span className="roundtable-hero__wordmark" aria-hidden="true">
+                    <CcWordmark />
+                  </span>
+                  <span className="artsub-hero__title-main">Art Submissions</span>
+                </h1>
+                <p className="product-hero__lede artsub-hero__lede">
+                  Canary Cry News Talk is a podcast offering therapeutic reflection on our troubling
+                  world. Producers express the show&apos;s themes, moments, and even its jokes through
+                  art.
+                </p>
+              </div>
             </div>
           </div>
         </div>
