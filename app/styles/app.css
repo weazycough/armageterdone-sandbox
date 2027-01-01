@@ -89,7 +89,7 @@
 @layer components {
   /* The episode page's player, under the artwork. */
   .episode-player {
-    max-width: 720px;
+    max-width: none;
     margin: var(--space-5) auto 0;
   }
   .episode-player audio {

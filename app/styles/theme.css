@@ -1484,7 +1484,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
 .episode-video {
   position: relative;
   margin-top: var(--space-6);
-  width: min(100%, 40rem);
+  width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1561,7 +1561,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   display: block;
 }
 .episode-player {
-  width: min(100%, 22rem);
+  width: 100%;
   margin-top: var(--space-4);
 }
 .episode-hero__watch {
@@ -1643,8 +1643,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   margin-bottom: var(--space-2);
 }
 @media (min-width: 768px) {
-  .episode-hero__art,
-  .episode-player {
+  .episode-hero__art {
     width: min(100%, 26rem);
   }
 }
