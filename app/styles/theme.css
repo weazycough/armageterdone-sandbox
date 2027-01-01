@@ -8449,17 +8449,6 @@ h2 {
   font-size: clamp(2rem, 10.4vw, 6.5rem);
   line-height: 1;
 }
-.roundtable-page .roundtable-tier-head--centered h2::after {
-  content: "";
-  display: block;
-  /* The h2 box includes the glyphs' side bearings and the trailing
-     letter-spacing, so inset the rule to the visible edges of the text. */
-  width: calc(100% - 0.093em);
-  height: clamp(4px, 0.0675em, 7px);
-  margin: 0.22em 0.05em 0 0.043em;
-  background: var(--accent);
-}
-
 /* Roundtable "Thank you, John and Adam": No Agenda show logo beside the text
    on desktop, stacked above it and centred on phones (Weazy's request). */
 .roundtable-thanks-layout {
@@ -9376,7 +9365,7 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     padding-bottom: 1rem !important;
   }
   /* Move the leading art wall content up without changing its title styling. */
-  main#main .art-ribbon__rule {
+  main#main :is(.art-ribbon, .roundtable-barons-section) .art-ribbon__rule {
     margin-top: 0.5rem;
   }
   main#main .art-ribbon:has(+ .dispatch:not(.dispatch--search)) {
@@ -9660,6 +9649,14 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   .product-page:has(.tshirt-gallery) .product-hero h1 .tshirt-hero__title-main {
     margin-inline: auto 0;
   }
+}
+
+/* Start the Barons section with the same rule position as the Home Art Wall. */
+main#main .roundtable-page .roundtable-barons-section {
+  padding-top: 0;
+}
+main#main .roundtable-page .roundtable-barons-section .roundtable-tier-head--centered {
+  padding-top: 0;
 }
 
 /* Center the Barons and Baronesses eyebrow at every width. */
