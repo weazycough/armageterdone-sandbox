@@ -8309,10 +8309,12 @@ h2 {
   color: var(--accent) !important;
 }
 .roundtable-hero .page-buttons a:nth-child(2):hover,
-.roundtable-hero .page-buttons a:nth-child(2)[data-hovered] {
-  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
-  border-color: var(--accent-2) !important;
-  color: var(--accent-2) !important;
+.roundtable-hero .page-buttons a:nth-child(2)[data-hovered],
+.roundtable-hero .page-buttons a:nth-child(2):focus-visible,
+.roundtable-hero .page-buttons a:nth-child(2)[data-focus-visible] {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
 }
 
 /* Knighthood and Damehood, now under the hero buttons. */
