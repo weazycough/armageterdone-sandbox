@@ -10181,7 +10181,8 @@ main#main .support-page > #skills.dispatch {
   .support-page #skills .support-currency__bird {
     position: absolute;
     left: 0;
-    bottom: -1.25rem;
+    /* Keep the base 8px above the seam with the dark section below. */
+    bottom: calc(-1.25rem + 0.5rem);
     width: 18.5rem;
     margin: 0;
   }
@@ -10283,4 +10284,10 @@ main#main .support-page > #skills.dispatch {
     content: none !important;
     display: none !important;
   }
+}
+
+/* Keep the artwork and its outline from crossing into the thank-you section,
+   while allowing the top to overlap the section above. */
+.support-page #skills .support-currency__bird {
+  clip-path: inset(-100px -100px -0.25rem -100px);
 }
