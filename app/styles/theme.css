@@ -1597,18 +1597,34 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   width: 100%;
   padding: 0;
   gap: 0.65rem;
+  align-items: center;
 }
-.episode-page .pagination.episode-pager .pagination__btn {
-  min-height: 50px;
-  min-width: 6.25rem;
-  padding: 0.55rem 1.25rem;
-  white-space: nowrap;
+main#main .episode-page .pagination.episode-pager .pagination__btn {
+  border-radius: 999px !important;
+  align-self: center;
 }
-@media (max-width: 704px) {
+@media (min-width: 768px) {
+  .pagination.episode-pager.episode-hero__watch > .newer-posts {
+    margin-right: calc(3rem - 0.65rem);
+  }
+  .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) + .older-posts {
+    margin-left: calc(3rem - 0.65rem);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pagination.episode-pager.episode-hero__watch > .newer-posts {
+    margin-right: calc(2rem - 0.65rem);
+  }
+  .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) + .older-posts {
+    margin-left: calc(2rem - 0.65rem);
+  }
+}
+@media (max-width: 767px) {
   .pagination.episode-pager.episode-hero__watch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 28rem;
+    align-items: stretch;
   }
   .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) {
     grid-column: 1 / -1;
@@ -1618,13 +1634,20 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   .pagination.episode-pager.episode-hero__watch > .newer-posts {
     grid-column: 1;
     order: 1;
+    justify-self: start;
+    align-self: center;
   }
   .pagination.episode-pager.episode-hero__watch > .older-posts {
     grid-column: 2;
     order: 1;
+    justify-self: end;
+    align-self: center;
+  }
+  .pagination.episode-pager.episode-hero__watch:has(> a:not(.pagination__btn)) > .pagination__btn {
+    margin-top: 0.5rem;
   }
 }
-@media (min-width: 450px) and (max-width: 704px) {
+@media (min-width: 450px) and (max-width: 767px) {
   .pagination.episode-pager--both.episode-hero__watch > a:not(.pagination__btn) {
     grid-column: auto;
     justify-self: stretch;
