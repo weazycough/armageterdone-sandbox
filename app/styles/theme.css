@@ -8135,7 +8135,14 @@ h2 {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: var(--space-6) calc(var(--space-6) - var(--space-4));
+  /* Move the content down without changing the section's height. */
+  padding-block: calc(var(--space-6) + 1rem) calc(var(--space-6) - var(--space-4) - 1rem);
+}
+@media (max-width: 767px) {
+  main#main .support-page #thanks.section {
+    padding-top: 3rem;
+    padding-bottom: 0.5rem;
+  }
 }
 .support-page #thanks > .container {
   position: relative;
