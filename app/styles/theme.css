@@ -1671,7 +1671,7 @@ main#main .episode-page .pagination.episode-pager .pagination__btn {
   .episode-hero__inner {
     container: episode-navigation / inline-size;
   }
-  @container episode-navigation not (min-width: 806.34px) {
+  @container episode-navigation not (min-width: 843.46px) {
     main#main .episode-page .pagination.episode-pager.episode-hero__watch.episode-pager--both {
       display: flex;
       width: 100%;
