@@ -3568,19 +3568,73 @@ main:has(.episode-page) + .site-footer {
   text-wrap: pretty;
 }
 .roundtable-decree {
+  --decree-cut: 24px;
+  --decree-inner-cut: calc(var(--decree-cut) - 0.5858px);
+  position: relative;
   width: 100%;
   padding: 4.25rem 3.5rem 3rem;
-  border: 1px solid var(--line-strong);
+  border: 0;
   border-radius: 0;
-  background: var(--hero-top-glow), var(--bg-canvas);
+  background: var(--accent-on-bg);
+  clip-path: polygon(
+    var(--decree-cut) 0,
+    100% 0,
+    100% calc(100% - var(--decree-cut)),
+    calc(100% - var(--decree-cut)) 100%,
+    0 100%,
+    0 var(--decree-cut)
+  );
   isolation: isolate;
 }
 .roundtable-decree__backdrop {
   position: absolute;
-  inset: 0;
+  inset: 1px;
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
+  background: var(--hero-top-glow), var(--bg-canvas);
+  clip-path: polygon(
+    var(--decree-inner-cut) 0,
+    100% 0,
+    100% calc(100% - var(--decree-inner-cut)),
+    calc(100% - var(--decree-inner-cut)) 100%,
+    0 100%,
+    0 var(--decree-inner-cut)
+  );
+}
+.roundtable-decree__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - 20px),
+      color-mix(in srgb, var(--accent-on-bg) 30%, transparent) calc(100% - 3px),
+      var(--accent-on-bg) calc(100% - 2px),
+      var(--accent-on-bg) calc(100% - 1px),
+      color-mix(in srgb, var(--accent-on-bg) 20%, transparent) 100%
+    );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roundtable-decree__scan {
+    animation: roundtable-decree-scan 7s linear infinite;
+  }
+}
+@keyframes roundtable-decree-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  4% { opacity: 0.22; }
+  65% { opacity: 0.22; }
+  71.43% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roundtable-decree__scan {
+    display: none;
+    animation: none;
+  }
 }
 .roundtable-decree .mission-hero__floor {
   height: 100%;
@@ -3662,9 +3716,10 @@ main:has(.episode-page) + .site-footer {
 }
 @media (max-width: 767px) {
   .roundtable-decree {
+    --decree-cut: 15px;
     padding: 3.25rem 1.25rem 1.75rem;
   }
-  .roundtable-decree__label {
+  .roundtable-decree .roundtable-decree__label {
     top: 1rem;
     left: 1.25rem;
   }

@@ -4,7 +4,7 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import { CcWordmark } from "../../components/cc-wordmark";
-import { BracketFrame, ButtonLink, Buttons, Section } from "../../components/page-parts";
+import { ButtonLink, Buttons, Section } from "../../components/page-parts";
 import { MissionHeroFloor } from "../../components/mission-hero-floor";
 import { asset } from "../../lib/asset";
 import { pageTitle } from "../../lib/meta";
@@ -76,9 +76,10 @@ export default function Roundtable(): React.ReactNode {
               doing on earth, CCNT wouldn&apos;t be possible.
             </p>
           </header>
-          <BracketFrame className="roundtable-decree">
+          <div className="roundtable-decree">
             <div className="roundtable-decree__backdrop" aria-hidden="true">
               <MissionHeroFloor />
+              <span className="roundtable-decree__scan" />
             </div>
             <span className="shows-network__label roundtable-decree__label">EDICT // ROUNDTABLE</span>
             <blockquote className="roundtable-decree__text">
@@ -93,7 +94,7 @@ export default function Roundtable(): React.ReactNode {
                 gratitude they have shown themselves worthy of.
               </p>
             </blockquote>
-          </BracketFrame>
+          </div>
           <div className="roundtable-take-seat__cta">
             <h3>Begin your journey, today</h3>
             <p>
