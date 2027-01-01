@@ -9889,16 +9889,13 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
   }
 }
 
-/* Meet-Ups hero: shared wordmark title with both existing canaries. */
-main#main .meetups-page .meetups-hero.product-hero {
-  padding: var(--space-8) 0 var(--space-7);
-  background-color: var(--bg-canvas);
-  background-image: none;
-}
+/* Meet-Ups hero: wordmark title in the original centered layout, with a canary on either side. */
 .meetups-page .meetups-hero h1 {
   /* Same size as the shorter Supply Drop wordmark title. */
   font-size: calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18);
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   text-align: left;
 }
 .meetups-page .meetups-hero h1 .roundtable-hero__wordmark {
@@ -9922,32 +9919,32 @@ main#main .meetups-page .meetups-hero.product-hero {
     font-size: min(calc(clamp(2.75rem, 6.5vw, 4.5rem) * 1.18 * 1.1), calc((100vw - 65px) / 3.23));
   }
 }
-.meetups-page .meetups-hero .meetups-hero__art {
-  display: flex;
+.meetups-page .meetups-hero .meetups-hero__subheading {
+  /* Match the Roundtable hero subheading (Knighthood and Damehood). */
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  margin: 1rem auto 0;
+}
+.meetups-page .meetups-hero .product-hero__lede {
+  max-width: 40rem;
+  margin: var(--space-3) auto var(--space-5);
+  text-align: center;
+  text-wrap: balance;
+}
+.meetups-page .meetups-hero .page-buttons {
   justify-content: center;
-  align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-  margin: 0;
 }
-.meetups-page .meetups-hero .meetups-hero__art .meetups-hero__canary {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-@media (min-width: 900px) {
-  .meetups-page .meetups-hero .product-hero__inner {
-    grid-template-columns: 1fr 1.2fr;
+@media (max-width: 767px) {
+  main#main .meetups-page .meetups-hero h2.meetups-hero__subheading {
+    font-size: clamp(2.55rem, 1.7rem + 4.25vw, 3.6125rem) !important;
+    margin: 1rem auto 0 !important;
+    text-align: center !important;
+    align-self: center !important;
   }
-  .meetups-page .meetups-hero .product-hero__inner > figure {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .meetups-page .meetups-hero .product-hero__inner > div:first-child {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}
-@media (max-width: 899px) {
-  .meetups-page .meetups-hero .product-hero__inner > figure {
-    order: -1;
+  main#main .meetups-page .meetups-hero h2.meetups-hero__subheading::after {
+    content: none !important;
+    display: none !important;
   }
 }

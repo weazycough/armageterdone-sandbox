@@ -9,7 +9,7 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import { CcWordmark } from "../../components/cc-wordmark";
-import { ButtonLink, Buttons, Section } from "../../components/page-parts";
+import { ButtonLink, Section } from "../../components/page-parts";
 import { asset } from "../../lib/asset";
 import { loadPages } from "../../lib/content.server";
 import { pageTitle } from "../../lib/meta";
@@ -163,48 +163,45 @@ export function loader() {
 export default function MeetUps({ loaderData }: Route.ComponentProps): React.ReactNode {
   return (
     <article className="page meetups-page">
-      <header className="meetups-hero product-hero">
+      <header className="meetups-hero page-intro">
         <div className="container">
-          <div className="product-hero__inner">
-            <div>
-              <div style={{ padding: "var(--space-3) var(--space-4)" }}>
-                <h1>
-                  <span className="sr-only">Canary Cry </span>
-                  <span className="roundtable-hero__wordmark" aria-hidden="true">
-                    <CcWordmark />
-                  </span>
-                  <span className="meetups-hero__title-main">Meet-Ups</span>
-                </h1>
-                <p className="product-hero__lede">
-                  It&apos;s important to find people in your local community who think outside the
-                  cage, just like you do. Attend a meet-up, or host your own.
-                </p>
-                <Buttons>
-                  <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>
-                  <ButtonLink href="#host-your-own" variant="ghost">
-                    Host your own →
-                  </ButtonLink>
-                </Buttons>
-              </div>
+          <div className="page-intro__with-art">
+            <img
+              className="meetups-hero__canary"
+              src={asset("images/meetups-canary.png")}
+              alt=""
+              aria-hidden="true"
+              width={596}
+              height={600}
+            />
+            <div className="page-intro__inner" style={{ maxWidth: "56rem", margin: "0 auto" }}>
+              <h1>
+                <span className="sr-only">Canary Cry </span>
+                <span className="roundtable-hero__wordmark" aria-hidden="true">
+                  <CcWordmark />
+                </span>
+                <span className="meetups-hero__title-main">Meet-Ups</span>
+              </h1>
+              <h2 className="meetups-hero__subheading">Birds of a feather flock together</h2>
+              <p className="product-hero__lede">
+                It&apos;s important to find people in your local community who think outside the
+                cage, just like you do. Attend a meet-up, or host your own.
+              </p>
+              <p className="page-buttons page-buttons--center">
+                <ButtonLink href="#upcoming">See upcoming meet-ups</ButtonLink>
+                <ButtonLink href="#host-your-own" variant="ghost">
+                  Host your own →
+                </ButtonLink>
+              </p>
             </div>
-            <figure className="meetups-hero__art">
-              <img
-                className="meetups-hero__canary"
-                src={asset("images/meetups-canary.png")}
-                alt=""
-                aria-hidden="true"
-                width={596}
-                height={600}
-              />
-              <img
-                className="meetups-hero__canary meetups-hero__canary--blue"
-                src={asset("images/meetups-canary-blue.png")}
-                alt=""
-                aria-hidden="true"
-                width={590}
-                height={600}
-              />
-            </figure>
+            <img
+              className="meetups-hero__canary meetups-hero__canary--blue"
+              src={asset("images/meetups-canary-blue.png")}
+              alt=""
+              aria-hidden="true"
+              width={590}
+              height={600}
+            />
           </div>
         </div>
       </header>
