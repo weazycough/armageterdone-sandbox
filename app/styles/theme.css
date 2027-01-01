@@ -3683,7 +3683,8 @@ main:has(.episode-page) + .site-footer {
 }
 .roundtable-barons h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * 1.25);
+  overflow-wrap: anywhere;
   margin: 0 0 var(--space-2);
 }
 .roundtable-barons p {
