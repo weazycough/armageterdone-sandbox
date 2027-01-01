@@ -10003,14 +10003,87 @@ main#main .support-page > #skills.dispatch {
 .support-page #skills.section .support-currency .ep-wall__head {
   margin-bottom: var(--space-5);
 }
-.support-page #skills .support-currency__content > .page-buttons:last-child {
+.support-page #skills .support-currency > .page-buttons:last-child {
   margin-bottom: 0;
+}
+
+@media (min-width: 1200px) {
+  .support-page #skills .support-currency {
+    grid-template-columns: 11.5rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+  }
+  .support-page #skills .support-currency__bird {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: -3rem;
+  }
+  .support-page #skills .support-currency__content {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    container-type: inline-size;
+    container-name: support-currency-text;
+  }
+  .support-page #skills .support-currency .ep-wall__heading {
+    font-size: min(4rem, calc(100cqi / 11.15));
+    white-space: nowrap;
+  }
+  .support-page #skills.section .support-currency .ep-wall__head {
+    margin-bottom: 1rem;
+  }
+  .support-page #skills .support-currency__content > .dispatch__text {
+    margin-bottom: 0;
+  }
+  .support-page #skills .support-currency > .page-buttons {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: center;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+  }
+  .support-page #skills .support-currency > .page-buttons a {
+    width: 100%;
+    min-width: 0;
+    font-size: 1rem !important;
+    letter-spacing: 0.06em !important;
+    padding-inline: 1rem !important;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
   .support-page #skills .support-currency {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.25rem 1.5rem;
+    align-items: center;
+  }
+  .support-page #skills .support-currency__bird {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .support-page #skills .support-currency__content {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .support-page #skills .support-currency__content > .dispatch__text {
+    margin-bottom: 0;
+  }
+  .support-page #skills .support-currency > .page-buttons {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+  }
+  .support-page #skills .support-currency > .page-buttons a {
+    width: 100%;
+    min-width: 0;
   }
 }
 
@@ -10057,7 +10130,7 @@ main#main .support-page > #skills.dispatch {
     margin-top: var(--space-4);
     margin-bottom: var(--space-4);
   }
-  .support-page #skills .support-currency__content > .page-buttons {
+  .support-page #skills .support-currency > .page-buttons {
     grid-column: 1 / -1;
     grid-row: 4;
   }
@@ -10067,5 +10140,29 @@ main#main .support-page > #skills.dispatch {
   .support-page #skills .support-currency {
     grid-template-columns: 5rem minmax(0, 1fr);
     column-gap: 0.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .support-page #skills .support-currency > .page-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    width: 100%;
+    margin: 0;
+  }
+  .support-page #skills .support-currency > .page-buttons a {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .support-page #skills .support-currency > .page-buttons a {
+    font-size: 1rem !important;
+    letter-spacing: 0.06em !important;
+    padding-inline: 0.75rem !important;
   }
 }

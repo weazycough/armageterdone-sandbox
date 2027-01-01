@@ -461,19 +461,19 @@ export default function Support(): React.ReactNode {
               producers. Want to help out the show in ways that money can&apos;t buy (clip editing,
               art, transcripts, translation, code, design)? Reach out and tell us what you&apos;ve got.
             </p>
-            <Buttons>
-              <ButtonLink
-                href="https://docs.google.com/forms/d/e/1FAIpQLSfZ-Jv4t0zAmcWmeENve2V8i9FpmTTqG2CSuKd3SrkpdzQUiQ/viewform?usp=sf_link"
-                newTab
-                className="mission-hero__give"
-              >
-                Volunteer your skills →
-              </ButtonLink>
-              <ButtonLink href="/artsubmission/" variant="ghost">
-                Submit producer art
-              </ButtonLink>
-            </Buttons>
           </div>
+          <Buttons>
+            <ButtonLink
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfZ-Jv4t0zAmcWmeENve2V8i9FpmTTqG2CSuKd3SrkpdzQUiQ/viewform?usp=sf_link"
+              newTab
+              className="mission-hero__give"
+            >
+              Volunteer your skills →
+            </ButtonLink>
+            <ButtonLink href="/artsubmission/" variant="ghost">
+              Submit producer art
+            </ButtonLink>
+          </Buttons>
         </div>
       </Section>
 
