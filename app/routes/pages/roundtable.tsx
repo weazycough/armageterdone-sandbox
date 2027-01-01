@@ -79,7 +79,6 @@ export default function Roundtable(): React.ReactNode {
           <div className="roundtable-decree">
             <div className="roundtable-decree__backdrop" aria-hidden="true">
               <MissionHeroFloor />
-              <span className="roundtable-decree__scan" />
             </div>
             <span className="shows-network__label roundtable-decree__label">EDICT // ROUNDTABLE</span>
             <blockquote className="roundtable-decree__text">
