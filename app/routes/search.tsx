@@ -7,6 +7,7 @@ import type * as React from "react";
 import { Link, useSearchParams } from "react-router";
 import { NewsletterDispatch } from "../components/newsletter-dispatch";
 import { PagerButton } from "../components/pagination";
+import { MissionHeroFloor } from "../components/mission-hero-floor";
 import { V4vBand } from "../components/v4v-band";
 import { ButtonLink } from "../components/page-parts";
 import { buttonVariants } from "../components/ui/button";
@@ -169,6 +170,7 @@ export default function SearchPage(): React.ReactNode {
   return (
     <article className="page search-page">
       <header className="search-hero page-intro hero-top-glow">
+        <MissionHeroFloor />
         <div className="container">
           <div className="page-intro__inner" style={{ maxWidth: "52rem", margin: "0 auto" }}>
             <span className="eyebrow">Archive</span>
