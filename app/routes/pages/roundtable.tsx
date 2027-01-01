@@ -4,7 +4,8 @@
 import type * as React from "react";
 import { SupportRow } from "../../components/support-row";
 import { CcWordmark } from "../../components/cc-wordmark";
-import { ButtonLink, Buttons, Section } from "../../components/page-parts";
+import { BracketFrame, ButtonLink, Buttons, Section } from "../../components/page-parts";
+import { MissionHeroFloor } from "../../components/mission-hero-floor";
 import { asset } from "../../lib/asset";
 import { pageTitle } from "../../lib/meta";
 import { BARONS, KNIGHTS } from "../../lib/roundtable";
@@ -75,45 +76,24 @@ export default function Roundtable(): React.ReactNode {
               doing on earth, CCNT wouldn&apos;t be possible.
             </p>
           </header>
-          <div className="roundtable-decree">
-            {["tl", "tr", "bl", "br"].map((corner) => (
-              <svg
-                key={corner}
-                className={`roundtable-decree__corner roundtable-decree__corner--${corner}`}
-                viewBox="0 0 40 40"
-                width="40"
-                height="40"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M3 30V11C3 6.6 6.6 3 11 3h19" />
-                <path d="M8 24v-9c0-3.9 3.1-7 7-7h9" />
-                <path d="M8 24c5 0 7-3 5-5-2-2-4 1-2 2M24 8c0 5-3 7-5 5-2-2 1-4 2-2" />
-                <path d="m15 11 3 3-3 3-3-3 3-3Z" fill="currentColor" stroke="none" />
-              </svg>
-            ))}
-            <div className="roundtable-decree__amount">
-              <span className="roundtable-decree__number">$1,000</span>
-              <span className="roundtable-decree__label">Cumulative support</span>
+          <BracketFrame className="roundtable-decree">
+            <div className="roundtable-decree__backdrop" aria-hidden="true">
+              <MissionHeroFloor />
             </div>
-              <blockquote className="roundtable-decree__text">
-                <p>
-                  Therefore, let it be known that{" "}
-                  <strong>
-                    any Canary Cry Producer who supports the show in the amount of $1000 or more
-                  </strong>{" "}
-                  (either in a single gift, or the cumulative sum over many years){" "}
-                  <strong>shall be granted the esteemed title of Knight or Dame</strong> of the Canary
-                  Cry Roundtable. Upon them shall be bestowed the rights, privileges, respect, and
-                  gratitude they have shown themselves worthy of.
-                </p>
-              </blockquote>
-          </div>
+            <span className="shows-network__label roundtable-decree__label">EDICT // ROUNDTABLE</span>
+            <blockquote className="roundtable-decree__text">
+              <p>
+                Therefore, let it be known that{" "}
+                <strong>
+                  any Canary Cry Producer who supports the show in the amount of $1000 or more
+                </strong>{" "}
+                (either in a single gift, or the cumulative sum over many years){" "}
+                <strong>shall be granted the esteemed title of Knight or Dame</strong> of the Canary
+                Cry Roundtable. Upon them shall be bestowed the rights, privileges, respect, and
+                gratitude they have shown themselves worthy of.
+              </p>
+            </blockquote>
+          </BracketFrame>
           <div className="roundtable-take-seat__cta">
             <h3>Begin your journey, today</h3>
             <p>
