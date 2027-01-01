@@ -1643,66 +1643,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
 .episode-notes .prose li {
   margin-bottom: var(--space-2);
 }
-/* Full-width V4V band that meets the footer with no gap. */
-.episode-v4v {
-  background: var(--bg-surface);
-  padding: var(--space-7) 0;
-  border-top: 1px solid var(--line);
-}
-.episode-v4v__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-5);
-}
-.episode-v4v__brand {
-  margin: 0;
-  color: var(--brand-mark);
-  line-height: 0;
-  flex: 0 0 auto;
-}
-.episode-v4v__mark {
-  display: block;
-  width: 13.5rem;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 111.48 / 54.02;
-}
-.episode-v4v__copy {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.episode-v4v__copy h2 {
-  margin: 0 0 var(--space-3);
-}
-.episode-v4v__copy p {
-  margin: 0;
-  max-width: 36rem;
-  color: var(--fg-secondary);
-}
-.episode-v4v__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  width: 100%;
-}
-.episode-v4v__actions .mission-hero__give,
-.episode-v4v__actions .mission-hero__patreon {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-}
 @media (min-width: 768px) {
-  .episode-v4v__inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-  }
-  .episode-v4v__actions {
-    flex: 0 0 11rem;
-    width: 11rem;
-  }
   .episode-hero__art,
   .episode-player {
     width: min(100%, 26rem);
@@ -1717,13 +1658,6 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
   }
   .episode-pager .pagination__btn {
     flex: 1 1 auto;
-  }
-  .episode-v4v__actions {
-    width: 100%;
-  }
-  .episode-v4v__actions .mission-hero__give,
-  .episode-v4v__actions .mission-hero__patreon {
-    width: 100%;
   }
 }
 main:has(.episode-page) + .site-footer {
@@ -9289,7 +9223,7 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
 /* Phones: tighter, consistent spacing between content sections.
    Hero artwork that overlaps the following section keeps its clearance. */
 @media (max-width: 767px) {
-  main#main :is(.section, .episode-notes, .episode-v4v),
+  main#main :is(.section, .episode-notes),
   main#main .mission-hero--v4v .mission-hero__v4v,
   main#main .dispatch:not(.section) > .dispatch__inner {
     padding-top: 2.5rem;

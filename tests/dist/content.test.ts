@@ -47,13 +47,18 @@ describe("pages", () => {
     );
   });
 
-  it("puts the compact V4V monogram in the Become a producer band", () => {
-    const html = read(`episodes/${episodes[0]!.slug}/index.html`);
-    expect(html).toContain("Become a producer");
-    expect(html).toContain("episode-v4v__mark");
-    expect(html).toContain('aria-label="Value for Value"');
-    expect(html).toContain('viewBox="0 0 111.48 54.02"');
-    expect(html).not.toContain('viewBox="0 0 462.32 56.09"');
+  it("uses the Shows page V4V band on every episode page", () => {
+    const showsBand = read("shows/index.html").match(
+      /<section class="shows-v4v"[\s\S]*?<\/section>/,
+    )?.[0];
+    expect(showsBand).toBeDefined();
+    expect(showsBand).toContain("shows-v4v__wordmark");
+    expect(showsBand).toContain('aria-label="Value for Value"');
+    const missing = episodes.filter((e) => {
+      const html = read(`episodes/${e.slug}/index.html`);
+      return !showsBand || !html.includes(showsBand) || html.includes('class="episode-v4v');
+    });
+    expect(missing.map((e) => e.slug)).toEqual([]);
   });
 
   it("has every page extracted from Ghost", () => {
