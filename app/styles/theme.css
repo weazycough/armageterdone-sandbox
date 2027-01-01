@@ -1615,10 +1615,7 @@ main#main:not(:has(.mission-hero, .hero-top-glow, .meetups-hero, .product-page .
 }
 .episode-notes .prose a {
   color: var(--accent-on-bg);
-  border-bottom: 1px solid currentColor;
-}
-.episode-notes .prose a:hover {
-  color: var(--accent-2);
+  border-bottom: 0;
 }
 .episode-notes .prose hr {
   border: 0;
@@ -9739,4 +9736,147 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
 /* Long source URLs must wrap on narrow screens. */
 .episode-notes .prose a {
   overflow-wrap: anywhere;
+}
+
+/* Episode content links: underlines appear only for pointer or keyboard focus.
+   Button-style links retain their own styles. */
+.episode-page
+  a[href]:not(
+    .episode-pager *,
+    .pagination__btn,
+    .btn,
+    [data-slot="button"],
+    .inline-flex,
+    [role="button"],
+    .producer-tier
+  ) {
+  text-decoration-line: none;
+  border-bottom-style: none;
+}
+.episode-page .episode-notes .prose a[href],
+.episode-page .episode-notes .prose a[href]:hover,
+.episode-page .episode-notes .prose a[href]:focus-visible {
+  color: var(--accent-on-bg);
+}
+.episode-page .episode-notes .prose a[href] *,
+.episode-page .episode-notes .prose a[href] {
+  color: var(--accent-on-bg);
+  text-decoration-line: none;
+}
+.episode-page
+  a[href]:not(
+    .episode-pager *,
+    .pagination__btn,
+    .btn,
+    [data-slot="button"],
+    .inline-flex,
+    [role="button"],
+    .producer-tier
+  ):is(:hover, :focus-visible),
+.episode-page .episode-notes .prose a[href]:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.episode-page .episode-notes .prose a[href]:focus-visible {
+  outline: 2px solid var(--accent-on-bg);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.episode-notes .prose .episode-notes__tagline {
+  margin: 0 0 1.25rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 2px solid var(--line);
+  color: var(--fg-primary);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.episode-notes .prose .episode-notes__heading {
+  margin: 1.15rem 0 0.45rem;
+  color: var(--fg-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.episode-notes .prose :first-child.episode-notes__heading {
+  margin-top: 0.15rem;
+}
+.episode-notes
+  .prose
+  :is(
+    .episode-notes__links,
+    .episode-notes__credits,
+    .episode-notes__timeline,
+    .episode-notes__list
+  ) {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.25rem;
+  list-style: disc;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.episode-notes
+  .prose
+  :is(
+    .episode-notes__links,
+    .episode-notes__credits,
+    .episode-notes__timeline,
+    .episode-notes__list
+  )
+  > li {
+  margin: 0;
+  padding: 0.3rem 0;
+}
+.episode-notes .prose .episode-notes__credits {
+  list-style-type: circle;
+}
+.episode-notes .episode-notes__link-label {
+  color: var(--fg-primary);
+}
+.episode-notes .episode-notes__link-label::after {
+  content: " —";
+}
+.episode-notes .episode-notes__link-note {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--fg-secondary, var(--fg-primary));
+  font-size: 0.9em;
+}
+.episode-notes .prose .episode-notes__timeline {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.episode-notes .prose .episode-notes__timeline > .episode-notes__timestamp {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.episode-notes .prose .episode-notes__timeline > .episode-notes__timestamp:first-child {
+  border-top: 0;
+}
+.episode-notes .episode-notes__time {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary, var(--fg-primary));
+  font-weight: 500;
+}
+.episode-notes .prose .episode-notes__timeline > .episode-notes__detail {
+  grid-column: 2;
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .episode-notes .prose .episode-notes__timeline {
+    grid-template-columns: minmax(4.5rem, 7rem) minmax(0, 1fr);
+    column-gap: 0.65rem;
+  }
+  .episode-notes .episode-notes__section-body {
+    padding-inline: 0.85rem;
+  }
 }

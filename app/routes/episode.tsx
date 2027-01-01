@@ -17,7 +17,7 @@ import { formatCardDate, isoDay } from "../lib/dates";
 import { formatDuration } from "../lib/duration";
 import { episodePath, tagPath } from "../lib/paths";
 import { cleanShowNotes } from "../lib/show-notes";
-import { groupShowNotes } from "../lib/show-note-sections";
+import { organizeShowNotes } from "../lib/organize-show-notes";
 import { findShow, showOf } from "../lib/shows";
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -51,7 +51,7 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
   const { episode, show, newer, older, youtubeId, youtubeHref, rumbleHref } = loaderData;
   const art = episode.artUrl ?? asset("images/cc-logo.webp");
   const notes = cleanShowNotes(episode.notesHtml);
-  const groupedNotes = groupShowNotes(notes);
+  const groupedNotes = organizeShowNotes(notes, episode.title);
   return (
     <div className="episode-page">
       <article>
