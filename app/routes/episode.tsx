@@ -154,7 +154,7 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
           </div>
         )}
         <div className="episode-sms">
-          <HomeSmsLine />
+          <HomeSmsLine compact />
         </div>
       </article>
       <ShowsV4v />

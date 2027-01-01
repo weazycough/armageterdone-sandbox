@@ -68,7 +68,7 @@ export default function Tag({ loaderData }: Route.ComponentProps): React.ReactNo
           <Pagination page={page} pages={pages} pathFor={(n) => tagPath(show.slug, n)} />
         </div>
         <div className="show-episodes__sms">
-          <HomeSmsLine />
+          <HomeSmsLine compact />
         </div>
       </section>
     </>

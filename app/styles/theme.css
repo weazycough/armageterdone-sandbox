@@ -1658,17 +1658,17 @@ main#main .episode-page .pagination.episode-pager .pagination__btn {
   }
 }
 
-/* SMS line at the bottom of episode and show sections, spaced like the home page. */
+/* Compact SMS line at the bottom of episode and show sections: 62.5% of the home size. */
 main#main .episode-page .episode-notes {
   padding-bottom: 0;
 }
 .episode-sms,
 .show-episodes__sms {
-  padding-top: 5.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 3.4375rem;
+  padding-bottom: 1.5625rem;
 }
 .episode-hero + .episode-sms {
-  padding-top: 3.5rem;
+  padding-top: 1.4375rem;
 }
 main#main .show-episodes {
   padding-bottom: 0;
@@ -1679,16 +1679,18 @@ main#main .show-episodes > .container > .pagination {
 @media (max-width: 767px) {
   .episode-sms,
   .show-episodes__sms {
-    padding-top: 2.75rem;
-    padding-bottom: 1.5rem;
+    padding-top: 1.71875rem;
+    padding-bottom: 0.9375rem;
   }
   .episode-hero + .episode-sms {
-    padding-top: 0.75rem;
+    padding-top: 0;
+    margin-top: -0.28125rem;
   }
 }
 @media (max-width: 599px) {
   .episode-hero + .episode-sms {
-    padding-top: 1.25rem;
+    padding-top: 0.21875rem;
+    margin-top: 0;
   }
 }
 
@@ -6006,6 +6008,20 @@ h2 {
     padding-bottom: 1.5rem;
   }
 }
+
+
+.home-sms--compact {
+  padding-bottom: calc(0.85rem * 0.625);
+}
+.home-sms--compact .home-sms__text {
+  font-size: calc(clamp(1.2rem, 2.4vw, 2.15rem) * 0.625);
+}
+@media (max-width: 767px) {
+  .home-sms--compact .home-sms__text {
+    font-size: calc(clamp(1.35rem, 6.2vw, 1.85rem) * 0.625);
+  }
+}
+
 
 /* Home: smaller View all; V4V buttons match Latest Episode, centered. */
 @media (max-width: 767px) {
