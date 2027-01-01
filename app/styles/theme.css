@@ -9948,3 +9948,22 @@ main#main .roundtable-page .roundtable-tier-head--centered h2 {
     display: none !important;
   }
 }
+
+/* Search filters: compact, balanced space around the filter section. */
+main#main .search-page > .section:has(> .search-page__body) {
+  padding-top: var(--space-5);
+}
+main#main .search-page > .section:has(> .search-page__body > .search-page__controls:last-child) {
+  padding-bottom: var(--space-5);
+}
+main#main .search-page .search-page__body > .search-page__controls:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  main#main .search-page > .section:has(> .search-page__body) {
+    padding-top: var(--space-4);
+  }
+  main#main .search-page > .section:has(> .search-page__body > .search-page__controls:last-child) {
+    padding-bottom: var(--space-4);
+  }
+}
