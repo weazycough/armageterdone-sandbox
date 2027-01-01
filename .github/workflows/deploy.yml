@@ -39,11 +39,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # prepare-content fetches episode feeds (needed to prune duplicates),
-      # then updates episode YouTube mappings. With YOUTUBE_API_KEY it uses the
-      # Data API; otherwise it falls back to the public RSS feeds.
+      # then runs the RSS update. The script itself is fail-soft on feed errors.
       - run: node scripts/prepare-content.ts
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flts-search

@@ -27,6 +27,7 @@ export interface AuditVideo {
   description?: string;
   published: string;
   durationSeconds: number | null;
+  url?: string;
   channel: YoutubeSource | "tube-clips" | "flts-resurrection";
 }
 
@@ -48,7 +49,8 @@ const CLIP_CHANNEL = "tube-clips";
 export function isClipLike(video: AuditVideo): boolean {
   if (video.channel === CLIP_CHANNEL) return true;
   const title = video.title || "";
-  if (/#shorts\b/i.test(title)) return true;
+  if (video.url && /(?:youtube\.com|youtu\.be)\/shorts(?:\/|$)/i.test(video.url)) return true;
+  if (/#shorts?\b|\bshorts\b/i.test(title)) return true;
   if (/\b(clip|trailer|teaser)\b/i.test(title) && (video.durationSeconds ?? 0) < 20 * 60) return true;
   if (video.durationSeconds !== null && video.durationSeconds > 0 && video.durationSeconds <= 90) return true;
   return false;
@@ -111,6 +113,11 @@ interface Scored {
   rank: number[];
 }
 
+/** RSS usually omits duration; an unknown duration must not count as a short video. */
+function reachesDuration(video: AuditVideo, seconds: number): boolean {
+  return video.durationSeconds === null || video.durationSeconds >= seconds;
+}
+
 function scorePair(ep: AuditEpisode, video: AuditVideo): Scored | null {
   if (isClipLike(video)) return null;
   if (officialSource(video.channel) === null) return null;
@@ -140,10 +147,10 @@ function scorePair(ep: AuditEpisode, video: AuditVideo): Scored | null {
   let confidence: "confident" | "ambiguous" = "confident";
   let reason = "";
 
-  if (linked && saysEpisode && !saysImpromptu && (video.durationSeconds ?? 0) >= 20 * 60) {
+  if (linked && saysEpisode && !saysImpromptu && reachesDuration(video, 20 * 60)) {
     method = "description-link";
     reason = "video description links this episode and says it is the episode audio";
-  } else if (saysEpisode && days !== null && days <= 2 && (video.durationSeconds ?? 0) >= 20 * 60 && (video.durationSeconds ?? 0) <= 50 * 60) {
+  } else if (saysEpisode && days !== null && days <= 2 && reachesDuration(video, 20 * 60) && (video.durationSeconds === null || video.durationSeconds <= 50 * 60)) {
     method = "description-episode";
     reason = "description says this is a Canary Cry News Talk episode and the date matches";
   } else if (numberHit && (near || strongTitle || headMatch) && !conflictingNumber) {
@@ -158,13 +165,13 @@ function scorePair(ep: AuditEpisode, video: AuditVideo): Scored | null {
   } else if (strongTitle && week) {
     method = "title-date";
     reason = "titles are similar and dates are within about a week";
-  } else if (guestHit >= 2 && days !== null && days <= 3 && (video.durationSeconds ?? 0) >= 30 * 60 && /episode of canary cry radio/i.test(desc)) {
+  } else if (guestHit >= 2 && days !== null && days <= 3 && reachesDuration(video, 30 * 60) && /episode of canary cry radio/i.test(desc)) {
     method = "guest-description";
     reason = "description names the guest and says it is the radio episode";
   } else if (strongTitle && near) {
     method = "title-date";
     reason = "titles are similar and dates are close";
-  } else if ((exactish || headMatch) && days !== null && days <= 21 && (video.durationSeconds ?? 0) >= 20 * 60) {
+  } else if ((exactish || headMatch) && days !== null && days <= 21 && reachesDuration(video, 20 * 60)) {
     method = "title-date";
     confidence = "ambiguous";
     reason = "titles match but the upload is more than 12 days from the episode";
