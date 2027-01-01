@@ -8274,6 +8274,16 @@ h2 {
   }
   .support-mission__actions { flex-wrap: wrap; }
 }
+/* Support hero on phones: slightly smaller buttons, with at least a 40px tap target. */
+@media (max-width: 767px) {
+  .support-page .support-mission .support-mission__actions .mission-hero__give,
+  .support-page .support-mission .support-mission__actions .mission-hero__patreon {
+    font-size: 0.88rem !important;
+    padding: calc((0.7rem - 1px) * 0.88) calc((1.6rem - 1px) * 0.88) !important;
+    min-height: 40px;
+  }
+}
+
 /* Very narrow phones: let the longer volunteer label wrap within the band. */
 @media (max-width: 359px) {
   .support-page #skills .page-buttons a {
