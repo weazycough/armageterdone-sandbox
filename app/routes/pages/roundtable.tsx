@@ -129,11 +129,11 @@ export default function Roundtable(): React.ReactNode {
             </li>
           ))}
         </ol>
+        <span className="art-ribbon__rule" aria-hidden="true" />
       </Section>
 
-      <Section alt className="roundtable-barons-section">
+      <Section alt>
         <header className="roundtable-tier-head roundtable-tier-head--centered">
-          <span className="art-ribbon__rule" aria-hidden="true" />
           <span className="eyebrow">Those whose support has crossed an even further threshold</span>
           <h2 className="ep-wall__heading--no-rule">Barons and Baronesses</h2>
         </header>

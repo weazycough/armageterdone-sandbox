@@ -9365,7 +9365,7 @@ main#main :is(.about-hero, .artsub-hero, .roundtable-hero, .episode-hero, .post-
     padding-bottom: 1rem !important;
   }
   /* Move the leading art wall content up without changing its title styling. */
-  main#main :is(.art-ribbon, .roundtable-barons-section) .art-ribbon__rule {
+  main#main .art-ribbon .art-ribbon__rule {
     margin-top: 0.5rem;
   }
   main#main .art-ribbon:has(+ .dispatch:not(.dispatch--search)) {
@@ -9651,12 +9651,17 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
   }
 }
 
-/* Start the Barons section with the same rule position as the Home Art Wall. */
-main#main .roundtable-page .roundtable-barons-section {
-  padding-top: 0;
+/* Knights and Dames ends with the Art Wall rule, mirrored to the bottom edge. */
+main#main .roundtable-page #knights > .container > .art-ribbon__rule {
+  margin: 1.25rem 0 0;
 }
-main#main .roundtable-page .roundtable-barons-section .roundtable-tier-head--centered {
-  padding-top: 0;
+main#main .roundtable-page #knights {
+  padding-bottom: 1.5rem;
+}
+@media (max-width: 767px) {
+  main#main .roundtable-page #knights {
+    padding-bottom: 0.5rem;
+  }
 }
 
 /* Center the Barons and Baronesses eyebrow at every width. */
