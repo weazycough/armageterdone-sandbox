@@ -383,6 +383,44 @@ export default function Support(): React.ReactNode {
         </Tiers>
       </Section>
 
+      <Section id="skills" className="dispatch">
+        <div className="support-currency">
+          <img
+            className="support-currency__bird"
+            src={asset("images/support-currency-cage.svg")}
+            alt=""
+            aria-hidden="true"
+            width={435}
+            height={360}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="support-currency__content">
+            <span className="dispatch__eyebrow">Skills, talents, time</span>
+            <div className="ep-wall__head">
+              <h2 className="ep-wall__heading ep-wall__heading--no-rule">Money isn&apos;t the only currency</h2>
+            </div>
+            <p className="dispatch__text" style={{ maxWidth: "44rem" }}>
+              Canary Cry News Talk grows and thrives thanks to the participation and skills of
+              producers. Want to help out the show in ways that money can&apos;t buy (clip editing,
+              art, transcripts, translation, code, design)? Reach out and tell us what you&apos;ve got.
+            </p>
+          </div>
+          <Buttons>
+            <ButtonLink
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfZ-Jv4t0zAmcWmeENve2V8i9FpmTTqG2CSuKd3SrkpdzQUiQ/viewform?usp=sf_link"
+              newTab
+              className="mission-hero__give"
+            >
+              Volunteer your skills →
+            </ButtonLink>
+            <ButtonLink href="/artsubmission/" variant="ghost">
+              Submit producer art
+            </ButtonLink>
+          </Buttons>
+        </div>
+      </Section>
+
       <Section id="other-ways" className="support-other-ways">
         <WallHead title="Other Ways to Produce" />
         <div className="other-paths">
@@ -436,44 +474,6 @@ export default function Support(): React.ReactNode {
               Checks to &quot;Gonzo Shimura&quot;. New mailing address coming.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section id="skills" className="dispatch">
-        <div className="support-currency">
-          <img
-            className="support-currency__bird"
-            src={asset("images/support-currency-cage.svg")}
-            alt=""
-            aria-hidden="true"
-            width={435}
-            height={360}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="support-currency__content">
-            <span className="dispatch__eyebrow">Skills, talents, time</span>
-            <div className="ep-wall__head">
-              <h2 className="ep-wall__heading ep-wall__heading--no-rule">Money isn&apos;t the only currency</h2>
-            </div>
-            <p className="dispatch__text" style={{ maxWidth: "44rem" }}>
-              Canary Cry News Talk grows and thrives thanks to the participation and skills of
-              producers. Want to help out the show in ways that money can&apos;t buy (clip editing,
-              art, transcripts, translation, code, design)? Reach out and tell us what you&apos;ve got.
-            </p>
-          </div>
-          <Buttons>
-            <ButtonLink
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfZ-Jv4t0zAmcWmeENve2V8i9FpmTTqG2CSuKd3SrkpdzQUiQ/viewform?usp=sf_link"
-              newTab
-              className="mission-hero__give"
-            >
-              Volunteer your skills →
-            </ButtonLink>
-            <ButtonLink href="/artsubmission/" variant="ghost">
-              Submit producer art
-            </ButtonLink>
-          </Buttons>
         </div>
       </Section>
 
