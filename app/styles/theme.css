@@ -1604,19 +1604,23 @@ main#main .episode-page .pagination.episode-pager .pagination__btn {
   align-self: center;
 }
 @media (min-width: 768px) {
+  .episode-hero .episode-video,
+  .episode-hero .episode-player {
+    width: min(86.2%, 60rem);
+  }
+  .pagination.episode-pager.episode-hero__watch {
+    --episode-pill-gap: clamp(2.5rem, calc(6.25vw - 0.5rem), 3rem);
+  }
   .pagination.episode-pager.episode-hero__watch > .newer-posts {
-    margin-right: calc(3rem - 0.65rem);
+    margin-right: calc(var(--episode-pill-gap) - 0.65rem);
   }
   .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) + .older-posts {
-    margin-left: calc(3rem - 0.65rem);
+    margin-left: calc(var(--episode-pill-gap) - 0.65rem);
   }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
-  .pagination.episode-pager.episode-hero__watch > .newer-posts {
-    margin-right: calc(2rem - 0.65rem);
-  }
-  .pagination.episode-pager.episode-hero__watch > a:not(.pagination__btn) + .older-posts {
-    margin-left: calc(2rem - 0.65rem);
+@media (min-width: 1024px) {
+  .pagination.episode-pager.episode-hero__watch {
+    --episode-pill-gap: 4.5rem;
   }
 }
 @media (max-width: 767px) {
