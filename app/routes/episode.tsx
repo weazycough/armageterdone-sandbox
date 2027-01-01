@@ -93,7 +93,7 @@ export default function Episode({ loaderData }: Route.ComponentProps): React.Rea
             {(youtubeHref !== null || rumbleHref !== null) && (
               <div className="episode-hero__watch">
                 {youtubeHref !== null && (
-                  <ButtonLink href={youtubeHref} newTab>
+                  <ButtonLink href={youtubeHref} variant="blue" newTab>
                     Watch on YouTube
                   </ButtonLink>
                 )}

@@ -184,7 +184,7 @@ export function ButtonLink({
   children,
 }: {
   href: string;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "blue";
   newTab?: boolean;
   className?: string;
   children: React.ReactNode;
