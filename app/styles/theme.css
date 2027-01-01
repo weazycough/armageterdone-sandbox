@@ -9526,3 +9526,24 @@ main#main .home-recent .ep-wall__feature .ep-wall__ftitle {
     margin-inline: auto 0;
   }
 }
+
+/* Center the Barons and Baronesses eyebrow at every width. */
+main#main .roundtable-page .roundtable-tier-head--centered > .eyebrow {
+  width: 100%;
+  max-width: 100%;
+  justify-self: center;
+  justify-content: center;
+  text-align: center;
+  text-wrap: balance;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* With no description, bring the Barons list closer to the title underline. */
+main#main .roundtable-page .roundtable-tier-head--centered {
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+main#main .roundtable-page .roundtable-tier-head--centered h2 {
+  margin-bottom: 0;
+}

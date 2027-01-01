@@ -137,9 +137,8 @@ export default function Roundtable(): React.ReactNode {
 
       <Section alt>
         <header className="roundtable-tier-head roundtable-tier-head--centered">
-          <span className="eyebrow">A higher tier still</span>
+          <span className="eyebrow">Those whose support has crossed an even further threshold</span>
           <h2>Barons and Baronesses</h2>
-          <p className="muted">Those whose support has crossed an even further threshold.</p>
         </header>
         <ul className="roundtable-barons">
           {BARONS.map((b) => (
