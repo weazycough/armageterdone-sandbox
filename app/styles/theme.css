@@ -9192,20 +9192,23 @@ main#main .product-page .section:has(> .container > .tshirt-gallery) + .section 
 /* Support: the one-year Knighthood and Executive Producer cards use the light blue glow from the
    Roundtable and Supply Drop closing boxes. Keep their borders and blur radius. */
 #monthly .producer-tier--highlight,
-#executive .producer-tier--highlight {
+#executive .producer-tier--highlight,
+.producer-card-glow {
   box-shadow: 0 0 32px rgba(var(--knight-glow), var(--knight-glow-a));
   /* Blue reads darker than yellow; 0.6 matches the Roundtable glow. */
   --knight-glow-a: 0.6;
   --knight-glow: 58, 106, 212; /* --shield-2 */
 }
 :root[data-theme="light"] #monthly .producer-tier--highlight,
-:root[data-theme="light"] #executive .producer-tier--highlight {
+:root[data-theme="light"] #executive .producer-tier--highlight,
+:root[data-theme="light"] .producer-card-glow {
   --knight-glow: 30, 74, 173;
     --knight-glow-a: 0.38;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) #monthly .producer-tier--highlight,
-  :root:not([data-theme]) #executive .producer-tier--highlight {
+  :root:not([data-theme]) #executive .producer-tier--highlight,
+  :root:not([data-theme]) .producer-card-glow {
     --knight-glow: 30, 74, 173;
     --knight-glow-a: 0.38;
   }

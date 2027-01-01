@@ -115,10 +115,13 @@ const PAST: Meetup[] = [
   },
 ];
 
-function MeetupCard({ m }: { m: Meetup }): React.ReactNode {
+function MeetupCard({ m, glow = false }: { m: Meetup; glow?: boolean }): React.ReactNode {
   return (
     <article
-      className={m.kind === undefined ? "meetup-card" : `meetup-card meetup-card--${m.kind}`}
+      className={
+        (m.kind === undefined ? "meetup-card" : `meetup-card meetup-card--${m.kind}`) +
+        (glow ? " producer-card-glow" : "")
+      }
     >
       <div
         className={
@@ -212,8 +215,8 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
           <span className="muted">{loaderData.month}</span>
         </div>
         <div className="meetup-grid">
-          {UPCOMING.map((m) => (
-            <MeetupCard m={m} key={m.place} />
+          {UPCOMING.map((m, index) => (
+            <MeetupCard m={m} glow={index === 0} key={m.place} />
           ))}
         </div>
       </Section>
