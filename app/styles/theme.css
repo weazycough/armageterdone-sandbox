@@ -6093,6 +6093,21 @@ h2 {
 }
 
 
+/* Phones: compact SMS line in two rows.
+   TEXT THE WORD CANARY / TO 877-740-3226 FOR LIVE SHOW UPDATES */
+@media (max-width: 767px) {
+  :is(.episode-sms, .show-episodes__sms) .home-sms--compact .home-sms__text {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  :is(.episode-sms, .show-episodes__sms) .home-sms--compact .home-sms__group {
+    flex: 0 0 auto;
+  }
+  :is(.episode-sms, .show-episodes__sms) .home-sms--compact .home-sms__group:first-child {
+    flex-basis: 100%;
+  }
+}
+
 /* Home: smaller View all; V4V buttons match Latest Episode, centered. */
 @media (max-width: 767px) {
   .home-recent .ep-wall__action a { font-size: 0.95rem !important; }
