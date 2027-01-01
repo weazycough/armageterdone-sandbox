@@ -3529,6 +3529,10 @@ main:has(.episode-page) + .site-footer {
 .roundtable-hero__art img {
   width: 100%;
   height: auto;
+  /* Crop the light rows baked into the 350x500 artwork: 2 at top, 4 at bottom. */
+  aspect-ratio: 350 / 494;
+  object-fit: cover;
+  object-position: 50% 33.3333%;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
   box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.5);
