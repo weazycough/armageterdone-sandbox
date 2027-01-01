@@ -3645,35 +3645,6 @@ main:has(.episode-page) + .site-footer {
 .roundtable-take-seat .roundtable-decree .roundtable-decree__text p strong:last-of-type {
   color: var(--accent-on-bg);
 }
-.roundtable-take-seat__cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 38rem;
-  margin-top: 2.5rem;
-  text-align: center;
-}
-.roundtable-page .roundtable-take-seat__cta h3 {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.roundtable-take-seat__cta p {
-  margin: 0 0 1.25rem;
-  color: var(--fg-secondary);
-  line-height: 1.6;
-}
-.roundtable-take-seat__cta > a {
-  align-self: center;
-  width: auto;
-  max-width: 100%;
-}
 @media (max-width: 767px) {
   .roundtable-decree {
     --decree-cut: 15px;
@@ -3689,9 +3660,6 @@ main:has(.episode-page) + .site-footer {
   }
   .roundtable-take-seat .roundtable-take-seat__intro {
     margin-top: 1.25rem;
-  }
-  .roundtable-take-seat__cta {
-    margin-top: 2rem;
   }
 }
 .roundtable-tier-head {
@@ -8340,7 +8308,6 @@ h2 {
 /* Roundtable: every button on the page gets the home hero buttons' rounded
    corners (0.6rem) instead of the default 2px button radius. */
 .roundtable-page .page-buttons a,
-.roundtable-page .roundtable-take-seat__cta a,
 .roundtable-page .support-row a {
   border-radius: 0.6rem !important;
 }

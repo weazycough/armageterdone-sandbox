@@ -94,14 +94,6 @@ export default function Roundtable(): React.ReactNode {
               </p>
             </blockquote>
           </div>
-          <div className="roundtable-take-seat__cta">
-            <h3>Begin your journey, today</h3>
-            <p>
-              The Roundtable accepts any contribution: Patreon, Stripe, PayPal, or Cage Rattler
-              Coffee club. All count toward the cumulative threshold.
-            </p>
-            <ButtonLink href="/support/">Produce the show!</ButtonLink>
-          </div>
         </div>
       </Section>
 
