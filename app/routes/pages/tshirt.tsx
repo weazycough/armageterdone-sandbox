@@ -163,6 +163,7 @@ export default function TShirt(): React.ReactNode {
 
       <Section alt>
         <SupportRow
+          closing
           eyebrow="Want to design a shirt?"
           heading="Submit producer art"
           actions={

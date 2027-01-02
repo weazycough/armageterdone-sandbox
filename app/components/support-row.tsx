@@ -15,6 +15,7 @@ export function SupportRow({
   actions,
   supportLabel = "Ways to produce the show",
   children,
+  closing = false,
 }: {
   eyebrow: string;
   heading: string;
@@ -22,9 +23,11 @@ export function SupportRow({
   /** Label of the default Support button (Roundtable uses "Ways to produce"). */
   supportLabel?: string;
   children: React.ReactNode;
+  /** Centered closing card with a large title and buttons below the text. */
+  closing?: boolean;
 }): React.ReactNode {
   return (
-    <div className="support-row">
+    <div className={cn("support-row", closing && "support-row--closing")}>
       <div>
         <span className="eyebrow">{eyebrow}</span>
         <h3>{heading}</h3>

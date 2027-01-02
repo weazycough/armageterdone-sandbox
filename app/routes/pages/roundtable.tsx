@@ -180,7 +180,7 @@ export default function Roundtable(): React.ReactNode {
       </Section>
 
       <Section alt>
-        <SupportRow eyebrow="Earn your seat" heading="The Roundtable is open" supportLabel="Ways to produce">
+        <SupportRow closing eyebrow="Earn your seat" heading="The Roundtable is open" supportLabel="Ways to produce">
           Any contribution counts: Patreon, Stripe, PayPal, Cage Rattler Coffee, art, time.
           Cumulative production over the years qualifies the same as a single gift.
         </SupportRow>

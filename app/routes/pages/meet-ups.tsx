@@ -270,6 +270,7 @@ export default function MeetUps({ loaderData }: Route.ComponentProps): React.Rea
 
       <Section alt>
         <SupportRow
+          closing
           eyebrow="Time, talent, treasure"
           heading="Showing up counts as producing"
           actions={

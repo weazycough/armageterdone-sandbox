@@ -8586,28 +8586,6 @@ h2 {
   border-radius: 0.6rem !important;
 }
 
-/* Roundtable: the closing
-   "The Roundtable is open" heading uses Jost 600 uppercase, matching the Shows
-   Other Projects and meet-up card titles. It may wrap to two balanced lines
-   in narrow boxes; the closing heading steps down on the smallest phones so
-   "THE ROUNDTABLE" never breaks into three lines. */
-.roundtable-page .support-row h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.roundtable-page .support-row h3 {
-  font-size: 1.75rem;
-}
-@media (max-width: 359px) {
-  .roundtable-page .support-row h3 {
-    font-size: 1.5rem;
-  }
-}
-
 /* ===== Roundtable hero rework (Weazy's request) =====
    Description removed; the Knighthood and Damehood text moves into the left
    column under the buttons; "Produce the show" turns blue and "See the
@@ -8878,35 +8856,6 @@ main#main .product-page .section:has(> .container > .tshirt-gallery) + .section 
   }
 }
 
-/* T-Shirt Council closing "Submit producer art" box (Weazy's request), scoped
-   away from Supply Drop, which shares .product-page.
-   1) Bigger title (Bebas Neue, same case): 24px -> 32px on desktop, 20px ->
-      about 26-28px on phones. */
-.product-page:has(.tshirt-gallery) .support-row h3 {
-  font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
-}
-/* 2) Phones: the custom "Other ways to produce the show" button lacks the
-      wrap-when-narrow classes of the default SupportRow button, so it ran past
-      the box (and past the screen at 320px). Stack the buttons full width and
-      let long labels wrap, keeping them inside the box. */
-@media (max-width: 767px) {
-  .product-page:has(.tshirt-gallery) .support-row > div:last-child {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  /* !important: the button's Tailwind whitespace-nowrap utility sits in a
-     later cascade layer and would otherwise win. */
-  .product-page:has(.tshirt-gallery) .support-row > div:last-child a {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    flex-shrink: 1;
-    white-space: normal !important;
-    text-align: center;
-    text-wrap: balance;
-  }
-}
-
 /* ===== Supply Drop page polish (Weazy's request) =====
    Supply Drop shares .product-page with the T-Shirt Council, so these rules
    hook onto its own hero image (images/supplydrop/...) to stay off that page. */
@@ -8924,25 +8873,6 @@ main#main .product-page .section:has(> .container > .tshirt-gallery) + .section 
   line-height: 1.2;
   letter-spacing: 0.015em;
   text-transform: uppercase;
-}
-/* Phones: the bottom "Subscribe to the Supply Drop" box ran past the screen
-   because "Other ways to produce the show" doesn't wrap. Stack the buttons
-   full width and let long labels wrap. !important: the button's Tailwind
-   whitespace-nowrap utility sits in a later cascade layer. */
-@media (max-width: 767px) {
-  .product-page:has(img[src*="images/supplydrop/"]) .support-row > div:last-child {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .product-page:has(img[src*="images/supplydrop/"]) .support-row > div:last-child a {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    flex-shrink: 1;
-    white-space: normal !important;
-    text-align: center;
-    text-wrap: balance;
-  }
 }
 /* Smallest phones: the hero "Subscribe — $33.33/mo →" button doesn't wrap and
    pushed the hero past the screen below 360px. Let its label wrap there. */
@@ -8969,38 +8899,72 @@ main#main .product-page .section:has(> .container > .tshirt-gallery) + .section 
 .product-page:has(img[src*="images/supplydrop/"]) .product-feature {
   border: 2px solid var(--accent-on-bg);
 }
-/* 3) Bottom "Subscribe to the Supply Drop" box, laid out like the Support
-      page's closing "Thank you for keeping the canary singing" section:
-      big title stretched across, centred description, buttons centred below.
-      The eyebrow stays. */
-.product-page:has(img[src*="images/supplydrop/"]) .support-row {
+/* 3) Closing cards on Supply Drop, T-Shirt Council, Roundtable and Meet-Ups,
+      laid out like the Support page's closing "Thank you for keeping the
+      canary singing" section: big title stretched across, centred description,
+      buttons centred below. The eyebrow stays. */
+.page .support-row.support-row--closing {
+  --closing-title-fit: 12.6;
+  --closing-title-fit-phone: 7.4;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
   container-type: inline-size;
 }
-.product-page:has(img[src*="images/supplydrop/"]) .support-row > div:first-child {
+/* Fit titles of different lengths across the same share of the card. */
+.page.product-page:has(.tshirt-gallery) .support-row.support-row--closing {
+  --closing-title-fit: 8.998;
+  --closing-title-fit-phone: 6.269;
+}
+.page.roundtable-page .support-row.support-row--closing {
+  --closing-title-fit: 9.976;
+  --closing-title-fit-phone: 7.253;
+}
+.page.meetups-page .support-row.support-row--closing {
+  --closing-title-fit: 13.958;
+  --closing-title-fit-phone: 8.725;
+}
+.page .support-row.support-row--closing > div:first-child {
   width: 100%;
 }
-.product-page:has(img[src*="images/supplydrop/"]) .support-row h3 {
-  /* Fills the box's inner width on one line ("SUBSCRIBE TO THE SUPPLY DROP"). */
-  font-size: calc(100cqi / 12.6);
+.page .support-row.support-row--closing h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: calc(100cqi / var(--closing-title-fit));
   line-height: 1;
   white-space: nowrap;
   margin-inline-end: -0.03em;
 }
-.product-page:has(img[src*="images/supplydrop/"]) .support-row p {
+.page .support-row.support-row--closing p {
   text-align: center;
 }
-.product-page:has(img[src*="images/supplydrop/"]) .support-row > div:last-child {
+.page .support-row.support-row--closing > div:last-child {
   justify-content: center;
 }
+/* Phones: stack the buttons and let long labels wrap inside the card.
+   !important overrides the button's Tailwind whitespace-nowrap utility. */
 @media (max-width: 767px) {
-  .product-page:has(img[src*="images/supplydrop/"]) .support-row h3 {
+  .page .support-row.support-row--closing h3 {
     white-space: normal;
     text-wrap: balance;
-    font-size: calc(100cqi / 7.4);
+    font-size: calc(100cqi / var(--closing-title-fit-phone));
     margin-inline-end: 0;
+  }
+  .page .support-row.support-row--closing > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+  }
+  .page .support-row.support-row--closing > div:last-child a {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 1;
+    white-space: normal !important;
+    text-align: center;
+    text-wrap: balance;
   }
 }
 

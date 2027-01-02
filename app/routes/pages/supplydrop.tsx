@@ -118,6 +118,7 @@ export default function SupplyDrop(): React.ReactNode {
 
       <Section>
         <SupportRow
+          closing
           eyebrow="Time, talent, treasure"
           heading="Subscribe to the Supply Drop"
           actions={
